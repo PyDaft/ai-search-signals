@@ -1,0 +1,56 @@
+name: Run workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: Site to check, such as adaptionlabs.ai
+        required: true
+        default: adaptionlabs.ai
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the engine
+        env:
+          DOMAIN: ${{ inputs.domain }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, re, sys
+          domain = os.environ["DOMAIN"].strip().lower()
+          if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", domain):
+              sys.exit("Give a bare domain, such as example.com")
+          config = json.load(open("config.example.json", encoding="utf-8"))
+          if domain != config["domain"]:
+              # another site has no prompts, fact sheet or confirmed rivals yet
+              config = {"domain": domain, "max_pages": 25}
+          json.dump(config, open("actions-config.json", "w", encoding="utf-8"))
+          PY
+          python -m engine.cli run --config actions-config.json | tee run.log
+          {
+            echo "## ai-search-signals"
+            echo "Engine only: no rubric, rewritten copy or written short answer. Those need the Claude skill."
+            echo '```'
+            cat run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the dashboard and run folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-search-signals-report
+          # fetched pages, model answers and the file that quotes them stay out
+          path: |
+            runs/**
+            !runs/demo/**
+            !runs/**/raw/**
+            !runs/**/aggregates.json

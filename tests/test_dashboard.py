@@ -66,3 +66,17 @@ class DashboardTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EngineOnlyTest(unittest.TestCase):
+    def test_a_run_without_the_agent_says_so(self):
+        data = {"domain": "x.test", "date": "2026-12-10", "remeasure": "2026-12-24", "facts": {}, "fixes": [],
+                "benchmark": None, "seo": {"score": 50, "pages": [], "components": {},
+                                           "site": {"sitemap_coverage": None}},
+                "aeo": {"score": 0, "basis": "checks", "pages": [], "rubric": {}},
+                "geo": {"status": "not_configured", "score": None},
+                "llmo": {"status": "skipped", "score": None}}
+        self.assertIn("Engine only", dashboard.html_page(data))
+        self.assertIn("Engine only", dashboard.report(data))
+        data["aeo"]["rubric"] = {"https://x.test/": {"depth": 1}}
+        self.assertNotIn("Engine only", dashboard.html_page(data))

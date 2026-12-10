@@ -8,7 +8,9 @@ description: Diagnose and fix a site's visibility in search and AI answers acros
 The engine computes every number. You judge content and write copy. Never compute, re-derive or estimate a score, count or rate yourself.
 
 ## Steps
-1. From the repo root, run `python -m engine.cli run --config <config.json>`. It prints the run folder.
+1. Run `python "<this skill's base directory>/run.py" run --config <config.json>` from the user's folder (use `py -3.12` if `python` is missing). It writes to `runs/` there and prints the run folder.
+   - To demo: `--config "<base directory>/samples/config.json"` needs no network and no key.
+   - For a new site with no config: write `config.json` with `{"domain": "<domain>"}`, modelled on `config.example.json`. SEO and AEO run. GEO needs a prompts file and LLMO needs a fact sheet; ask for them, and never invent a fact.
 2. Read `<run>/aggregates.json`. Read nothing else from the run folder.
 3. Write `<run>/judgements.json` in the shape below.
 4. Run the same command again with `--date <the run folder name>`. It applies your judgements without refetching.

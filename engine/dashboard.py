@@ -134,6 +134,13 @@ def _metrics(data):
     return {"SEO": seo_panel, "AEO": aeo_panel, "GEO": geo_panel, "LLMO": llmo_panel}
 
 
+ENGINE_ONLY = "Engine only: no rubric, rewritten copy or written short answer."
+
+
+def _mode(data, summary):
+    return "" if summary or data["aeo"]["rubric"] else ENGINE_ONLY
+
+
 def _method(data):
     method = data.get("method", {})
     rivals = method.get("rival_pages", {})
@@ -251,6 +258,7 @@ def html_page(data, summary=None):
     return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
         title=escape(f"How AI search sees {name}" + (f", against {rivals} rivals" if rivals else "")),
         answer=escape(_short(answer, 520)),
+        mode=escape(_mode(data, summary)),
         bars=bars,
         bars_note=escape(caption),
         scorecard=_scorecard(data),
@@ -273,7 +281,8 @@ def report(data, summary=None):
     columns = [domain, *rows[0]["rivals"]]
     lines = [f"# AI search report: {shown[domain]} ({domain})", "",
              f"Run {data['date']}. Re-measure SEO, AEO and GEO on {data['remeasure']}; LLMO each quarter.", "",
-             summary or short_answer(data), "", "## Scorecard", "",
+             summary or short_answer(data), "", *([_mode(data, summary), ""] if _mode(data, summary) else []),
+             "## Scorecard", "",
              "| Layer | " + " | ".join(shown.get(d, d) for d in columns) + " | Leader | Gap |",
              "|---" * (len(columns) + 3) + "|"]
     for row in rows:

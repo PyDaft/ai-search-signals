@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -91,3 +93,15 @@ class PanelRunTest(RunTest):
         data = self.aggregates(run_dir)
         self.assertEqual(data["geo"]["status"], "manual_pending")
         self.assertEqual(data["llmo"]["status"], "skipped")
+
+
+class InstalledSkillTest(unittest.TestCase):
+    def test_the_sample_runs_from_any_folder(self):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as elsewhere:
+            config = json.loads((ROOT / "samples" / "config.json").read_text(encoding="utf-8"))
+            config["pdf"] = False
+            Path(elsewhere, "config.json").write_text(json.dumps(config), encoding="utf-8")
+            done = subprocess.run([sys.executable, str(ROOT / "run.py"), "run", "--config", "config.json"],
+                                  cwd=elsewhere, capture_output=True, text=True, timeout=120)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue(list(Path(elsewhere, "runs", "sample.test").glob("*/report.md")))

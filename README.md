@@ -13,6 +13,21 @@ A Claude skill that checks how visible a site is to search engines and AI assist
 
 A Python engine (standard library only) fetches each page once and computes every number. A Claude agent judges content and answers and writes the fix copy. A figure it can't trace to a fact sheet or a fetched page is written as `TO CONFIRM`, and nothing is ever deployed to a live site.
 
+## Install as a Claude Code skill
+
+Two commands inside Claude Code, then ask for a run ("check the sample site with ai-search-signals"):
+
+```text
+/plugin marketplace add PyDaft/ai-search-signals
+/plugin install ai-search-signals@pydaft
+```
+
+It needs Python 3.12 on the machine.
+
+## Run it from GitHub
+
+In the repo's Actions tab, pick "Run workflow", choose Run workflow and enter a domain. Download the dashboard from the finished run. This is the engine alone: no rubric, rewritten copy or written short answer. Add a repo secret named `GEMINI_API_KEY` for the citation panel and model checks, which cost a little on each run.
+
 ## Quickstart
 
 Python 3.12, nothing to install. The sample site is saved in the repo, so this needs no network and no key (without Chrome or Edge you get the HTML and no PDF).

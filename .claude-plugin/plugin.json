@@ -1,0 +1,9 @@
+{
+  "name": "ai-search-signals",
+  "version": "1.0.0",
+  "description": "Check and fix a site's visibility in search and AI answers (SEO, AEO, GEO, LLMO) against 2 or 3 rivals.",
+  "author": {"name": "Abhineet Gupta"},
+  "homepage": "https://github.com/PyDaft/ai-search-signals",
+  "repository": "https://github.com/PyDaft/ai-search-signals",
+  "keywords": ["seo", "aeo", "geo", "llmo", "ai-search"]
+}

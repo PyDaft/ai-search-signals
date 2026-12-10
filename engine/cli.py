@@ -14,6 +14,12 @@ from pathlib import Path
 from engine import aeo, benchmark, dashboard, fetch, fixkit, gemini, geo, llmo, seo
 
 REMEASURE_DAYS = 14
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _shipped(path):
+    """A path in the config that is not under the current folder may be one that ships with the skill."""
+    return str(ROOT / path) if path and not Path(path).exists() and (ROOT / path).exists() else path
 
 
 def _load(path, default=None):
@@ -71,6 +77,12 @@ def _panel(config, run_dir, prompts, ask):
 
 def run(config_path, date=None):
     config = _load(config_path)
+    for key in ("fixture_dir", "replies_fixture", "prompts", "facts"):
+        if config.get(key):
+            config[key] = _shipped(config[key])
+    for entry in config.get("competitors") or []:
+        if isinstance(entry, dict) and entry.get("fixture_dir"):
+            entry["fixture_dir"] = _shipped(entry["fixture_dir"])
     date = date or datetime.date.today().isoformat()
     domain = config["domain"]
     run_dir = Path(config.get("runs_dir", "runs")) / domain / date

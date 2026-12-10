@@ -1,0 +1,12 @@
+{
+  "name": "pydaft",
+  "owner": {"name": "PyDaft"},
+  "description": "Skills by PyDaft.",
+  "plugins": [
+    {
+      "name": "ai-search-signals",
+      "source": "./",
+      "description": "Check and fix a site's visibility in search and AI answers, against 2 or 3 rivals."
+    }
+  ]
+}

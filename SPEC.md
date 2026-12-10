@@ -55,7 +55,7 @@ Run: `python -m engine.cli run --config samples/config.json`
 `python -m unittest` on `samples/`, no network. Three evals of 12 cases each: GEO answer judging, LLMO claim matching and the AEO rubric, each printing a pass rate.
 
 ## Demo packaging (CP5)
-Claude Code plugin install, a GitHub Actions "Run workflow" (engine only without an Anthropic key), and a Slack command if time is left.
+Claude Code plugin install (`.claude-plugin/`, `run.py`) and a GitHub Actions "Run workflow" that runs the engine only. A Slack command is not built.
 
 ## Out of scope
 AI Overviews automation, Bing Webmaster and GSC APIs, drift history beyond one baseline, Perplexity, ChatGPT and Claude in the panel, a live dashboard, deploying fixes to any site.
