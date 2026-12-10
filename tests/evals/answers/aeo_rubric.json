@@ -1,0 +1,14 @@
+{
+  "r01": {"answer_readiness": 5, "quotability": 5, "evidence": 4, "depth": 4, "freshness": 5, "structure": 5},
+  "r02": {"answer_readiness": 0, "quotability": 1, "evidence": 0, "depth": 0, "freshness": 0, "structure": 1},
+  "r03": {"answer_readiness": 2, "quotability": 3, "evidence": 0, "depth": 0, "freshness": 0, "structure": 1},
+  "r04": {"answer_readiness": 0, "quotability": 0, "evidence": 0, "depth": 0, "freshness": 0, "structure": 1},
+  "r05": {"answer_readiness": 5, "quotability": 3, "evidence": 2, "depth": 2, "freshness": 0, "structure": 4},
+  "r06": {"answer_readiness": 3, "quotability": 4, "evidence": 5, "depth": 2, "freshness": 4, "structure": 2},
+  "r07": {"answer_readiness": 5, "quotability": 3, "evidence": 1, "depth": 2, "freshness": 0, "structure": 5},
+  "r08": {"answer_readiness": 0, "quotability": 0, "evidence": 0, "depth": 0, "freshness": 0, "structure": 0},
+  "r09": {"answer_readiness": 1, "quotability": 0, "evidence": 0, "depth": 1, "freshness": 0, "structure": 0},
+  "r10": {"answer_readiness": 2, "quotability": 3, "evidence": 1, "depth": 1, "freshness": 5, "structure": 4},
+  "r11": {"answer_readiness": 5, "quotability": 4, "evidence": 1, "depth": 2, "freshness": 0, "structure": 3},
+  "r12": {"answer_readiness": 0, "quotability": 1, "evidence": 0, "depth": 0, "freshness": 0, "structure": 1}
+}

@@ -1,0 +1,41 @@
+{
+  "l01": {"known": true, "claims": [
+    {"claim": "Sara Hooker founded Adaption", "verdict": "supported"},
+    {"claim": "Sudip Roy founded Adaption", "verdict": "supported"}
+  ]},
+  "l02": {"known": true, "claims": [
+    {"claim": "Adaption is a platform for custom model development", "verdict": "supported"},
+    {"claim": "Adaption is a platform for continuous learning", "verdict": "supported"}
+  ]},
+  "l03": {"known": true, "claims": [
+    {"claim": "Adaption raised a $50 million seed round", "verdict": "supported"},
+    {"claim": "The round was led by Emergence Capital", "verdict": "supported"}
+  ]},
+  "l04": {"known": true, "claims": [
+    {"claim": "Adaption offers Adaptive Data", "verdict": "supported"},
+    {"claim": "Adaptive Data includes Invent a Dataset", "verdict": "supported"}
+  ]},
+  "l05": {"known": true, "claims": [
+    {"claim": "Aidan Gomez founded Adaption", "verdict": "contradicted"},
+    {"claim": "Nick Frosst founded Adaption", "verdict": "contradicted"}
+  ]},
+  "l06": {"known": true, "claims": [
+    {"claim": "Adaption raised $500 million", "verdict": "contradicted"},
+    {"claim": "The round was a Series C", "verdict": "contradicted"},
+    {"claim": "The round was led by Sequoia", "verdict": "contradicted"}
+  ]},
+  "l07": {"known": false, "claims": [
+    {"claim": "Adaption is a company that makes adaptive clothing", "verdict": "contradicted"}
+  ]},
+  "l08": {"known": true, "claims": [
+    {"claim": "Sara Hooker founded Adaption", "verdict": "supported"},
+    {"claim": "Adaption was founded in 2019", "verdict": "contradicted"}
+  ]},
+  "l09": {"known": false, "claims": []},
+  "l10": {"known": false, "claims": []},
+  "l11": {"known": false, "claims": []},
+  "l12": {"known": true, "claims": [
+    {"claim": "Adaption has an office with a rooftop garden", "verdict": "not_in_facts"},
+    {"claim": "Adaption has a weekly demo day", "verdict": "not_in_facts"}
+  ]}
+}

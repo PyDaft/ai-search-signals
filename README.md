@@ -77,7 +77,7 @@ Read these numbers with their limits. Only 25 of 66 unbranded answers searched t
 - GEO runs on Gemini with Google Search grounding only. ChatGPT, Perplexity and Claude come later.
 - Pages are read as raw HTML. Anything drawn by JavaScript is not seen (on 10 December the AutoScientist page's improvement figures read 0% in raw HTML).
 - The honesty gate checks figures, so a person should read every other claim before pasting.
-- The three eval sets (12 cases each) are written, but pass rates have not been run yet.
+- Eval pass rates on 10 December: GEO answer judging 12/12, LLMO claim matching 12/12, AEO rubric 10/12. A fresh agent answered without seeing the labels, but the cases are small and written by the same model that built the skill.
 - `dashboard.html` loads the Outfit font from Google Fonts. The PDF has it embedded.
 
 ## Tests
