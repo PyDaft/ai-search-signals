@@ -8,7 +8,7 @@ Build `ai-search-signals`, a Claude skill and standalone repo (github.com/PyDaft
 |---|---|---|---|---|
 | SEO | Can crawlers read and index the site? | noindex in meta and header, title/meta length, single H1, canonical, sitemap coverage, real 404, JSON-LD present; score 0–100 | none | `titles-and-meta.csv`, canonical and 404 notes, `organization.jsonld` |
 | AEO | Does the AI answer box quote the site? | answer in the first 60 words, FAQ markup matches visible text word for word, dates beside numbers | 6-part content rubric (answer readiness, quotability, evidence, depth, freshness, structure), 0–5 each | answer-first rewrites, FAQ block plus FAQPage JSON-LD, question-page briefs |
-| GEO | Do ChatGPT, Perplexity and Claude cite the site? | runs each prompt k times (default 3), parses cited URLs, citation rate with spread, share of citations vs competitors, pages that get cited | judges whether each answer names the brand correctly | `llms.txt` rewrite, robots.txt policy by purpose (training, search, live fetch), primary-source page briefs |
+| GEO | Do ChatGPT, Perplexity and Claude cite the site? | runs each prompt k times (default 3) on Gemini with Google Search grounding, parses cited sources, citation rate with spread, share of citations vs competitors, pages that get cited | judges whether each answer names the brand correctly | `llms.txt` rewrite, robots.txt policy by purpose (training, search, live fetch), primary-source page briefs |
 | LLMO | Does the model know the brand, and know it right? | asks the models with browsing off, buckets each answer as unknown, wrong or right, compares names and facts across third-party profiles | matches each claim in an answer to `facts.json` | `sameAs` JSON-LD, profile fix list, a note on the `ai-train=no` content signal |
 
 ## House pattern (non-negotiable)
@@ -23,7 +23,8 @@ Build `ai-search-signals`, a Claude skill and standalone repo (github.com/PyDaft
 - `config.json`: domain, max pages (default 25), k, engines enabled, and `competitors`: an optional list of 2 or 3 domains. Leave it empty and the skill suggests them (see Competitor benchmark).
 - `prompts.csv`: columns are prompt, tier (buy|solve|learn), query_type, target_engines and notes. Ship 25 prompts for Adaption.
 - `facts.json`: name and spellings, one-line definition, the three pillars (Adaptive Data, Adaptive Intelligence, Adaptive Interfaces; Invent a Dataset sits inside Adaptive Data), founders, funding, official profiles. Every fact carries its source URL.
-- API keys come from `.env` (PERPLEXITY_API_KEY first; OPENAI and ANTHROPIC optional). With no key, the panel writes a blank `panel-manual.csv` to fill in by hand, and the engine scores it.
+- API keys come from `.env`: GEMINI_API_KEY first (from Google AI Studio); PERPLEXITY, OPENAI and ANTHROPIC optional later. With no key, the panel writes a blank `panel-manual.csv` to fill in by hand, and the engine scores it.
+- Gemini panel details: call `generateContent` over REST with `urllib` (no SDK) and the `google_search` tool. Read `groundingMetadata.groundingChunks[].web` for sources: `title` holds the domain, `uri` is a Google redirect link. Use the title as the domain; optionally follow the redirect with a HEAD request to record the final URL. Store `webSearchQueries` too. An answer with no `groundingMetadata` counts as ungrounded, not as zero citations. Model name comes from `config.json` (default `gemini-3.5-flash`).
 
 ## Competitor benchmark
 Every finding is read against 2 or 3 competitors, so the report says where the site stands as well as what is wrong.
@@ -82,14 +83,14 @@ Before writing code, add `docs/architecture.png` in the Ledger style (ledger-dia
 3. SEO checks and score, with tests.
 4. AEO checks plus the rubric hook for the agent, with tests.
 5. Fix kit generator with the honesty gate.
-6. GEO panel on Perplexity (k runs, citation parsing, share of citations), with the manual CSV fallback.
+6. GEO panel on Gemini with Google Search grounding (k runs, source parsing, share of citations), with the manual CSV fallback.
 7. LLMO with browsing off on one model, plus the facts match.
 8. Competitor step: suggest from the panel, confirm, run SEO, AEO and LLMO on 2 or 3 competitors, write `benchmark.json`, rank fixes by gap to the leader. Unit-test the gap maths on `samples/`.
 9. `report.md` and the 2-page dashboard (HTML, then PDF), then a real run on adaptionlabs.ai (from your own computer; the cloud sandbox blocks the domain). Commit that run as the demo.
 10. README: what it is, the diagram, a 3-command quickstart, a demo run summary, limits.
 
 ## Out of scope for the MVP
-AI Overviews automation (manual O/X log only), Bing Webmaster and GSC APIs, drift history beyond one baseline, ChatGPT and Claude in the panel (next, after Perplexity works), a live or interactive dashboard (the 2-page static one is in scope).
+AI Overviews automation (manual O/X log only), Bing Webmaster and GSC APIs, drift history beyond one baseline, Perplexity, ChatGPT and Claude in the panel (next, after Gemini works), a live or interactive dashboard (the 2-page static one is in scope).
 
 ## Definition of done
 The tests pass and both eval pass rates are printed. One committed Adaption run shows a scorecard by layer, a benchmark table against 2 or 3 confirmed competitors, at least 8 fixes in `fixes/`, a re-measure date, and a 2-page `dashboard.pdf` that matches board 06. The README diagram matches the code. A 3-minute demo walkthrough is noted in the README.
