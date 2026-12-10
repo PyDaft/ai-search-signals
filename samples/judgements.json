@@ -1,0 +1,17 @@
+{
+  "rubric": {
+    "https://sample.test/": {"answer_readiness": 4, "quotability": 4, "evidence": 1, "depth": 1, "freshness": 0, "structure": 3},
+    "https://sample.test/blog": {"answer_readiness": 3, "quotability": 3, "evidence": 3, "depth": 1, "freshness": 2, "structure": 3},
+    "https://sample.test/docs": {"answer_readiness": 3, "quotability": 3, "evidence": 1, "depth": 1, "freshness": 0, "structure": 3},
+    "https://sample.test/product": {"answer_readiness": 1, "quotability": 1, "evidence": 0, "depth": 1, "freshness": 0, "structure": 1}
+  },
+  "copy": {
+    "titles": {
+      "https://sample.test/product": {"title": "Acme Dataworks: a tool for cleaning training rows", "description": "Acme Dataworks is a tool for cleaning rows, built for machine learning teams that need to find bad training data."},
+      "https://sample.test/old": {"title": "Acme Dataworks: the old page, kept for links", "description": "An older Acme Dataworks page that is kept online so that existing links to it keep working for readers."}
+    },
+    "rewrites": {"https://sample.test/product": "Acme Dataworks is a tool for cleaning rows. It helps machine learning teams find and fix bad training data."},
+    "faq": {"https://sample.test/docs": [{"question": "Which file types work?", "answer": "CSV and JSON files work today."}]},
+    "briefs": [{"question": "How do I find duplicate rows in training data?", "outline": "Open with the short answer, then show a dedupe pass step by step. Add a dated duplicate rate."}]
+  }
+}

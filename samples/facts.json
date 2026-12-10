@@ -1,0 +1,8 @@
+{
+  "name": "Acme Dataworks",
+  "spellings": ["Acme Dataworks", "Acme"],
+  "definition": {"value": "Acme Dataworks is a data cleaning service for machine learning teams.", "source": "https://sample.test/"},
+  "url": {"value": "https://sample.test/", "source": "https://sample.test/"},
+  "founders": [],
+  "profiles": [{"value": "https://github.example/acme", "source": "https://sample.test/"}]
+}

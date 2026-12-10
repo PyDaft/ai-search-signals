@@ -30,6 +30,16 @@ One run is built to produce:
 Nothing is deployed to any live site.
 
 ## Status
-Checkpoint 1: spec, diagram and this README. There is no engine code yet, so there is nothing to run. See [SPEC.md](SPEC.md) and [BRIEF.md](BRIEF.md).
+Checkpoint 2: fetching, the SEO and AEO checks, and their fix kit work. GEO, LLMO, the rival comparison, the report and the dashboard are not built yet. See [SPEC.md](SPEC.md) and [BRIEF.md](BRIEF.md).
+
+Try it on the saved sample site (Python 3.12, no installs, no network):
+
+```powershell
+py -3.12 -m engine.cli run --config samples/config.json
+```
+
+```powershell
+py -3.12 -m unittest
+```
 
 For the MVP, GEO runs on Gemini with Google Search grounding only. ChatGPT, Perplexity and Claude come later.

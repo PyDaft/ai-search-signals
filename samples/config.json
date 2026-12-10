@@ -1,0 +1,7 @@
+{
+  "domain": "sample.test",
+  "max_pages": 25,
+  "fixture_dir": "samples/site",
+  "facts": "samples/facts.json",
+  "runs_dir": "runs"
+}
