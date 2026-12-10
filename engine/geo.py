@@ -139,12 +139,17 @@ def _tally(records, brands):
             "ungrounded": len(records) - len(grounded), "sites": sites}
 
 
+def unbranded(records, prompts):
+    """Answers to prompts that don't name the brand."""
+    named = {p["id"] for p in prompts if p.get("query_type") == "branded"}
+    return [r for r in records if r["prompt_id"] not in named]
+
+
 def score(records, prompts, brands):
     """brands: {domain: [spellings]}. Headline figures leave out prompts that name the brand."""
-    branded_ids = {p["id"] for p in prompts if p.get("query_type") == "branded"}
-    plain = [r for r in records if r["prompt_id"] not in branded_ids]
+    plain = unbranded(records, prompts)
     result = _tally(plain, brands)
-    result["branded"] = _tally([r for r in records if r["prompt_id"] in branded_ids], brands)
+    result["branded"] = _tally([r for r in records if r not in plain], brands)
     counts = Counter(d for r in plain if r["grounded"] for d in {s["domain"] for s in r["sources"]})
     result["top_domains"] = counts.most_common(20)
     result["cited_pages"] = {

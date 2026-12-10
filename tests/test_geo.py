@@ -97,3 +97,8 @@ class PanelTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnbrandedTest(unittest.TestCase):
+    def test_answers_to_branded_prompts_are_set_aside(self):
+        self.assertEqual([r["id"] for r in geo.unbranded(RECORDS, PROMPTS)], ["p01-r1", "p01-r2", "p01-r3"])

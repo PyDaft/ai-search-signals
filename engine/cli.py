@@ -86,7 +86,7 @@ def run(config_path, date=None):
     aeo_result = aeo.run(manifest, run_dir, facts, judgements.get("rubric"))
     ask = _asker(config)
 
-    geo_result, records = {"status": "not_configured", "score": None}, []
+    geo_result, records, prompts = {"status": "not_configured", "score": None}, [], []
     if config.get("prompts"):
         prompts = geo.load_prompts(config["prompts"])
         records, status, error = _panel(config, run_dir, prompts, ask)
@@ -157,7 +157,7 @@ def run(config_path, date=None):
         with open(run_dir / "competitors-suggested.csv", "w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=("domain", "why", "confidence"))
             writer.writeheader()
-            writer.writerows(benchmark.suggest(records, domain, peers))
+            writer.writerows(benchmark.suggest(geo.unbranded(records, prompts), domain, peers))
 
     _save(run_dir / "aggregates.json", {
         "domain": domain,
