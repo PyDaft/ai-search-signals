@@ -6,7 +6,8 @@ from engine import aeo, geo, score, seo
 LAYERS = ("SEO", "AEO", "GEO", "LLMO")
 EFFORT = {"low": 0, "medium": 1, "high": 2}
 SEGMENTS = {"pricing": {"pricing", "plans"}, "docs": {"docs", "documentation", "api"},
-            "blog": {"blog", "news"}}
+            "blog": {"blog", "news"},
+            "product": {"product", "products", "platform", "solutions", "features"}}
 OTHER = {"about", "careers", "contact", "info", "grants", "research", "company", "team", "events"}
 # cited often, but not competitors
 NOT_RIVALS = ("reddit.com", "youtube.com", "wikipedia.org", "medium.com", "github.com", "linkedin.com",

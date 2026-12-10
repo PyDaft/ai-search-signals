@@ -1,0 +1,24 @@
+url,field,before,after
+https://adaptionlabs.ai/app/auth,title,Adaption App,TO CONFIRM
+https://adaptionlabs.ai/auto-scientist,title,AutoScientist | Automate the Science of Model Training | Adaption,AutoScientist: Automated Model Training | Adaption
+https://adaptionlabs.ai/invent-a-dataset,title,Invent a Dataset | Create Training Datasets from Intent | Adaption,Invent a Dataset: Training Data from Intent | Adaption
+https://adaptionlabs.ai/invent-a-dataset,description,"Invent a Dataset creates training datasets from intent, not existing data. Generate task-specific datasets for enterprise SaaS, support operations, low-resource languages, and regulated industries.","Invent a Dataset by Adaption creates training datasets from intent, without existing data, for support, regulated and low-resource language tasks."
+https://adaptionlabs.ai/learn-more,title,Contact Us | Adaption,Contact the Adaption Team | Adaption
+https://adaptionlabs.ai/terms-of-service,title,Terms of Service,TO CONFIRM
+https://adaptionlabs.ai/privacy-policy,title,Privacy Policy,TO CONFIRM
+https://adaptionlabs.ai/cookie-policy,title,Cookie Policy,TO CONFIRM
+https://adaptionlabs.ai/blog/forge,title,Forge: Turn Unstructured Documents Into AI-Ready Datasets | Adaption,Forge: Unstructured Documents to AI Datasets | Adaption
+https://adaptionlabs.ai/blog/blueprint,title,Blueprint: A Specification Layer for Adaptive Data | Adaption,Blueprint: A Specification Layer for Data | Adaption
+https://adaptionlabs.ai/blog/blueprint,description,"Blueprint lets you define goals, tone, safety thresholds, and content policies that shape every dataset Adaptive Data produces. AI behavior that's durable, auditable, and yours.","Blueprint by Adaption sets goals, tone, safety thresholds and content policies that shape every dataset Adaptive Data produces."
+https://adaptionlabs.ai/blog/expand-your-world,title,Expand Your World: Multilingual AI Training Across 242 Languages | Adaption,Expand Your World: Datasets in 242 Languages | Adaption
+https://adaptionlabs.ai/blog/expand-your-world,description,"Expand Your World is a feature of Adaptive Data that scales any dataset across 242 languages and localizations. Start from 10 examples and get up to 2,420 diverse, high-quality outputs.","Expand Your World, an Adaptive Data feature from Adaption, scales a dataset across 242 languages and localizations."
+https://adaptionlabs.ai/blog/autoscientist,title,AutoScientist: Automating the Science of Model Training | Adaption,AutoScientist: Automating Model Training | Adaption
+https://adaptionlabs.ai/blog/autoscientist,description,"AutoScientist automates the full model training loop, co-optimizing data and recipes until your model converges. Outperforms human-configured training by 35% on average.","AutoScientist from Adaption runs the research loop behind model training, co-optimizing your data and recipes."
+https://adaptionlabs.ai/blog/adaption-research-grant-program,title,Adaption Research Grant Program: Free Platform Access for Academic AI Research,Adaption Research Grant Program for Academics
+https://adaptionlabs.ai/blog/adaption-research-grant-program,description,"The Adaption Research Grant Program supports academic researchers worldwide with platform access, community, and resources to explore adaptive data systems and AI.",The Adaption research grant program gives academic AI researchers free access to the platform.
+https://adaptionlabs.ai/grants,title,Adaption Grants: Free Platform Access for Academic AI Research,Adaption Grants for Academic AI Research
+https://adaptionlabs.ai/blog/adaption-for-startups,description,Adaption for Startups gives early-stage teams access to the Adaptive Data Plus plan and free credits to build AI that continuously learns and adapts from day one.,Adaption for Startups brings adaptive AI to early-stage teams building their own models and datasets.
+https://adaptionlabs.ai/research-grant-program-apply,description,Submit your proposal for the Adaption research grant program.,TO CONFIRM
+https://adaptionlabs.ai/adaption-for-startups,title,Adaption for Startups | AI for Early Stage Business | Adaption,Adaption for Startups: AI for Early-Stage Teams
+https://adaptionlabs.ai/ambassadors-application,description,Apply to join the Adaption ambassador program.,TO CONFIRM
+https://adaptionlabs.ai/ambassadors-code-of-conduct,description,Code of conduct for participants in the Adaption Ambassadors program.,TO CONFIRM

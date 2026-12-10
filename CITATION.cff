@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you share anything that uses this software or its results, cite it as below (see LICENSE)."
+title: "ai-search-signals"
+type: software
+authors:
+  - family-names: "Gupta"
+    given-names: "Abhineet"
+repository-code: "https://github.com/PyDaft/ai-search-signals"
+date-released: "2026-12-10"

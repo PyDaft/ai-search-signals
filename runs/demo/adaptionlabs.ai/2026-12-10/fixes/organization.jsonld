@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Adaption",
+  "url": "https://adaptionlabs.ai/",
+  "description": "Adaption is a full-stack platform for custom model development, dataset optimization, and continuous learning.",
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "Sara Hooker"
+    },
+    {
+      "@type": "Person",
+      "name": "Sudip Roy"
+    }
+  ],
+  "sameAs": [
+    "https://x.com/adaption_ai",
+    "https://www.linkedin.com/company/adaption-labs",
+    "https://www.youtube.com/@Adaption-AI",
+    "https://discord.gg/sHhG8kwVav"
+  ]
+}

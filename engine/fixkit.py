@@ -118,7 +118,8 @@ def _technical(kit, seo_result):
                     ("\n(make the others <h2>)" if len(p["h1s"]) > 1 else ""))),
     )
     for check, file, heading, action, effort, text in notes:
-        broken = failing(check)
+        # a login or legal page may be hidden on purpose
+        broken = [p for p in failing(check) if check != "indexable" or not aeo.is_utility(p["url"])]
         if broken:
             kit.note(file, heading, [(p["url"], *text(p)) for p in broken])
             for p in broken:

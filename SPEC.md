@@ -1,6 +1,6 @@
 # SPEC: ai-search-signals (MVP)
 
-Diagnose, measure and fix a site's visibility in SEO, AEO, GEO and LLMO, read against 2 or 3 rivals. Full brief: `BRIEF.md`. Status: CP3. The four layers, rival comparison and fix kit are built; the report, dashboard and demo packaging are not.
+Diagnose, measure and fix a site's visibility in SEO, AEO, GEO and LLMO, read against 2 or 3 rivals. Full brief: `BRIEF.md`. Status: CP4. The four layers, rival comparison, fix kit, report and dashboard are built.
 
 ## Inputs
 | File | Holds |
@@ -26,7 +26,7 @@ A price, count, date or claim not in `facts.json` or a fetched page is written a
 - **AEO with rubric**: half checks, half the agent's six-part rubric.
 - **GEO**: citation rate on prompts that don't name the brand, grounded answers only. Spread is the lowest and highest rate across the k runs. Share of citations counts a domain once per answer.
 - **LLMO**: share of browsing-off answers where the model knows this company. Another company with a similar name counts as unknown. Right and wrong claims are reported beside it, for the site only.
-- **Benchmark**: SEO and AEO checks are averaged over page types every site has; AEO leaves the rubric out so all sites use one basis. Gap is leader minus site. Overall averages the layers measured for every site. Fixes are ranked by gap, then effort.
+- **Benchmark**: pages under `/product`, `/products`, `/platform`, `/solutions` or `/features`, and other one-level pages, count as product pages. SEO and AEO checks are averaged over page types every site has; AEO leaves the rubric out so all sites use one basis. Gap is leader minus site. Overall averages the layers measured for every site. Fixes are ranked by gap, then effort.
 - The first-60-words check is a heuristic: a full sentence naming the brand or the H1 topic, with a verb such as is, helps or builds. Pages are read as raw HTML, with no JavaScript.
 
 ## Outputs (`runs/<domain>/<date>/`)
@@ -43,7 +43,7 @@ A price, count, date or claim not in `facts.json` or a fetched page is written a
 ## File layout
 ```
 SKILL.md  SPEC.md  README.md  config.example.json  .env.example
-engine/     fetch page seo aeo gemini geo llmo benchmark score fixkit cli   (later: dashboard)
+engine/     fetch page seo aeo gemini geo llmo benchmark score fixkit dashboard cli
 templates/  dashboard.html
 data/adaption/   samples/   tests/ (with tests/evals/)
 docs/       architecture.png, render_diagram.py

@@ -1,6 +1,6 @@
 """python -m engine.cli run --config config.json
 
-Writes <runs_dir>/<domain>/<date>/ with raw/, aggregates.json and fixes/. Run it again with the same
+Writes <runs_dir>/<domain>/<date>/ with raw/, aggregates.json, fixes/, report.md and the dashboard. Run it again with the same
 --date after the agent has written judgements.json: nothing is fetched or asked twice.
 Rivals are crawled only once they are listed in the config. Paths are relative to the current folder.
 """
@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from engine import aeo, benchmark, fetch, fixkit, gemini, geo, llmo, seo
+from engine import aeo, benchmark, dashboard, fetch, fixkit, gemini, geo, llmo, seo
 
 REMEASURE_DAYS = 14
 
@@ -125,7 +125,7 @@ def run(config_path, date=None):
     fixes = fixkit.build(fixes_dir, manifest, run_dir, seo_result, aeo_result, facts, judgements.get("copy"))
     fixes += fixkit.build_ai(fixes_dir, manifest, run_dir, facts, geo_result, profiles)
 
-    bench = None
+    bench, rival_pages = None, {}
     if rivals:
         sites, failed = {domain: (manifest, run_dir, facts)}, {}
         for rival, entry in rivals.items():
@@ -138,6 +138,7 @@ def run(config_path, date=None):
                 failed[rival] = str(failure)
                 continue
             sites[rival] = (crawled, folder, {"name": entry["name"]})
+            rival_pages[rival] = sum(p["status"] == 200 for p in crawled["pages"])
         page_types, layers = benchmark.like_scores(sites)
         percent = lambda value: None if value is None else round(100 * value)
         layers["GEO"] = {d: percent(geo_result.get("sites", {}).get(d, {}).get("citation_rate")) for d in sites}
@@ -145,6 +146,8 @@ def run(config_path, date=None):
         table = benchmark.compare(layers, domain)
         cited = geo_result.get("cited_pages", {})
         found = {d: benchmark.signals(m, folder, cited.get(d)) for d, (m, folder, _) in sites.items()}
+        for d in found:
+            found[d]["a model that knows it with browsing off"] = bool(layers["LLMO"][d])
         fixes = benchmark.rank_fixes(fixes, table)
         bench = {"page_types": page_types, "table": table, "failed": failed,
                  "differences": benchmark.differences(found, domain, table),
@@ -164,6 +167,9 @@ def run(config_path, date=None):
         "date": date,
         "remeasure": (datetime.date.fromisoformat(date) + datetime.timedelta(REMEASURE_DAYS)).isoformat(),
         "facts": facts,
+        "names": {domain: facts.get("name") or names[0], **{d: r["name"] for d, r in rivals.items()}},
+        "method": {"prompts": len(prompts), "k": config.get("k", 3), "rival_pages": rival_pages,
+                   "model": config.get("model", gemini.DEFAULT_MODEL)},
         "seo": seo_result,
         "aeo": aeo_result,
         "geo": geo_result,
@@ -171,6 +177,8 @@ def run(config_path, date=None):
         "benchmark": bench,
         "fixes": fixes,
     })
+    for warning in dashboard.write(run_dir, config.get("pdf", True)):
+        print(f"Dashboard: {warning}")
     return run_dir
 
 

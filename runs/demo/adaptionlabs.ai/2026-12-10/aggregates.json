@@ -1,0 +1,2068 @@
+{
+  "domain": "adaptionlabs.ai",
+  "date": "2026-12-10",
+  "remeasure": "2026-12-24",
+  "facts": {
+    "name": "Adaption",
+    "spellings": [
+      "Adaption",
+      "Adaption Labs",
+      "AdaptionLabs"
+    ],
+    "definition": {
+      "value": "Adaption is a full-stack platform for custom model development, dataset optimization, and continuous learning.",
+      "source": "https://adaptionlabs.ai/info/what-is-adaption"
+    },
+    "url": {
+      "value": "https://adaptionlabs.ai/",
+      "source": "https://adaptionlabs.ai/"
+    },
+    "founded": {
+      "value": "2025",
+      "source": "https://adaptionlabs.ai/"
+    },
+    "founders": [
+      {
+        "value": "Sara Hooker",
+        "source": "https://adaptionlabs.ai/"
+      },
+      {
+        "value": "Sudip Roy",
+        "source": "https://adaptionlabs.ai/"
+      }
+    ],
+    "founder_roles": {
+      "value": "Sara Hooker is co-founder and CEO. Sudip Roy is co-founder and CTO.",
+      "source": "https://adaptionlabs.ai/"
+    },
+    "scientific_lead": {
+      "value": "Hugo Larochelle",
+      "source": "https://adaptionlabs.ai/blog/hugo-larochelle"
+    },
+    "funding": {
+      "value": "$50 million seed round led by Emergence Capital, reported February 2026.",
+      "source": "https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/"
+    },
+    "pillars": [
+      {
+        "value": "Adaptive Data",
+        "source": "https://adaptionlabs.ai/"
+      },
+      {
+        "value": "Adaptive Intelligence",
+        "source": "https://adaptionlabs.ai/"
+      },
+      {
+        "value": "Adaptive Interfaces",
+        "source": "https://adaptionlabs.ai/"
+      }
+    ],
+    "products": [
+      {
+        "value": "Invent a Dataset, part of Adaptive Data",
+        "source": "https://adaptionlabs.ai/info/what-is-adaption"
+      },
+      {
+        "value": "AutoScientist, part of Adaptive Intelligence",
+        "source": "https://adaptionlabs.ai/"
+      },
+      {
+        "value": "Visualize, part of Adaptive Interfaces",
+        "source": "https://adaptionlabs.ai/info/what-is-adaption"
+      }
+    ],
+    "languages": {
+      "value": "242 languages",
+      "source": "https://adaptionlabs.ai/adaptive-data"
+    },
+    "profiles": [
+      {
+        "value": "https://x.com/adaption_ai",
+        "source": "https://adaptionlabs.ai/"
+      },
+      {
+        "value": "https://www.linkedin.com/company/adaption-labs",
+        "source": "https://adaptionlabs.ai/"
+      },
+      {
+        "value": "https://www.youtube.com/@Adaption-AI",
+        "source": "https://adaptionlabs.ai/"
+      },
+      {
+        "value": "https://discord.gg/sHhG8kwVav",
+        "source": "https://adaptionlabs.ai/"
+      }
+    ],
+    "category_peers": [
+      {
+        "value": "together.ai",
+        "source": "BRIEF.md"
+      },
+      {
+        "value": "openpipe.ai",
+        "source": "BRIEF.md"
+      },
+      {
+        "value": "fireworks.ai",
+        "source": "BRIEF.md"
+      }
+    ]
+  },
+  "names": {
+    "adaptionlabs.ai": "Adaption",
+    "together.ai": "Together AI",
+    "fireworks.ai": "Fireworks AI",
+    "tonic.ai": "Tonic.ai"
+  },
+  "method": {
+    "prompts": 25,
+    "k": 3,
+    "rival_pages": {
+      "together.ai": 10,
+      "fireworks.ai": 10,
+      "tonic.ai": 10
+    },
+    "model": "gemini-3.5-flash"
+  },
+  "seo": {
+    "pages": [
+      {
+        "url": "https://adaptionlabs.ai/",
+        "title": "Adaption | Adaptive AI That Continuously Learns",
+        "description": "Adaption is building adaptive intelligence that continually learns. Efficient, evolving AI for any industry or language.",
+        "canonical": "https://adaptionlabs.ai",
+        "h1s": [
+          "An Intelligence Platform That Adapts at Every Layer"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/app/auth",
+        "title": "Adaption App",
+        "description": "Adaption is a private workspace for adaptive data and AI workflows. Sign in to continue.",
+        "canonical": "",
+        "h1s": [],
+        "checks": {
+          "indexable": false,
+          "title": false,
+          "description": true,
+          "h1": false,
+          "canonical": false,
+          "json_ld": false
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/book-a-call",
+        "title": "Contact Sales — Talk to an AI systems expert",
+        "description": "Talk to the Adaption Labs team about deploying adaptive AI at enterprise scale. Get a personalized walkthrough, integration guidance, and pricing.",
+        "canonical": "https://adaptionlabs.ai/book-a-call",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": true,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/adaptive-data",
+        "title": "Adaptive Data | Evolve Your Data, Shape Your AI | Adaption",
+        "description": "Evolve your data. Shape your AI. Adaptive Data is a real-time data optimization platform that treats data as a living, shapeable space. 82% quality gains.",
+        "canonical": "https://adaptionlabs.ai/adaptive-data",
+        "h1s": [
+          "Adaptive Data"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/auto-scientist",
+        "title": "AutoScientist | Automate the Science of Model Training | Adaption",
+        "description": "AutoScientist is the first system that automates the full research loop behind model training. You set the outcome. It co-optimizes your data and recipes.",
+        "canonical": "https://adaptionlabs.ai/auto-scientist",
+        "h1s": [
+          "AutoScientist"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/visualize",
+        "title": "Visualize: The Interface for Understanding Your Data",
+        "description": "Visualize, the first release from Adaptive Interfaces, lets you ask questions, spot patterns in your data, and turn insights into action with Adaption.",
+        "canonical": "https://adaptionlabs.ai/blog/visualize",
+        "h1s": [
+          "Visualize: The Interface for Understanding Your Data"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": false
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/invent-a-dataset",
+        "title": "Invent a Dataset | Create Training Datasets from Intent | Adaption",
+        "description": "Invent a Dataset creates training datasets from intent, not existing data. Generate task-specific datasets for enterprise SaaS, support operations, low-resource languages, and regulated industries.",
+        "canonical": "https://adaptionlabs.ai/invent-a-dataset",
+        "h1s": [
+          "Invent a Dataset"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": false,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/learn-more",
+        "title": "Contact Us | Adaption",
+        "description": "Get in touch with the Adaption team or join the newsletter to stay up to date on adaptive AI, product updates, and community programs.",
+        "canonical": "https://adaptionlabs.ai/learn-more",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/terms-of-service",
+        "title": "Terms of Service",
+        "description": "The terms and conditions governing your use of Adaption Labs websites, products, and services.",
+        "canonical": "https://adaptionlabs.ai/terms-of-service",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/privacy-policy",
+        "title": "Privacy Policy",
+        "description": "How Adaption Labs collects, uses, and protects your personal data across our products, websites, and services.",
+        "canonical": "https://adaptionlabs.ai/privacy-policy",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/cookie-policy",
+        "title": "Cookie Policy",
+        "description": "How Adaption Labs uses cookies and similar tracking technologies on our website and what choices you have.",
+        "canonical": "https://adaptionlabs.ai/cookie-policy",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/introducing-invent-a-dataset",
+        "title": "Invent a Dataset: Training Data for Custom Models | Adaption",
+        "description": "Describe the behavior you want a model to learn and get a structured, training-ready dataset back. No seed corpus, schema design, or labeling required.",
+        "canonical": "https://adaptionlabs.ai/blog/introducing-invent-a-dataset",
+        "h1s": [
+          "Invent a Dataset: Data Generation for Custom Models"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": false
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/forge",
+        "title": "Forge: Turn Unstructured Documents Into AI-Ready Datasets | Adaption",
+        "description": "Forge transforms unstructured data into AI-ready datasets. Upload PDFs, spreadsheets, contracts, and documents with no preprocessing pipelines needed.",
+        "canonical": "https://adaptionlabs.ai/blog/forge",
+        "h1s": [
+          "Forge: Turn Unstructured Documents Into AI Ready Datasets"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/blueprint",
+        "title": "Blueprint: A Specification Layer for Adaptive Data | Adaption",
+        "description": "Blueprint lets you define goals, tone, safety thresholds, and content policies that shape every dataset Adaptive Data produces. AI behavior that's durable, auditable, and yours.",
+        "canonical": "https://adaptionlabs.ai/blog/blueprint",
+        "h1s": [
+          "Blueprint: A Specification Layer for Adaptive Data"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": false,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/expand-your-world",
+        "title": "Expand Your World: Multilingual AI Training Across 242 Languages | Adaption",
+        "description": "Expand Your World is a feature of Adaptive Data that scales any dataset across 242 languages and localizations. Start from 10 examples and get up to 2,420 diverse, high-quality outputs.",
+        "canonical": "https://adaptionlabs.ai/blog/expand-your-world",
+        "h1s": [
+          "Expand Your World"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": false,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/autoscientist",
+        "title": "AutoScientist: Automating the Science of Model Training | Adaption",
+        "description": "AutoScientist automates the full model training loop, co-optimizing data and recipes until your model converges. Outperforms human-configured training by 35% on average.",
+        "canonical": "https://adaptionlabs.ai/blog/autoscientist",
+        "h1s": [
+          "AutoScientist: Automating the Science of Model Training"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": false,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/adaption-launches-adaptive-data-beta",
+        "title": "Adaptive Data: Designed for Change | Adaption",
+        "description": "Adaptive Data shapes and optimizes text, document, and image datasets for model training across 242 languages. Built for builders who need AI that evolves.",
+        "canonical": "https://adaptionlabs.ai/blog/adaption-launches-adaptive-data-beta",
+        "h1s": [
+          "Adaptive Data: Designed for Change"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/adaption-research-grant-program",
+        "title": "Adaption Research Grant Program: Free Platform Access for Academic AI Research",
+        "description": "The Adaption Research Grant Program supports academic researchers worldwide with platform access, community, and resources to explore adaptive data systems and AI.",
+        "canonical": "https://adaptionlabs.ai/blog/adaption-research-grant-program",
+        "h1s": [
+          "Adaption Research Grant Program: Where Curiosity Pushes Breakthroughs"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": false,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/grants",
+        "title": "Adaption Grants: Free Platform Access for Academic AI Research",
+        "description": "Adaption's Research Grant Program gives academic researchers free access to our adaptive AI platform. Global program, rolling applications. Apply now.",
+        "canonical": "https://adaptionlabs.ai/grants",
+        "h1s": [
+          "Where Curiosity Pushes Breakthroughs"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/adaption-for-startups",
+        "title": "Adaption for Startups: Adaptive AI for Early-Stage Teams",
+        "description": "Adaption for Startups gives early-stage teams access to the Adaptive Data Plus plan and free credits to build AI that continuously learns and adapts from day one.",
+        "canonical": "https://adaptionlabs.ai/blog/adaption-for-startups",
+        "h1s": [
+          "Introducing Adaption for Startups: AI That's Yours to Shape"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": false,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/research-grant-program-apply",
+        "title": "Research grant program — Apply | Adaption",
+        "description": "Submit your proposal for the Adaption research grant program.",
+        "canonical": "https://adaptionlabs.ai/research-grant-program-apply",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": false,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/adaption-for-startups/apply",
+        "title": "Adaption for Startups — Apply for the grant",
+        "description": "Apply to the Adaption for Startups grant program — credits, support, and partnership for early-stage teams building adaptive AI.",
+        "canonical": "https://adaptionlabs.ai/adaption-for-startups/apply",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": true,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/adaption-for-startups",
+        "title": "Adaption for Startups | AI for Early Stage Business | Adaption",
+        "description": "Adaption for Startups gives early-stage AI teams platform credits, 242-language support, and 82% quality gains on data. Apply for the program today.",
+        "canonical": "https://adaptionlabs.ai/adaption-for-startups",
+        "h1s": [
+          "Adaption for Startups"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": false,
+          "description": true,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/ambassadors-application",
+        "title": "Ambassador program — Application | Adaption",
+        "description": "Apply to join the Adaption ambassador program.",
+        "canonical": "https://adaptionlabs.ai/ambassadors-application",
+        "h1s": [],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": false,
+          "h1": false,
+          "canonical": true,
+          "json_ld": true
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/ambassadors-code-of-conduct",
+        "title": "Adaption Ambassadors — Code of Conduct | Adaption",
+        "description": "Code of conduct for participants in the Adaption Ambassadors program.",
+        "canonical": "https://adaptionlabs.ai/ambassadors-code-of-conduct",
+        "h1s": [
+          "Adaption Ambassadors Code of Conduct"
+        ],
+        "checks": {
+          "indexable": true,
+          "title": true,
+          "description": false,
+          "h1": true,
+          "canonical": true,
+          "json_ld": true
+        }
+      }
+    ],
+    "site": {
+      "broken": [],
+      "sitemap_coverage": 1.0,
+      "missing_from_sitemap": [],
+      "real_404": true,
+      "probe_404_status": 404,
+      "host": "adaptionlabs.ai"
+    },
+    "components": {
+      "indexable": 0.96,
+      "title": 0.44,
+      "description": 0.64,
+      "h1": 0.64,
+      "canonical": 0.96,
+      "json_ld": 0.88,
+      "sitemap": 1.0,
+      "real_404": 1.0
+    },
+    "score": 82
+  },
+  "aeo": {
+    "pages": [
+      {
+        "url": "https://adaptionlabs.ai/",
+        "h1": "An Intelligence Platform That Adapts at Every Layer",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 8,
+          "undated": [
+            "82% average improvement in data quality.",
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%"
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/adaptive-data",
+        "h1": "Adaptive Data",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 1,
+          "undated": [
+            "82%"
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/auto-scientist",
+        "h1": "AutoScientist",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 7,
+          "undated": [
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "0%",
+            "Tiny AutoScientist brings Autoscientist’s full automated research loop to models below 10B parameters.",
+            "Built for the 0.8B to 8B range most production systems actually deploy."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/visualize",
+        "h1": "Visualize: The Interface for Understanding Your Data",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/invent-a-dataset",
+        "h1": "Invent a Dataset",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/learn-more",
+        "h1": "",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/introducing-invent-a-dataset",
+        "h1": "Invent a Dataset: Data Generation for Custom Models",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 1,
+          "undated": [
+            "On average, AutoScientist outperforms human-configured training by 35%."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/forge",
+        "h1": "Forge: Turn Unstructured Documents Into AI Ready Datasets",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 2,
+          "undated": [
+            "90% of the world’s data is unstructured, and most of it is invisible to the AI systems built to use it.",
+            "Once we adapt your data, we observe 82% quality gains."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/blueprint",
+        "h1": "Blueprint: A Specification Layer for Adaptive Data",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/expand-your-world",
+        "h1": "Expand Your World",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 1,
+          "undated": [
+            "Starting from as few as 10 examples in a single language, Adaptive Data generates up to 2,420 diverse, high-quality examples across all 242 languages and localizations."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/autoscientist",
+        "h1": "AutoScientist: Automating the Science of Model Training",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 4,
+          "undated": [
+            "AutoScientist outperforms the original model performance, with sizable gains across different dataset sizes (ranging from 5k-100k), model architectures offered by Together AI for fine-tuning and verticals.",
+            "As shown in figure 1, AutoScientist outperforms human-configured training by our in house AI research staff by an average of 35% across all runs.",
+            "In aggregate, win rates improved from 48% to 64% when AutoScientist was used instead of the AI researcher recommendation.",
+            "We report average measure performance across verticals, dataset sizes (5k-100k) and model architectures offered by Together AI for fine-tuning."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/adaption-launches-adaptive-data-beta",
+        "h1": "Adaptive Data: Designed for Change",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 2,
+          "undated": [
+            "Across early deployments, Adaptive Data has delivered an average of 82% increase in data quality.",
+            "82% average improvement in data quality."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/adaption-research-grant-program",
+        "h1": "Adaption Research Grant Program: Where Curiosity Pushes Breakthroughs",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/grants",
+        "h1": "Where Curiosity Pushes Breakthroughs",
+        "answer_first": true,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 1,
+          "undated": [
+            "82% average improvement in data quality."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/adaption-for-startups",
+        "h1": "Introducing Adaption for Startups: AI That's Yours to Shape",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 1,
+          "undated": [
+            "82% average improvement in data quality."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/research-grant-program-apply",
+        "h1": "",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/adaption-for-startups/apply",
+        "h1": "",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/adaption-for-startups",
+        "h1": "Adaption for Startups",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 2,
+          "undated": [
+            "An 82% average increase in quality gains.",
+            "82% average improvement in data quality."
+          ]
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/ambassadors-application",
+        "h1": "",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      },
+      {
+        "url": "https://adaptionlabs.ai/ambassadors-code-of-conduct",
+        "h1": "Adaption Ambassadors Code of Conduct",
+        "answer_first": false,
+        "faq": {
+          "status": "none",
+          "questions": 0,
+          "mismatched": []
+        },
+        "stats": {
+          "total": 0,
+          "undated": []
+        }
+      }
+    ],
+    "components": {
+      "answer_first": 0.4,
+      "dated_stats": 0.0,
+      "faq_match": null
+    },
+    "checks_score": 27,
+    "score": 36,
+    "basis": "checks+rubric",
+    "rubric": {
+      "https://adaptionlabs.ai/": {
+        "answer_readiness": 3,
+        "quotability": 3,
+        "evidence": 2,
+        "depth": 2,
+        "freshness": 1,
+        "structure": 3
+      },
+      "https://adaptionlabs.ai/adaptive-data": {
+        "answer_readiness": 4,
+        "quotability": 4,
+        "evidence": 2,
+        "depth": 2,
+        "freshness": 0,
+        "structure": 3
+      },
+      "https://adaptionlabs.ai/auto-scientist": {
+        "answer_readiness": 4,
+        "quotability": 3,
+        "evidence": 0,
+        "depth": 2,
+        "freshness": 0,
+        "structure": 3
+      },
+      "https://adaptionlabs.ai/blog/visualize": {
+        "answer_readiness": 3,
+        "quotability": 3,
+        "evidence": 1,
+        "depth": 3,
+        "freshness": 4,
+        "structure": 3
+      },
+      "https://adaptionlabs.ai/invent-a-dataset": {
+        "answer_readiness": 4,
+        "quotability": 3,
+        "evidence": 0,
+        "depth": 2,
+        "freshness": 0,
+        "structure": 2
+      },
+      "https://adaptionlabs.ai/learn-more": {
+        "answer_readiness": 0,
+        "quotability": 0,
+        "evidence": 0,
+        "depth": 0,
+        "freshness": 0,
+        "structure": 0
+      },
+      "https://adaptionlabs.ai/blog/introducing-invent-a-dataset": {
+        "answer_readiness": 4,
+        "quotability": 3,
+        "evidence": 1,
+        "depth": 3,
+        "freshness": 3,
+        "structure": 3
+      },
+      "https://adaptionlabs.ai/blog/forge": {
+        "answer_readiness": 3,
+        "quotability": 3,
+        "evidence": 1,
+        "depth": 4,
+        "freshness": 3,
+        "structure": 3
+      },
+      "https://adaptionlabs.ai/blog/blueprint": {
+        "answer_readiness": 3,
+        "quotability": 3,
+        "evidence": 1,
+        "depth": 3,
+        "freshness": 3,
+        "structure": 3
+      },
+      "https://adaptionlabs.ai/blog/expand-your-world": {
+        "answer_readiness": 3,
+        "quotability": 3,
+        "evidence": 2,
+        "depth": 3,
+        "freshness": 3,
+        "structure": 3
+      }
+    },
+    "rubric_queue": [
+      {
+        "url": "https://adaptionlabs.ai/",
+        "title": "Adaption | Adaptive AI That Continuously Learns",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/adaptive-data",
+        "title": "Adaptive Data | Evolve Your Data, Shape Your AI | Adaption",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/auto-scientist",
+        "title": "AutoScientist | Automate the Science of Model Training | Adaption",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/visualize",
+        "title": "Visualize: The Interface for Understanding Your Data",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/invent-a-dataset",
+        "title": "Invent a Dataset | Create Training Datasets from Intent | Adaption",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/learn-more",
+        "title": "Contact Us | Adaption",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/introducing-invent-a-dataset",
+        "title": "Invent a Dataset: Training Data for Custom Models | Adaption",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/forge",
+        "title": "Forge: Turn Unstructured Documents Into AI-Ready Datasets | Adaption",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/blueprint",
+        "title": "Blueprint: A Specification Layer for Adaptive Data | Adaption",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "url": "https://adaptionlabs.ai/blog/expand-your-world",
+        "title": "Expand Your World: Multilingual AI Training Across 242 Languages | Adaption",
+        "text": "(left out of the published demo)"
+      }
+    ]
+  },
+  "geo": {
+    "status": "complete",
+    "error": null,
+    "score": 48,
+    "answers": 66,
+    "grounded": 25,
+    "ungrounded": 41,
+    "sites": {
+      "adaptionlabs.ai": {
+        "citation_rate": 0.48,
+        "spread": [
+          0.2222222222222222,
+          0.6666666666666666
+        ],
+        "share_of_citations": 0.059113300492610835,
+        "mention_rate": 0.030303030303030304
+      },
+      "together.ai": {
+        "citation_rate": 0.08,
+        "spread": [
+          0.0,
+          0.1111111111111111
+        ],
+        "share_of_citations": 0.009852216748768473,
+        "mention_rate": 0.19696969696969696
+      },
+      "fireworks.ai": {
+        "citation_rate": 0.04,
+        "spread": [
+          0.0,
+          0.14285714285714285
+        ],
+        "share_of_citations": 0.0049261083743842365,
+        "mention_rate": 0.10606060606060606
+      },
+      "tonic.ai": {
+        "citation_rate": 0.12,
+        "spread": [
+          0.1111111111111111,
+          0.14285714285714285
+        ],
+        "share_of_citations": 0.014778325123152709,
+        "mention_rate": 0.045454545454545456
+      }
+    },
+    "branded": {
+      "answers": 9,
+      "grounded": 9,
+      "ungrounded": 0,
+      "sites": {
+        "adaptionlabs.ai": {
+          "citation_rate": 0.1111111111111111,
+          "spread": [
+            0.0,
+            0.3333333333333333
+          ],
+          "share_of_citations": 0.017241379310344827,
+          "mention_rate": 1.0
+        },
+        "together.ai": {
+          "citation_rate": 0.0,
+          "spread": [
+            0.0,
+            0.0
+          ],
+          "share_of_citations": 0.0,
+          "mention_rate": 0.0
+        },
+        "fireworks.ai": {
+          "citation_rate": 0.0,
+          "spread": [
+            0.0,
+            0.0
+          ],
+          "share_of_citations": 0.0,
+          "mention_rate": 0.0
+        },
+        "tonic.ai": {
+          "citation_rate": 0.0,
+          "spread": [
+            0.0,
+            0.0
+          ],
+          "share_of_citations": 0.0,
+          "mention_rate": 0.0
+        }
+      }
+    },
+    "top_domains": [
+      [
+        "adaptionlabs.ai",
+        12
+      ],
+      [
+        "medium.com",
+        11
+      ],
+      [
+        "teamvoy.com",
+        6
+      ],
+      [
+        "braintrust.dev",
+        6
+      ],
+      [
+        "youtube.com",
+        6
+      ],
+      [
+        "ximilar.com",
+        4
+      ],
+      [
+        "premai.io",
+        4
+      ],
+      [
+        "lumay.ai",
+        4
+      ],
+      [
+        "gartner.com",
+        4
+      ],
+      [
+        "dailydoseofds.com",
+        3
+      ],
+      [
+        "secondtalent.com",
+        3
+      ],
+      [
+        "reddit.com",
+        3
+      ],
+      [
+        "futureagi.com",
+        3
+      ],
+      [
+        "hugoinc.com",
+        3
+      ],
+      [
+        "tonic.ai",
+        3
+      ],
+      [
+        "huggingface.co",
+        3
+      ],
+      [
+        "kensink.com",
+        3
+      ],
+      [
+        "k2view.com",
+        2
+      ],
+      [
+        "ksolves.com",
+        2
+      ],
+      [
+        "turingpost.com",
+        2
+      ]
+    ],
+    "cited_pages": {
+      "adaptionlabs.ai": [
+        "https://adaptionlabs.ai/adaptive-data",
+        "https://adaptionlabs.ai/blog",
+        "https://adaptionlabs.ai/blog/continuous-learning-ai-platforms",
+        "https://adaptionlabs.ai/blog/llm-fine-tuning-tools",
+        "https://adaptionlabs.ai/blog/synthetic-data-generation-platforms",
+        "https://adaptionlabs.ai/blog/true-cost-of-bad-training-data",
+        "https://adaptionlabs.ai/info/what-is-adaption",
+        "https://docs.adaptionlabs.ai/adaptive-data/configure-adaptive-data/",
+        "https://docs.adaptionlabs.ai/adaptive-data/expand-data/",
+        "https://docs.adaptionlabs.ai/adaptive-data/invent-a-dataset/",
+        "https://docs.adaptionlabs.ai/adaptive-data/overview/",
+        "https://docs.adaptionlabs.ai/autoscientist/overview/",
+        "https://docs.adaptionlabs.ai/runbooks/adaptive-data-app-walkthrough/"
+      ],
+      "together.ai": [
+        "https://docs.together.ai/docs/fine-tuning/deployment",
+        "https://docs.together.ai/docs/fine-tuning/overview",
+        "https://docs.together.ai/reference/cli/finetune"
+      ],
+      "fireworks.ai": [
+        "https://docs.fireworks.ai/fine-tuning/models",
+        "https://fireworks.ai/blog/reinforcement-fine-tuning",
+        "https://fireworks.ai/models"
+      ],
+      "tonic.ai": [
+        "https://www.tonic.ai/synthetic-data/best-synthetic-data-tools"
+      ]
+    },
+    "uncited_prompts": [
+      {
+        "prompt": "Which platforms let me train a custom model and own the weights?",
+        "cited_instead": [
+          "youtube.com",
+          "huggingface.co",
+          "together.ai",
+          "medium.com",
+          "layer3labs.io"
+        ]
+      },
+      {
+        "prompt": "Best platforms to build a custom healthcare AI model",
+        "cited_instead": [
+          "sigma.software",
+          "appinventiv.com",
+          "edenlab.io",
+          "mindk.com",
+          "worldpharmatoday.com"
+        ]
+      },
+      {
+        "prompt": "Alternatives to Together AI for fine-tuning open-weight models",
+        "cited_instead": [
+          "kensink.com",
+          "nodus-compute.ai",
+          "taku.ai",
+          "inworld.ai",
+          "runpod.io"
+        ]
+      },
+      {
+        "prompt": "How do I extend a training dataset to low-resource languages?",
+        "cited_instead": [
+          "mbzuai.ac.ae",
+          "towardsdatascience.com",
+          "aclanthology.org",
+          "github.io",
+          "medium.com"
+        ]
+      },
+      {
+        "prompt": "What is adaptive AI?",
+        "cited_instead": [
+          "splunk.com",
+          "aras.com",
+          "acceldata.io",
+          "neurond.com",
+          "thehackettgroup.com"
+        ]
+      }
+    ],
+    "judge_queue": [
+      {
+        "id": "p03-r1",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p23-r1",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p24-r1",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p25-r1",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p03-r2",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p23-r2",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p24-r2",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p25-r2",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p23-r3",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p24-r3",
+        "excerpt": "(left out of the published demo)"
+      },
+      {
+        "id": "p25-r3",
+        "excerpt": "(left out of the published demo)"
+      }
+    ],
+    "correct_mention_rate": 1.0
+  },
+  "llmo": {
+    "status": "complete",
+    "score": 0,
+    "results": {
+      "adaptionlabs.ai": {
+        "answers": 4,
+        "judged": 4,
+        "known_rate": 0.0,
+        "right": 0,
+        "wrong": 0,
+        "unknown": 4,
+        "unverifiable": 0
+      },
+      "together.ai": {
+        "answers": 4,
+        "judged": 4,
+        "known_rate": 1.0,
+        "right": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "unverifiable": 4
+      },
+      "fireworks.ai": {
+        "answers": 4,
+        "judged": 4,
+        "known_rate": 1.0,
+        "right": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "unverifiable": 4
+      },
+      "tonic.ai": {
+        "answers": 4,
+        "judged": 4,
+        "known_rate": 1.0,
+        "right": 0,
+        "wrong": 0,
+        "unknown": 0,
+        "unverifiable": 4
+      }
+    },
+    "answers": [
+      {
+        "id": "adaptionlabs.ai-q1",
+        "domain": "adaptionlabs.ai",
+        "question": "What is Adaption, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "adaptionlabs.ai-q2",
+        "domain": "adaptionlabs.ai",
+        "question": "What products does Adaption, the AI company, offer?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "adaptionlabs.ai-q3",
+        "domain": "adaptionlabs.ai",
+        "question": "Who founded Adaption, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "adaptionlabs.ai-q4",
+        "domain": "adaptionlabs.ai",
+        "question": "How is Adaption, the AI company, funded?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "together.ai-q1",
+        "domain": "together.ai",
+        "question": "What is Together AI, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "together.ai-q2",
+        "domain": "together.ai",
+        "question": "What products does Together AI, the AI company, offer?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "together.ai-q3",
+        "domain": "together.ai",
+        "question": "Who founded Together AI, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "together.ai-q4",
+        "domain": "together.ai",
+        "question": "How is Together AI, the AI company, funded?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "fireworks.ai-q1",
+        "domain": "fireworks.ai",
+        "question": "What is Fireworks AI, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "fireworks.ai-q2",
+        "domain": "fireworks.ai",
+        "question": "What products does Fireworks AI, the AI company, offer?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "fireworks.ai-q3",
+        "domain": "fireworks.ai",
+        "question": "Who founded Fireworks AI, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "fireworks.ai-q4",
+        "domain": "fireworks.ai",
+        "question": "How is Fireworks AI, the AI company, funded?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "tonic.ai-q1",
+        "domain": "tonic.ai",
+        "question": "What is Tonic.ai, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "tonic.ai-q2",
+        "domain": "tonic.ai",
+        "question": "What products does Tonic.ai, the AI company, offer?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "tonic.ai-q3",
+        "domain": "tonic.ai",
+        "question": "Who founded Tonic.ai, the AI company?",
+        "text": "(left out of the published demo)"
+      },
+      {
+        "id": "tonic.ai-q4",
+        "domain": "tonic.ai",
+        "question": "How is Tonic.ai, the AI company, funded?",
+        "text": "(left out of the published demo)"
+      }
+    ],
+    "profiles": [
+      {
+        "url": "https://x.com/adaption_ai",
+        "status": 200,
+        "readable": true,
+        "title": "adaption (@adaption_ai) / X",
+        "names_brand": true
+      },
+      {
+        "url": "https://www.linkedin.com/company/adaption-labs",
+        "status": 200,
+        "readable": true,
+        "title": "adaption | LinkedIn",
+        "names_brand": true
+      },
+      {
+        "url": "https://www.youtube.com/@Adaption-AI",
+        "status": 200,
+        "readable": true,
+        "title": "Adaption - YouTube",
+        "names_brand": true
+      },
+      {
+        "url": "https://discord.gg/sHhG8kwVav",
+        "status": 200,
+        "readable": true,
+        "title": "adaption",
+        "names_brand": true
+      }
+    ]
+  },
+  "benchmark": {
+    "page_types": [
+      "home",
+      "product"
+    ],
+    "table": [
+      {
+        "layer": "SEO",
+        "site": 92,
+        "rivals": {
+          "together.ai": 98,
+          "fireworks.ai": 88,
+          "tonic.ai": 94
+        },
+        "leader": "together.ai",
+        "gap": 6
+      },
+      {
+        "layer": "AEO",
+        "site": 38,
+        "rivals": {
+          "together.ai": 15,
+          "fireworks.ai": 40,
+          "tonic.ai": 9
+        },
+        "leader": "fireworks.ai",
+        "gap": 2
+      },
+      {
+        "layer": "GEO",
+        "site": 48,
+        "rivals": {
+          "together.ai": 8,
+          "fireworks.ai": 4,
+          "tonic.ai": 12
+        },
+        "leader": "adaptionlabs.ai",
+        "gap": 0
+      },
+      {
+        "layer": "LLMO",
+        "site": 0,
+        "rivals": {
+          "together.ai": 100,
+          "fireworks.ai": 100,
+          "tonic.ai": 100
+        },
+        "leader": "together.ai",
+        "gap": 100
+      },
+      {
+        "layer": "Overall",
+        "site": 44,
+        "rivals": {
+          "fireworks.ai": 58,
+          "tonic.ai": 54,
+          "together.ai": 55
+        },
+        "leader": "fireworks.ai",
+        "gap": 14
+      }
+    ],
+    "failed": {},
+    "differences": [
+      {
+        "signal": "FAQ markup",
+        "leader": "together.ai"
+      },
+      {
+        "signal": "a canonical link on every page",
+        "leader": "together.ai"
+      },
+      {
+        "signal": "a model that knows it with browsing off",
+        "leader": "together.ai"
+      }
+    ],
+    "notes": [
+      "SEO and AEO compare the same page types on every site; AEO uses checks only.",
+      "Rivals have no fact sheet: LLMO shows known or unknown, not accuracy."
+    ]
+  },
+  "fixes": [
+    {
+      "layer": "LLMO",
+      "title": "Link the official profiles with sameAs",
+      "file": "sameas.jsonld",
+      "effort": "low",
+      "url": null
+    },
+    {
+      "layer": "LLMO",
+      "title": "Decide on ai-train=no",
+      "file": "content-signal.md",
+      "effort": "low",
+      "url": null
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/app/auth"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/auto-scientist"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/invent-a-dataset"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/invent-a-dataset"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/learn-more"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/terms-of-service"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/privacy-policy"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/cookie-policy"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/forge"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/blueprint"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/blueprint"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/expand-your-world"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/expand-your-world"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/autoscientist"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/autoscientist"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/adaption-research-grant-program"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/adaption-research-grant-program"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/grants"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/adaption-for-startups"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/research-grant-program-apply"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the title",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/adaption-for-startups"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/ambassadors-application"
+    },
+    {
+      "layer": "SEO",
+      "title": "Rewrite the description",
+      "file": "titles-and-meta.csv",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/ambassadors-code-of-conduct"
+    },
+    {
+      "layer": "SEO",
+      "title": "Add a canonical link",
+      "file": "canonical.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/app/auth"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/app/auth"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/book-a-call"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/learn-more"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/terms-of-service"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/privacy-policy"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/cookie-policy"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/research-grant-program-apply"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/adaption-for-startups/apply"
+    },
+    {
+      "layer": "SEO",
+      "title": "Keep one H1",
+      "file": "h1.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/ambassadors-application"
+    },
+    {
+      "layer": "SEO",
+      "title": "Publish full Organization markup",
+      "file": "organization.jsonld",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/adaptive-data"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/auto-scientist"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/introducing-invent-a-dataset"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/forge"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/expand-your-world"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/autoscientist"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/adaption-launches-adaptive-data-beta"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/grants"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/blog/adaption-for-startups"
+    },
+    {
+      "layer": "AEO",
+      "title": "Date the figures",
+      "file": "stat-dates.md",
+      "effort": "low",
+      "url": "https://adaptionlabs.ai/adaption-for-startups"
+    },
+    {
+      "layer": "AEO",
+      "title": "Make FAQ text and markup match",
+      "file": "faq-adaptive-data.jsonld",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/adaptive-data"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/auto-scientist"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/blog/visualize"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/invent-a-dataset"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/learn-more"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/blog/autoscientist"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/blog/adaption-research-grant-program"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/blog/adaption-for-startups"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/research-grant-program-apply"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/adaption-for-startups/apply"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/adaption-for-startups"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/ambassadors-application"
+    },
+    {
+      "layer": "AEO",
+      "title": "Answer in the first 60 words",
+      "file": "answer-first.md",
+      "effort": "medium",
+      "url": "https://adaptionlabs.ai/ambassadors-code-of-conduct"
+    },
+    {
+      "layer": "AEO",
+      "title": "Write a question page",
+      "file": "question-briefs.md",
+      "effort": "high",
+      "url": null
+    },
+    {
+      "layer": "AEO",
+      "title": "Write a question page",
+      "file": "question-briefs.md",
+      "effort": "high",
+      "url": null
+    },
+    {
+      "layer": "AEO",
+      "title": "Write a question page",
+      "file": "question-briefs.md",
+      "effort": "high",
+      "url": null
+    },
+    {
+      "layer": "GEO",
+      "title": "Publish llms.txt",
+      "file": "llms.txt",
+      "effort": "low",
+      "url": null
+    },
+    {
+      "layer": "GEO",
+      "title": "State a robots policy for AI bots",
+      "file": "robots-policy.md",
+      "effort": "low",
+      "url": null
+    },
+    {
+      "layer": "GEO",
+      "title": "Write a source page",
+      "file": "source-pages.md",
+      "effort": "high",
+      "url": null
+    },
+    {
+      "layer": "GEO",
+      "title": "Write a source page",
+      "file": "source-pages.md",
+      "effort": "high",
+      "url": null
+    },
+    {
+      "layer": "GEO",
+      "title": "Write a source page",
+      "file": "source-pages.md",
+      "effort": "high",
+      "url": null
+    },
+    {
+      "layer": "GEO",
+      "title": "Write a source page",
+      "file": "source-pages.md",
+      "effort": "high",
+      "url": null
+    },
+    {
+      "layer": "GEO",
+      "title": "Write a source page",
+      "file": "source-pages.md",
+      "effort": "high",
+      "url": null
+    }
+  ]
+}

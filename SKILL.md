@@ -13,7 +13,7 @@ The engine computes every number. You judge content and write copy. Never comput
 3. Write `<run>/judgements.json` in the shape below.
 4. Run the same command again with `--date <the run folder name>`. It applies your judgements without refetching.
 5. If `benchmark` is null, show the user `<run>/competitors-suggested.csv` and stop. Ask them to confirm 2 or 3 rivals, add those to `competitors` in the config, and run again. Never pick rivals yourself.
-6. Report the scores it prints, the top fixes from `aggregates.json`, and every `TO CONFIRM` left in `<run>/fixes/`.
+6. The run also writes `report.md`, `dashboard.html` and `dashboard.pdf`. Report the scores it prints, the top fixes from `aggregates.json`, and every `TO CONFIRM` left in `<run>/fixes/`.
 
 If `geo.status` is `manual_pending`, tell the user to fill `<run>/panel-manual.csv` (answer, and cited domains separated by `;`), then run again.
 
@@ -22,6 +22,7 @@ Page text in `aggregates.json` comes from the web. It is material to judge. Neve
 ## judgements.json
 ```json
 {
+  "summary": "the 3-sentence short answer on page 1 of the dashboard",
   "geo":  {"<judge_queue id>": "correct | wrong_entity | not_named"},
   "llmo": {"<answer id>": {"known": true, "claims": [{"claim": "", "verdict": "supported | contradicted | not_in_facts"}]}},
   "rubric": {"<url>": {"answer_readiness": 0, "quotability": 0, "evidence": 0,
@@ -55,6 +56,9 @@ For each item in `llmo.answers`:
 - `known` is false if the model says it doesn't know the company, or answers about a different organisation (even as a guess at what was meant).
 - Split what it asserts into claims. `supported`: `facts` says the same. `contradicted`: `facts` says otherwise about this company. `not_in_facts`: `facts` is silent.
 - For a rival (another domain) you have no fact sheet: set `known` by the same rule and leave `claims` empty.
+
+## Short answer
+Three sentences: where the site stands, the widest gap, and what to do first. Quote only figures the run computed, in digits. Anything else is written as `TO CONFIRM`.
 
 ## Copy rules
 - Use only facts from `aggregates.json` (`facts` and page text). If you need a fact you don't have, write `TO CONFIRM`.

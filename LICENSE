@@ -1,0 +1,32 @@
+ai-search-signals License
+(MIT terms with a citation requirement)
+
+Copyright (c) 2026 Abhineet Gupta
+
+Permission is granted, free of charge, to any person obtaining a copy of this
+software and its documentation (the "Software"), to use, copy, modify, merge,
+publish, distribute, sublicense and sell copies of the Software, and to permit
+others to do so, subject to these conditions:
+
+1. Notice. This copyright notice and these terms must be included in all copies
+   or substantial portions of the Software.
+
+2. Citation. If you publish or give to others anything that uses the Software,
+   is derived from it, or presents results it produced (for example an article,
+   talk, report, dashboard, product, service or fork), you must cite it in a
+   place a reader can see:
+
+       Gupta, Abhineet (2026). ai-search-signals.
+       https://github.com/PyDaft/ai-search-signals
+
+   Private evaluation that you do not share needs no citation.
+
+These terms do not cover third-party material quoted in the example runs, such
+as text from other websites or answers from AI models.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.

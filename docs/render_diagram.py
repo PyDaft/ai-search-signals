@@ -45,8 +45,8 @@ COLUMNS = [
         ("AGENT", "edit_note", "Copy and short answer", "TO CONFIRM when unsourced"),
     ]),
     ("OUTPUTS", [
-        ("ENGINE", "scoreboard", "report.md", "scorecard and fixes · CP4"),
-        ("ENGINE", "dashboard", "dashboard.pdf", "2 A4 pages · CP4"),
+        ("ENGINE", "scoreboard", "report.md", "scorecard and fixes"),
+        ("ENGINE", "dashboard", "dashboard.pdf", "2 A4 pages"),
         ("ENGINE", "folder_zip", "fixes/", "paste-ready, before and after"),
         ("MANUAL", "publish", "Apply fixes", "nothing is auto-deployed"),
     ]),

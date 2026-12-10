@@ -1,6 +1,8 @@
 import csv
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from engine import aeo, fixkit, seo
 from tests.support import BASE, FACTS, sample_crawl
@@ -90,3 +92,14 @@ class BuildTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoindexTest(unittest.TestCase):
+    def test_a_hidden_login_page_is_left_hidden(self):
+        pages = [{"url": f"{BASE}/app/auth", "h1s": ["Sign in"], "checks": {"indexable": False, "canonical": True, "h1": True}},
+                 {"url": f"{BASE}/product", "h1s": ["Product"], "checks": {"indexable": False, "canonical": True, "h1": True}}]
+        result = {"pages": pages, "site": {"missing_from_sitemap": [], "broken": [], "real_404": True}}
+        with tempfile.TemporaryDirectory() as folder:
+            kit = fixkit._Kit(Path(folder))
+            fixkit._technical(kit, result)
+        self.assertEqual([f["url"] for f in kit.fixes], [f"{BASE}/product"])

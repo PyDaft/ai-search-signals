@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Adaptive Data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adaptive Data is Adaption's real-time data optimization platform for AI training data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many languages does Adaptive Data support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adaptive Data supports 242 languages and localizations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need source data to start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. With Invent a Dataset you describe what you want a model to learn and get a structured dataset back."
+      }
+    }
+  ]
+}

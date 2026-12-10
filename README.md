@@ -2,11 +2,7 @@
 
 # ai-search-signals
 
-## Objective
-Find out how visible a site is to search engines and AI assistants, compare it with 2 or 3 rivals, and hand over the files that fix the gaps. The demo target is adaptionlabs.ai.
-
-## What it does
-It checks four layers.
+A Claude skill that checks how visible a site is to search engines and AI assistants, compares it with 2 or 3 rivals, and writes the files that fix the gaps.
 
 | Layer | Question |
 |---|---|
@@ -15,39 +11,72 @@ It checks four layers.
 | GEO | Do AI search engines cite it? |
 | LLMO | Does the model know the brand, and get it right? |
 
-A Python engine (standard library only) fetches each page once and computes every number. A Claude agent judges content and answers and writes the fix copy. Any fact it can't source is marked `TO CONFIRM`.
+A Python engine (standard library only) fetches each page once and computes every number. A Claude agent judges content and answers and writes the fix copy. A figure it can't trace to a fact sheet or a fetched page is written as `TO CONFIRM`, and nothing is ever deployed to a live site.
 
-## Impact
-A site owner sees where each rival is ahead, by layer, and which fix to do first. Today those four checks are usually separate jobs, and watching a score doesn't change it, so this skill puts the fix next to the finding.
+## Quickstart
 
-## Outcome
-One run is built to produce:
+Python 3.12, nothing to install. The sample site is saved in the repo, so this needs no network and no key (without Chrome or Edge you get the HTML and no PDF).
 
-- a scorecard by layer and a benchmark table against the confirmed rivals
-- a `fixes/` folder of paste-ready files with before and after text
-- a 2-page dashboard (`dashboard.pdf`) and `report.md` with the re-measure date
+```powershell
+git clone https://github.com/PyDaft/ai-search-signals
+```
 
-Nothing is deployed to any live site.
-
-## Status
-Checkpoint 3: the four layers, the rival comparison and the fix kit work. The report and dashboard are not built yet. The Gemini citation panel needs a key with Google Search grounding quota; without one, you fill `panel-manual.csv` by hand. See [SPEC.md](SPEC.md) and [BRIEF.md](BRIEF.md).
-
-Try it on the saved sample site (Python 3.12, no installs, no network):
+```powershell
+cd ai-search-signals
+```
 
 ```powershell
 py -3.12 -m engine.cli run --config samples/config.json
 ```
 
+For a real site, copy `config.example.json`, put `GEMINI_API_KEY` in `.env` and run it the same way. Google Search grounding needs billing turned on for the key's project. The first run suggests rivals and stops there; add the ones you confirm to `competitors` and run again.
+
+## Demo run: adaptionlabs.ai, 10 December 2026
+
+The whole run is in [runs/demo/adaptionlabs.ai/2026-12-10](runs/demo/adaptionlabs.ai/2026-12-10): start with [dashboard.pdf](runs/demo/adaptionlabs.ai/2026-12-10/dashboard.pdf).
+
+| Layer | Adaption | Together AI | Fireworks AI | Tonic.ai |
+|---|---|---|---|---|
+| SEO | 92 | 98 | 88 | 94 |
+| AEO | 38 | 15 | 40 | 9 |
+| GEO | 48 | 8 | 4 | 12 |
+| LLMO | 0 | 100 | 100 | 100 |
+| Overall | 44 | 55 | 58 | 54 |
+
+SEO and AEO here compare the same page types on every site (home and product pages). Across all 25 Adaption pages they are 82 and 36.
+
+Gemini reads Adaption's pages: they were cited in 48% of the answers that searched the web, though only 2 of 66 answers named the company. With browsing off it does not know Adaption at all, and answered about Adept AI instead. The run produced 70 fixes.
+
+Read these numbers with their limits. Only 25 of 66 unbranded answers searched the web, one model was asked each brand question once, and the rubric scores and brand judgements are an agent's opinion.
+
+## Three-minute walkthrough
+
+1. **0:00** Open `dashboard.pdf`, page 1. Read the short answer, then the scorecard: ahead on citations, last on model knowledge.
+2. **0:45** In your own run folder, show the LLMO answers in `aggregates.json` (`llmo.answers`). The model describes a different company. The published demo leaves page text and model answers out.
+3. **1:15** Page 2: the figures behind each score, and what a leader does that Adaption doesn't.
+4. **1:45** Open `fixes/`: `sameas.jsonld`, `titles-and-meta.csv`, `answer-first.md`. Each has before and after text.
+5. **2:30** Run the sample command from the quickstart and show the same files appear.
+
+## Limits
+
+- GEO runs on Gemini with Google Search grounding only. ChatGPT, Perplexity and Claude come later.
+- Pages are read as raw HTML. Anything drawn by JavaScript is not seen (on 10 December the AutoScientist page's improvement figures read 0% in raw HTML).
+- The honesty gate checks figures, so a person should read every other claim before pasting.
+- The three eval sets (12 cases each) are written, but pass rates have not been run yet.
+- `dashboard.html` loads the Outfit font from Google Fonts. The PDF has it embedded.
+
+## Tests
+
 ```powershell
 py -3.12 -m unittest
 ```
-
-For a real site, copy `config.example.json`, put `GEMINI_API_KEY` in `.env` and run it the same way. The first run suggests rivals and stops; add the ones you confirm to `competitors`.
-
-Eval pass rates (they need the agent's answers first):
 
 ```powershell
 py -3.12 -m tests.evals.run_evals
 ```
 
-For the MVP, GEO runs on Gemini with Google Search grounding only. ChatGPT, Perplexity and Claude come later.
+[SPEC.md](SPEC.md) is the one-page spec, [BRIEF.md](BRIEF.md) the brief.
+
+## Licence
+
+Free to use under [LICENSE](LICENSE), on one condition: cite it when you share anything built with it or any result it produced. GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).

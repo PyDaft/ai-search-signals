@@ -4,9 +4,24 @@
   "competitor_max_pages": 10,
   "k": 3,
   "llmo_runs": 1,
-  "engines": ["gemini"],
+  "engines": [
+    "gemini"
+  ],
   "model": "gemini-3.5-flash",
   "prompts": "data/adaption/prompts.csv",
   "facts": "data/adaption/facts.json",
-  "competitors": []
+  "competitors": [
+    {
+      "domain": "together.ai",
+      "name": "Together AI"
+    },
+    {
+      "domain": "fireworks.ai",
+      "name": "Fireworks AI"
+    },
+    {
+      "domain": "tonic.ai",
+      "name": "Tonic.ai"
+    }
+  ]
 }

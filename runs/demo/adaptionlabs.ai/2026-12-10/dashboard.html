@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How AI search sees Adaption, against 3 rivals</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=block" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { margin: 0; font-family: Outfit, system-ui, sans-serif; color: #2E3035; font-variant-numeric: tabular-nums; background: #fff }
+.page { width: 794px; height: 1122px; overflow: hidden; padding: 36px 48px 28px; display: flex; flex-direction: column; gap: 14px; break-after: page }
+.page:last-of-type { break-after: auto }
+.page > * { flex: none }
+i { font-style: normal }
+em { font-style: normal; font-size: 12px; color: #5F6368 }
+.tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 3px 9px; border: 1px solid #E6E7EA; border-radius: 6px; color: #5F6368; font-size: 11px; font-weight: 600; letter-spacing: .08em }
+.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #468AFF }
+h1 { margin: 0; font-size: 27px; line-height: 33px; font-weight: 500; letter-spacing: -.02em }
+h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500 }
+.sub { margin: -8px 0 0; font-size: 14px; font-weight: 300; color: #5F6368 }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.card { border: 1px solid #E6E7EA; border-radius: 10px; padding: 13px 16px; display: flex; flex-direction: column; gap: 7px }
+.card p { margin: 0; font-size: 12px; line-height: 17px; color: #4A4D53 }
+.card p.answer { font-size: 14px; line-height: 21px; color: #2E3035 }
+.blue { background: #F8FAFF; border-color: #D6E5FF }
+.green { background: #F2FBF6; border-color: #CBF7E1 }
+.label { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #6F737A }
+.muted { font-size: 11px; line-height: 15px; color: #6F737A }
+.bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 34px; column-gap: 8px; align-items: center; height: 22px; font-size: 12px }
+.bar b { text-align: right }
+.track { height: 10px; border-radius: 3px; background: #F4F5F7 }
+.track div { height: 10px; border-radius: 3px; background: #D3D6DB }
+.bar.own { font-weight: 600 }
+.bar.own .track div { background: #468AFF }
+.score { display: grid; column-gap: 8px; align-items: center; height: 40px; border-top: 1px solid #EEEFF1; font-size: 12px; color: #5F6368 }
+.score.head { height: 24px; border: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #6F737A; text-align: center }
+.score.head > span:first-child { text-align: left }
+.score.head .own { color: #1F5BD1 }
+.score.total { border-top: 1.5px solid #D3D6DB; color: #2E3035; font-size: 13px }
+.cell { justify-self: center; min-width: 40px; text-align: center; padding: 3px 6px; border-radius: 6px; font-size: 15px; font-weight: 500; color: #2E3035 }
+.cell.lead { background: #E5EEFF; color: #1F5BD1; font-weight: 600 }
+.gap { text-align: right; font-size: 13px; font-weight: 600; color: #5F6368 }
+.gap.behind { color: #A84A06 }
+.score.head .gap, .score.head > span:last-child { text-align: right }
+.chip { display: inline-block; padding: 1px 7px; margin-right: 8px; border-radius: 5px; border: 1px solid; font-size: 11px; font-weight: 600 }
+.SEO { background: #F1F2F4; border-color: #E6E7EA; color: #4A4D53 }
+.AEO { background: #FEEEE1; border-color: #FEE0C8; color: #A84A06 }
+.GEO { background: #F5F0FF; border-color: #E8DDFE; color: #6238B5 }
+.LLMO { background: #E0FCED; border-color: #CBF7E1; color: #007D53 }
+.fix { display: grid; grid-template-columns: 22px 54px minmax(0, 1fr) 86px 44px; column-gap: 8px; align-items: center; min-height: 36px; border-top: 1px solid #EEEFF1; font-size: 13px; line-height: 17px }
+.fix:first-of-type { border-top: 0 }
+.fix b { color: #6F737A }
+.fix .chip { justify-self: start; margin: 0 }
+.metric { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; border-top: 1px solid #EEEFF1; font-size: 13px; color: #5F6368 }
+.metric b { font-size: 15px; color: #2E3035; white-space: nowrap }
+.diff { display: flex; gap: 10px; align-items: center; min-height: 30px; font-size: 13px; border-top: 1px solid #EEEFF1 }
+.diff i { color: #1F5BD1 }
+.date { font-size: 20px; font-weight: 600 }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 11px; color: #6F737A; border-top: 1px solid #EEEFF1; padding-top: 9px }
+</style>
+</head>
+<body>
+<section class="page">
+<span class="tag">AI-SEARCH-SIGNALS · RUN REPORT</span>
+<h1>How AI search sees Adaption, against 3 rivals</h1>
+<p class="sub">SEO, AEO, GEO and LLMO, scored 0 to 100 on the same checks for every site.</p>
+<div class="two">
+<div class="card blue"><div class="label">THE SHORT ANSWER</div><p class="answer">AI search reads adaptionlabs.ai and cites it, but with browsing off the model does not know Adaption, although it knew every rival. Adaption is cited in 48% of searched answers and named in only 3% of all answers. Start by tying the official profiles to the site with Organization markup, then open each product page with a plain sentence that names Adaption.</p></div>
+<div class="card"><div class="label">GEO · SHARE OF CITATIONS</div><div><div class="bar own"><span>Adaption</span><div class="track"><div style="width:95%"></div></div><b>6%</b></div><div class="bar"><span>Tonic.ai</span><div class="track"><div style="width:24%"></div></div><b>1%</b></div><div class="bar"><span>Together AI</span><div class="track"><div style="width:16%"></div></div><b>1%</b></div><div class="bar"><span>Fireworks AI</span><div class="track"><div style="width:8%"></div></div><b><1%</b></div><div class="muted">All other domains: 91%</div></div><div class="muted">25 prompts × 3 runs on Gemini. 25 of 66 unbranded answers searched the web.</div></div>
+</div>
+<div class="card"><div class="label">SCORECARD · 0 TO 100 · LEADER HIGHLIGHTED</div><div><div class="score head" style="grid-template-columns:190px repeat(4,minmax(0,1fr)) 74px"><span>LAYER</span><span class="own">ADAPTION</span><span class="">TOGETHER AI</span><span class="">FIREWORKS AI</span><span class="">TONIC.AI</span><span>GAP</span></div><div class="score" style="grid-template-columns:190px repeat(4,minmax(0,1fr)) 74px"><span><i class="chip SEO">SEO</i>Can crawlers read and index it?</span><span class="cell">92</span><span class="cell lead">98</span><span class="cell">88</span><span class="cell">94</span><span class="gap behind">−6</span></div><div class="score" style="grid-template-columns:190px repeat(4,minmax(0,1fr)) 74px"><span><i class="chip AEO">AEO</i>Does the answer box quote it?</span><span class="cell">38</span><span class="cell">15</span><span class="cell lead">40</span><span class="cell">9</span><span class="gap behind">−2</span></div><div class="score" style="grid-template-columns:190px repeat(4,minmax(0,1fr)) 74px"><span><i class="chip GEO">GEO</i>Do AI engines cite it?</span><span class="cell lead">48</span><span class="cell">8</span><span class="cell">4</span><span class="cell">12</span><span class="gap">leads</span></div><div class="score" style="grid-template-columns:190px repeat(4,minmax(0,1fr)) 74px"><span><i class="chip LLMO">LLMO</i>Does the model know it?</span><span class="cell">0</span><span class="cell lead">100</span><span class="cell">100</span><span class="cell">100</span><span class="gap behind">−100</span></div><div class="score total" style="grid-template-columns:190px repeat(4,minmax(0,1fr)) 74px"><b>Overall, equal weights</b><span class="cell">44</span><span class="cell">55</span><span class="cell lead">58</span><span class="cell">54</span><span class="gap behind">−14</span></div></div><div class="muted">SEO and AEO compare the same page types on every site (home, product), without the rubric. Over every page read: SEO 82, AEO 36 (checks+rubric).</div></div>
+<div class="card"><div class="label">TOP 5 FIXES · RANKED BY GAP TO THE LEADER, THEN EFFORT</div><div><div class="fix"><b>01</b><i class="chip LLMO">LLMO</i><span>Link the official profiles with sameAs</span><em>Low effort</em><span class="gap behind">−100</span></div><div class="fix"><b>02</b><i class="chip LLMO">LLMO</i><span>Decide on ai-train=no</span><em>Low effort</em><span class="gap behind">−100</span></div><div class="fix"><b>03</b><i class="chip SEO">SEO</i><span>Rewrite the title (14 pages)</span><em>Low effort</em><span class="gap behind">−6</span></div><div class="fix"><b>04</b><i class="chip SEO">SEO</i><span>Rewrite the description (9 pages)</span><em>Low effort</em><span class="gap behind">−6</span></div><div class="fix"><b>05</b><i class="chip SEO">SEO</i><span>Add a canonical link</span><em>Low effort</em><span class="gap behind">−6</span></div></div><div class="muted">All 70 fixes are ready to paste in <a href="fixes/">fixes/</a>.</div></div>
+<div class="foot"><span>adaptionlabs.ai · run 2026-12-10 · full data in this run folder</span><span>Page 1 of 2</span></div>
+</section>
+<section class="page">
+<span class="tag">AI-SEARCH-SIGNALS · THE PROOF</span>
+<h2>What sits behind each score</h2>
+<div class="two"><div class="card"><div><i class="chip SEO">SEO</i></div><div><div class="metric"><span>Pages checked</span><b>25</b></div><div class="metric"><span>Pages passing every check</span><b>3 of 25</b></div><div class="metric"><span>Sitemap coverage</span><b>100%</b></div></div><p>Weakest check: title length, passed by 44% of pages.</p></div><div class="card"><div><i class="chip AEO">AEO</i></div><div><div class="metric"><span>Answer in first 60 words</span><b>8 of 20</b></div><div class="metric"><span>Pages with FAQ markup</span><b>0</b></div><div class="metric"><span>Content rubric</span><b>2.3 of 5</b></div></div><p>12 of 20 pages do not open with a direct answer.</p></div><div class="card"><div><i class="chip GEO">GEO</i></div><div><div class="metric"><span>Citation rate</span><b>48% (22 to 67)</b></div><div class="metric"><span>Answers naming it, unbranded</span><b>2 of 66</b></div><div class="metric"><span>Adaption pages cited</span><b>13</b></div></div><p>Cited in 48% of searched answers, named in 3% of all answers.</p></div><div class="card"><div><i class="chip LLMO">LLMO</i></div><div><div class="metric"><span>Answers that know it</span><b>0 of 4</b></div><div class="metric"><span>Right / wrong answers</span><b>0 / 0</b></div><div class="metric"><span>Profiles naming it</span><b>4 of 4</b></div></div><p>With browsing off, the model does not know Adaption.</p></div></div>
+<div class="card"><div class="label">WHAT A LAYER LEADER DOES THAT THIS SITE DOES NOT · OBSERVED ONLY</div><div><div class="diff"><i>&#10003;</i><span><b>Together AI</b> has FAQ markup; Adaption does not.</span></div><div class="diff"><i>&#10003;</i><span><b>Together AI</b> has a canonical link on every page; Adaption does not.</span></div><div class="diff"><i>&#10003;</i><span><b>Together AI</b> has a model that knows it with browsing off; Adaption does not.</span></div></div></div>
+<div class="two">
+<div class="card"><div class="label">METHOD</div><p>25 pages read on adaptionlabs.ai, raw HTML only; up to 10 per rival<br>25 prompts × 3 runs on gemini-3.5-flash with Google Search<br>LLMO: 1 model, browsing off, checked against facts.json<br>Rivals confirmed by a person; no fact sheet, so known or unknown only</p></div>
+<div class="card green"><div class="label">NEXT MEASUREMENT</div><span class="date">2026-12-24</span><p>SEO, AEO, GEO and the benchmark re-run after fixes ship. LLMO re-runs next quarter.</p></div>
+</div>
+<div class="foot"><span>adaptionlabs.ai · run 2026-12-10 · <a href="report.md">report.md</a></span><span>Page 2 of 2</span></div>
+</section>
+<script>
+document.body.setAttribute("data-overflow", Array.from(document.querySelectorAll(".page"))
+  .map(function (page, index) { return page.scrollHeight > page.clientHeight ? index + 1 : null; })
+  .filter(Boolean).join(","));
+</script>
+</body>
+</html>

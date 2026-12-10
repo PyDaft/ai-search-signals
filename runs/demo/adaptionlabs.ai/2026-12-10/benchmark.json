@@ -1,0 +1,82 @@
+{
+  "page_types": [
+    "home",
+    "product"
+  ],
+  "table": [
+    {
+      "layer": "SEO",
+      "site": 92,
+      "rivals": {
+        "together.ai": 98,
+        "fireworks.ai": 88,
+        "tonic.ai": 94
+      },
+      "leader": "together.ai",
+      "gap": 6
+    },
+    {
+      "layer": "AEO",
+      "site": 38,
+      "rivals": {
+        "together.ai": 15,
+        "fireworks.ai": 40,
+        "tonic.ai": 9
+      },
+      "leader": "fireworks.ai",
+      "gap": 2
+    },
+    {
+      "layer": "GEO",
+      "site": 48,
+      "rivals": {
+        "together.ai": 8,
+        "fireworks.ai": 4,
+        "tonic.ai": 12
+      },
+      "leader": "adaptionlabs.ai",
+      "gap": 0
+    },
+    {
+      "layer": "LLMO",
+      "site": 0,
+      "rivals": {
+        "together.ai": 100,
+        "fireworks.ai": 100,
+        "tonic.ai": 100
+      },
+      "leader": "together.ai",
+      "gap": 100
+    },
+    {
+      "layer": "Overall",
+      "site": 44,
+      "rivals": {
+        "fireworks.ai": 58,
+        "tonic.ai": 54,
+        "together.ai": 55
+      },
+      "leader": "fireworks.ai",
+      "gap": 14
+    }
+  ],
+  "failed": {},
+  "differences": [
+    {
+      "signal": "FAQ markup",
+      "leader": "together.ai"
+    },
+    {
+      "signal": "a canonical link on every page",
+      "leader": "together.ai"
+    },
+    {
+      "signal": "a model that knows it with browsing off",
+      "leader": "together.ai"
+    }
+  ],
+  "notes": [
+    "SEO and AEO compare the same page types on every site; AEO uses checks only.",
+    "Rivals have no fact sheet: LLMO shows known or unknown, not accuracy."
+  ]
+}

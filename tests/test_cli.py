@@ -13,7 +13,7 @@ class RunTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name)
         self.config = {"domain": "sample.test", "fixture_dir": str(ROOT / "samples" / "site"),
-                       "facts": str(ROOT / "samples" / "facts.json"), "runs_dir": str(self.tmp / "runs")}
+                       "facts": str(ROOT / "samples" / "facts.json"), "runs_dir": str(self.tmp / "runs"), "pdf": False}
 
     def run_once(self):
         file = self.tmp / "config.json"
@@ -77,6 +77,8 @@ class PanelRunTest(RunTest):
         self.assertEqual((rows["GEO"]["leader"], rows["GEO"]["gap"]), ("rival.test", 100))
         self.assertEqual(bench["page_types"], ["home", "pricing"])
         self.assertIn({"signal": "llms.txt", "leader": "rival.test"}, bench["differences"])
+        self.assertTrue((run_dir / "report.md").is_file())
+        self.assertTrue((run_dir / "dashboard.html").is_file())
         data = self.aggregates(run_dir)
         self.assertEqual(data["fixes"][0]["layer"], "GEO")
         self.assertEqual(data["geo"]["status"], "complete")

@@ -6,7 +6,8 @@ from engine import benchmark
 class PageTypeTest(unittest.TestCase):
     def test_types(self):
         cases = {"/": "home", "/pricing": "pricing", "/docs/start": "docs", "/blog/x": "blog",
-                 "/adaptive-data": "product", "/careers": "other", "/info/what-is-x": "other"}
+                 "/adaptive-data": "product",
+                 "/solutions/use-case/model-training": "product", "/product/inference": "product", "/careers": "other", "/info/what-is-x": "other"}
         for path, kind in cases.items():
             self.assertEqual(benchmark.page_type(f"https://x.test{path}"), kind, path)
 

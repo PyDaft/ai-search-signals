@@ -1,0 +1,243 @@
+{
+  "llmo": {
+    "adaptionlabs.ai-q1": {
+      "known": false,
+      "claims": []
+    },
+    "adaptionlabs.ai-q2": {
+      "known": false,
+      "claims": []
+    },
+    "adaptionlabs.ai-q3": {
+      "known": false,
+      "claims": []
+    },
+    "adaptionlabs.ai-q4": {
+      "known": false,
+      "claims": []
+    },
+    "together.ai-q1": {
+      "known": true,
+      "claims": []
+    },
+    "together.ai-q2": {
+      "known": true,
+      "claims": []
+    },
+    "together.ai-q3": {
+      "known": true,
+      "claims": []
+    },
+    "together.ai-q4": {
+      "known": true,
+      "claims": []
+    },
+    "fireworks.ai-q1": {
+      "known": true,
+      "claims": []
+    },
+    "fireworks.ai-q2": {
+      "known": true,
+      "claims": []
+    },
+    "fireworks.ai-q3": {
+      "known": true,
+      "claims": []
+    },
+    "fireworks.ai-q4": {
+      "known": true,
+      "claims": []
+    },
+    "tonic.ai-q1": {
+      "known": true,
+      "claims": []
+    },
+    "tonic.ai-q2": {
+      "known": true,
+      "claims": []
+    },
+    "tonic.ai-q3": {
+      "known": true,
+      "claims": []
+    },
+    "tonic.ai-q4": {
+      "known": true,
+      "claims": []
+    }
+  },
+  "geo": {
+    "p03-r1": "correct",
+    "p23-r1": "correct",
+    "p24-r1": "correct",
+    "p25-r1": "correct",
+    "p03-r2": "correct",
+    "p23-r2": "correct",
+    "p24-r2": "correct",
+    "p25-r2": "correct",
+    "p23-r3": "correct",
+    "p24-r3": "correct",
+    "p25-r3": "correct"
+  },
+  "rubric": {
+    "https://adaptionlabs.ai/": {
+      "answer_readiness": 3,
+      "quotability": 3,
+      "evidence": 2,
+      "depth": 2,
+      "freshness": 1,
+      "structure": 3
+    },
+    "https://adaptionlabs.ai/adaptive-data": {
+      "answer_readiness": 4,
+      "quotability": 4,
+      "evidence": 2,
+      "depth": 2,
+      "freshness": 0,
+      "structure": 3
+    },
+    "https://adaptionlabs.ai/auto-scientist": {
+      "answer_readiness": 4,
+      "quotability": 3,
+      "evidence": 0,
+      "depth": 2,
+      "freshness": 0,
+      "structure": 3
+    },
+    "https://adaptionlabs.ai/blog/visualize": {
+      "answer_readiness": 3,
+      "quotability": 3,
+      "evidence": 1,
+      "depth": 3,
+      "freshness": 4,
+      "structure": 3
+    },
+    "https://adaptionlabs.ai/invent-a-dataset": {
+      "answer_readiness": 4,
+      "quotability": 3,
+      "evidence": 0,
+      "depth": 2,
+      "freshness": 0,
+      "structure": 2
+    },
+    "https://adaptionlabs.ai/learn-more": {
+      "answer_readiness": 0,
+      "quotability": 0,
+      "evidence": 0,
+      "depth": 0,
+      "freshness": 0,
+      "structure": 0
+    },
+    "https://adaptionlabs.ai/blog/introducing-invent-a-dataset": {
+      "answer_readiness": 4,
+      "quotability": 3,
+      "evidence": 1,
+      "depth": 3,
+      "freshness": 3,
+      "structure": 3
+    },
+    "https://adaptionlabs.ai/blog/forge": {
+      "answer_readiness": 3,
+      "quotability": 3,
+      "evidence": 1,
+      "depth": 4,
+      "freshness": 3,
+      "structure": 3
+    },
+    "https://adaptionlabs.ai/blog/blueprint": {
+      "answer_readiness": 3,
+      "quotability": 3,
+      "evidence": 1,
+      "depth": 3,
+      "freshness": 3,
+      "structure": 3
+    },
+    "https://adaptionlabs.ai/blog/expand-your-world": {
+      "answer_readiness": 3,
+      "quotability": 3,
+      "evidence": 2,
+      "depth": 3,
+      "freshness": 3,
+      "structure": 3
+    }
+  },
+  "summary": "AI search reads adaptionlabs.ai and cites it, but with browsing off the model does not know Adaption, although it knew every rival. Adaption is cited in 48% of searched answers and named in only 3% of all answers. Start by tying the official profiles to the site with Organization markup, then open each product page with a plain sentence that names Adaption.",
+  "copy": {
+    "titles": {
+      "https://adaptionlabs.ai/auto-scientist": {
+        "title": "AutoScientist: Automated Model Training | Adaption"
+      },
+      "https://adaptionlabs.ai/invent-a-dataset": {
+        "title": "Invent a Dataset: Training Data from Intent | Adaption",
+        "description": "Invent a Dataset by Adaption creates training datasets from intent, without existing data, for support, regulated and low-resource language tasks."
+      },
+      "https://adaptionlabs.ai/blog/forge": {
+        "title": "Forge: Unstructured Documents to AI Datasets | Adaption"
+      },
+      "https://adaptionlabs.ai/blog/blueprint": {
+        "title": "Blueprint: A Specification Layer for Data | Adaption",
+        "description": "Blueprint by Adaption sets goals, tone, safety thresholds and content policies that shape every dataset Adaptive Data produces."
+      },
+      "https://adaptionlabs.ai/blog/expand-your-world": {
+        "title": "Expand Your World: Datasets in 242 Languages | Adaption",
+        "description": "Expand Your World, an Adaptive Data feature from Adaption, scales a dataset across 242 languages and localizations."
+      },
+      "https://adaptionlabs.ai/blog/autoscientist": {
+        "title": "AutoScientist: Automating Model Training | Adaption",
+        "description": "AutoScientist from Adaption runs the research loop behind model training, co-optimizing your data and recipes."
+      },
+      "https://adaptionlabs.ai/blog/adaption-research-grant-program": {
+        "title": "Adaption Research Grant Program for Academics",
+        "description": "The Adaption research grant program gives academic AI researchers free access to the platform."
+      },
+      "https://adaptionlabs.ai/grants": {
+        "title": "Adaption Grants for Academic AI Research"
+      },
+      "https://adaptionlabs.ai/blog/adaption-for-startups": {
+        "title": "Adaption for Startups: AI for Early-Stage Teams",
+        "description": "Adaption for Startups brings adaptive AI to early-stage teams building their own models and datasets."
+      },
+      "https://adaptionlabs.ai/learn-more": {
+        "title": "Contact the Adaption Team | Adaption"
+      },
+      "https://adaptionlabs.ai/adaption-for-startups": {
+        "title": "Adaption for Startups: AI for Early-Stage Teams"
+      }
+    },
+    "rewrites": {
+      "https://adaptionlabs.ai/": "Adaption is a full stack platform for custom model training, data optimization and continuous learning at inference.",
+      "https://adaptionlabs.ai/adaptive-data": "Adaptive Data is Adaption's real-time platform for optimizing, expanding and generating AI training data across 242 languages.",
+      "https://adaptionlabs.ai/auto-scientist": "AutoScientist is Adaption's system that automates the research loop behind model training: you set the outcome and it co-optimizes data and training recipes.",
+      "https://adaptionlabs.ai/invent-a-dataset": "Invent a Dataset is Adaption's feature that creates structured, training-ready datasets from a description of what you want a model to learn."
+    },
+    "faq": {
+      "https://adaptionlabs.ai/adaptive-data": [
+        {
+          "question": "What is Adaptive Data?",
+          "answer": "Adaptive Data is Adaption's real-time data optimization platform for AI training data."
+        },
+        {
+          "question": "How many languages does Adaptive Data support?",
+          "answer": "Adaptive Data supports 242 languages and localizations."
+        },
+        {
+          "question": "Do I need source data to start?",
+          "answer": "No. With Invent a Dataset you describe what you want a model to learn and get a structured dataset back."
+        }
+      ]
+    },
+    "briefs": [
+      {
+        "question": "Which platforms let me train a custom model and own the weights?",
+        "outline": "Open with a direct answer that names Adaption, then state plainly who owns the weights (TO CONFIRM), how training runs, and a dated example."
+      },
+      {
+        "question": "How do I extend a training dataset to low-resource languages?",
+        "outline": "Answer first with the Expand Your World steps, then show one worked dataset, the languages covered and a dated quality measure."
+      },
+      {
+        "question": "What is adaptive AI?",
+        "outline": "Define the term in two sentences, say how it differs from a static model, then show where Adaptive Data fits. Cite sources with dates."
+      }
+    ]
+  }
+}
