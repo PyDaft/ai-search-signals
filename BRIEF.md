@@ -77,6 +77,12 @@ CLI: `python -m engine.cli run --config config.json` produces a run folder with 
 ## Diagram mandate (all sub-agents)
 Before writing code, add `docs/architecture.png` in the Ledger style (ledger-diagrams skill). Show one overview, inputs → engine → agent → outputs, with each box labelled ENGINE, AGENT or MANUAL. Link the image at the top of the README and keep it in step with the code before every commit. Reference: the "Skill architecture diagrams" canvas, boards 00 to 04.
 
+## Checkpoints (stop and push at each)
+- **CP1:** SPEC.md, docs/architecture.png, and a short README.md (objective, what it does, impact, outcome). No engine code.
+- **CP2:** fetch, SEO, AEO and the fix kit with the TO CONFIRM gate, unit-tested on samples/, plus a run on the sample site.
+- **CP3:** GEO panel (Gemini, k=3, manual CSV fallback), LLMO and the competitor step. Suggest rivals, then stop for confirmation before running them.
+- **CP4:** report.md, the 2-page dashboard, the live adaptionlabs.ai run committed as the demo, and the full README.
+
 ## Build order
 1. SPEC.md, then the diagram.
 2. `fetch.py` with the raw corpus, robots and sitemap.
