@@ -51,3 +51,41 @@ class RunTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PanelRunTest(RunTest):
+    def setUp(self):
+        super().setUp()
+        self.config.update({"prompts": str(ROOT / "samples" / "prompts.csv"), "k": 2,
+                            "replies_fixture": str(ROOT / "samples" / "replies.json")})
+
+    def with_rival(self):
+        self.config["competitors"] = [{"domain": "rival.test", "name": "Rival Rows",
+                                       "fixture_dir": str(ROOT / "samples" / "rival")}]
+
+    def test_without_confirmed_rivals_it_suggests_and_stops_there(self):
+        run_dir = self.run_once()
+        self.assertIn("rival.test", (run_dir / "competitors-suggested.csv").read_text(encoding="utf-8"))
+        self.assertFalse((run_dir / "benchmark.json").exists())
+        self.assertFalse((run_dir / "competitors").exists())
+
+    def test_with_rivals_it_writes_the_benchmark(self):
+        self.with_rival()
+        run_dir = self.run_once()
+        bench = json.loads((run_dir / "benchmark.json").read_text(encoding="utf-8"))
+        rows = {r["layer"]: r for r in bench["table"]}
+        self.assertEqual((rows["GEO"]["leader"], rows["GEO"]["gap"]), ("rival.test", 100))
+        self.assertEqual(bench["page_types"], ["home", "pricing"])
+        self.assertIn({"signal": "llms.txt", "leader": "rival.test"}, bench["differences"])
+        data = self.aggregates(run_dir)
+        self.assertEqual(data["fixes"][0]["layer"], "GEO")
+        self.assertEqual(data["geo"]["status"], "complete")
+
+    def test_without_a_key_the_panel_is_a_manual_sheet(self):
+        del self.config["replies_fixture"]
+        self.config["engines"] = []
+        run_dir = self.run_once()
+        self.assertTrue((run_dir / "panel-manual.csv").is_file())
+        data = self.aggregates(run_dir)
+        self.assertEqual(data["geo"]["status"], "manual_pending")
+        self.assertEqual(data["llmo"]["status"], "skipped")

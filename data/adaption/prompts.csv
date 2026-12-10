@@ -1,0 +1,26 @@
+prompt,tier,query_type,target_engines,notes
+What are the best platforms for optimizing AI training data?,buy,category,gemini,
+Best platforms to fine-tune a custom LLM without an ML research team,buy,category,gemini,
+Which companies offer continuous learning for production AI models?,buy,category,gemini,
+Best synthetic data generation platforms for LLM training,buy,category,gemini,
+What are the best LLM fine-tuning platforms for enterprises?,buy,category,gemini,
+Which platforms let me train a custom model and own the weights?,buy,category,gemini,
+Best platforms to build a custom healthcare AI model,buy,category,gemini,
+Best LLM fine-tuning platforms for financial services,buy,category,gemini,
+Alternatives to Together AI for fine-tuning open-weight models,buy,comparison,gemini,
+How can I reduce my company's AI token spend?,solve,how-to,gemini,
+How do I improve LLM accuracy without retraining the model?,solve,how-to,gemini,
+How do I create a training dataset when I have no seed data?,solve,how-to,gemini,
+How can I automatically check the quality of an LLM training dataset?,solve,how-to,gemini,
+How do I make inference cheaper and better over time?,solve,how-to,gemini,
+Why does my fine-tuned model perform worse and how do I fix it?,solve,how-to,gemini,
+How do I extend a training dataset to low-resource languages?,solve,how-to,gemini,
+How can I automate the research loop for model training?,solve,how-to,gemini,
+What is adaptive AI?,learn,definition,gemini,
+What is continual learning in machine learning?,learn,definition,gemini,
+RAG vs fine-tuning vs continual learning: which should I use?,learn,comparison,gemini,
+Synthetic data vs real data for training AI models,learn,comparison,gemini,
+What does it cost a company to train on bad data?,learn,definition,gemini,
+What is Adaption Labs?,learn,branded,gemini,names the brand; reported apart
+"Who founded Adaption, the adaptive AI company?",learn,branded,gemini,names the brand; reported apart
+What does Adaption's Adaptive Data product do?,buy,branded,gemini,names the brand; reported apart

@@ -1,0 +1,106 @@
+{
+  "name": "Adaption",
+  "spellings": [
+    "Adaption",
+    "Adaption Labs",
+    "AdaptionLabs"
+  ],
+  "definition": {
+    "value": "Adaption is a full-stack platform for custom model development, dataset optimization, and continuous learning.",
+    "source": "https://adaptionlabs.ai/info/what-is-adaption"
+  },
+  "url": {
+    "value": "https://adaptionlabs.ai/",
+    "source": "https://adaptionlabs.ai/"
+  },
+  "founded": {
+    "value": "2025",
+    "source": "https://adaptionlabs.ai/"
+  },
+  "founders": [
+    {
+      "value": "Sara Hooker",
+      "source": "https://adaptionlabs.ai/"
+    },
+    {
+      "value": "Sudip Roy",
+      "source": "https://adaptionlabs.ai/"
+    }
+  ],
+  "founder_roles": {
+    "value": "Sara Hooker is co-founder and CEO. Sudip Roy is co-founder and CTO.",
+    "source": "https://adaptionlabs.ai/"
+  },
+  "scientific_lead": {
+    "value": "Hugo Larochelle",
+    "source": "https://adaptionlabs.ai/blog/hugo-larochelle"
+  },
+  "funding": {
+    "value": "$50 million seed round led by Emergence Capital, reported February 2026.",
+    "source": "https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/"
+  },
+  "pillars": [
+    {
+      "value": "Adaptive Data",
+      "source": "https://adaptionlabs.ai/"
+    },
+    {
+      "value": "Adaptive Intelligence",
+      "source": "https://adaptionlabs.ai/"
+    },
+    {
+      "value": "Adaptive Interfaces",
+      "source": "https://adaptionlabs.ai/"
+    }
+  ],
+  "products": [
+    {
+      "value": "Invent a Dataset, part of Adaptive Data",
+      "source": "https://adaptionlabs.ai/info/what-is-adaption"
+    },
+    {
+      "value": "AutoScientist, part of Adaptive Intelligence",
+      "source": "https://adaptionlabs.ai/"
+    },
+    {
+      "value": "Visualize, part of Adaptive Interfaces",
+      "source": "https://adaptionlabs.ai/info/what-is-adaption"
+    }
+  ],
+  "languages": {
+    "value": "242 languages",
+    "source": "https://adaptionlabs.ai/adaptive-data"
+  },
+  "profiles": [
+    {
+      "value": "https://x.com/adaption_ai",
+      "source": "https://adaptionlabs.ai/"
+    },
+    {
+      "value": "https://www.linkedin.com/company/adaption-labs",
+      "source": "https://adaptionlabs.ai/"
+    },
+    {
+      "value": "https://www.youtube.com/@Adaption-AI",
+      "source": "https://adaptionlabs.ai/"
+    },
+    {
+      "value": "https://discord.gg/sHhG8kwVav",
+      "source": "https://adaptionlabs.ai/"
+    }
+  ],
+  "category_peers": [
+    {
+      "value": "together.ai",
+      "source": "BRIEF.md"
+    },
+    {
+      "value": "openpipe.ai",
+      "source": "BRIEF.md"
+    },
+    {
+      "value": "fireworks.ai",
+      "source": "BRIEF.md"
+    }
+  ]
+}

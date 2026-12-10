@@ -26,22 +26,22 @@ TONES = {
 COLUMNS = [
     ("INPUTS", [
         ("MANUAL", "language", "config.json", "domain, k, rivals"),
-        ("MANUAL", "list_alt", "prompts.csv", "buy, solve, learn · CP3"),
+        ("MANUAL", "list_alt", "prompts.csv", "buy, solve, learn"),
         ("MANUAL", "fact_check", "facts.json", "every fact with a source"),
-        ("MANUAL", "how_to_reg", "Confirm rivals", "2 or 3, before they run · CP3"),
+        ("MANUAL", "how_to_reg", "Confirm rivals", "2 or 3, before they run"),
     ]),
     ("ENGINE · STDLIB PYTHON", [
         ("ENGINE", "download", "Fetch once", "pages, robots, sitemap"),
         ("ENGINE", "travel_explore", "SEO", "crawl and index checks"),
         ("ENGINE", "format_quote", "AEO", "answer extraction checks"),
-        ("ENGINE", "hub", "GEO", "Gemini citation panel · CP3"),
-        ("ENGINE", "psychology", "LLMO", "answers, browsing off · CP3"),
-        ("ENGINE", "calculate", "Score and benchmark", "gap to leader · CP3"),
+        ("ENGINE", "hub", "GEO", "Gemini citation panel"),
+        ("ENGINE", "psychology", "LLMO", "answers, browsing off"),
+        ("ENGINE", "calculate", "Score and benchmark", "gap to leader"),
     ]),
     ("AGENT · READS AGGREGATES", [
         ("AGENT", "grading", "Rubric scoring", "6 parts, 0 to 5"),
-        ("AGENT", "gavel", "Answer judging", "brand named correctly · CP3"),
-        ("AGENT", "rule", "Claim matching", "claims vs facts.json · CP3"),
+        ("AGENT", "gavel", "Answer judging", "brand named correctly"),
+        ("AGENT", "rule", "Claim matching", "claims vs facts.json"),
         ("AGENT", "edit_note", "Copy and short answer", "TO CONFIRM when unsourced"),
     ]),
     ("OUTPUTS", [

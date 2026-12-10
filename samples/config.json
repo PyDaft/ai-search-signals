@@ -1,7 +1,11 @@
 {
   "domain": "sample.test",
   "max_pages": 25,
+  "k": 2,
   "fixture_dir": "samples/site",
+  "replies_fixture": "samples/replies.json",
+  "prompts": "samples/prompts.csv",
   "facts": "samples/facts.json",
-  "runs_dir": "runs"
+  "runs_dir": "runs",
+  "competitors": []
 }

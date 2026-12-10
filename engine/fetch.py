@@ -174,12 +174,15 @@ def crawl(config, run_dir, get=http_get):
                 queue.append((target, None))
 
     probe = get(urljoin(base, PROBE_PATH))
+    llms = get(urljoin(base, "/llms.txt"))
+    has_llms = llms.status == 200 and "html" not in llms.headers.get("content-type", "")
     manifest = {
         "domain": config["domain"],
         "base": base,
         "pages": pages,
         "robots": {"status": robots_response.status, "text": robots_text},
         "sitemap": sitemap,
+        "llms_txt": {"status": 200 if has_llms else 404, "text": _decode(llms) if has_llms else ""},
         "probe_404": {"url": urljoin(base, PROBE_PATH), "status": probe.status},
     }
     manifest_file.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

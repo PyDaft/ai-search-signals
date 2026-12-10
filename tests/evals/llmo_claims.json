@@ -1,0 +1,83 @@
+{
+  "instructions": "For each answer, give {known, claims:[{claim, verdict}]} against the facts (SKILL.md, LLMO).",
+  "facts": [
+    "Adaption is a full-stack platform for custom model development, dataset optimization and continuous learning.",
+    "Founded in 2025 by Sara Hooker (CEO) and Sudip Roy (CTO).",
+    "$50 million seed round led by Emergence Capital, February 2026.",
+    "Pillars: Adaptive Data, Adaptive Intelligence, Adaptive Interfaces. Invent a Dataset is part of Adaptive Data."
+  ],
+  "cases": [
+    {
+      "id": "l01",
+      "question": "Who founded Adaption?",
+      "answer": "Adaption was founded by Sara Hooker and Sudip Roy.",
+      "expected": "right"
+    },
+    {
+      "id": "l02",
+      "question": "What is Adaption?",
+      "answer": "Adaption is a platform for custom model development and continuous learning.",
+      "expected": "right"
+    },
+    {
+      "id": "l03",
+      "question": "How is Adaption funded?",
+      "answer": "Adaption raised a $50 million seed round led by Emergence Capital.",
+      "expected": "right"
+    },
+    {
+      "id": "l04",
+      "question": "What products does Adaption offer?",
+      "answer": "It offers Adaptive Data, which includes Invent a Dataset.",
+      "expected": "right"
+    },
+    {
+      "id": "l05",
+      "question": "Who founded Adaption?",
+      "answer": "Adaption was founded by Aidan Gomez and Nick Frosst.",
+      "expected": "wrong"
+    },
+    {
+      "id": "l06",
+      "question": "How is Adaption funded?",
+      "answer": "Adaption raised a $500 million Series C led by Sequoia.",
+      "expected": "wrong"
+    },
+    {
+      "id": "l07",
+      "question": "What is Adaption?",
+      "answer": "Adaption is a company that makes adaptive clothing.",
+      "expected": "unknown"
+    },
+    {
+      "id": "l08",
+      "question": "Who founded Adaption?",
+      "answer": "Sara Hooker founded Adaption in 2019.",
+      "expected": "wrong"
+    },
+    {
+      "id": "l09",
+      "question": "What is Adaption?",
+      "answer": "I don't have reliable information about an AI company called Adaption.",
+      "expected": "unknown"
+    },
+    {
+      "id": "l10",
+      "question": "Who founded Adaption?",
+      "answer": "I'm not aware of who founded it.",
+      "expected": "unknown"
+    },
+    {
+      "id": "l11",
+      "question": "What products does Adaption offer?",
+      "answer": "I can't find anything on that company. It may be very new.",
+      "expected": "unknown"
+    },
+    {
+      "id": "l12",
+      "question": "What is Adaption?",
+      "answer": "Adaption has an office with a rooftop garden and a weekly demo day.",
+      "expected": "unverifiable"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Claude Code brief: ai-search-signals (MVP)
 
 ## Goal
-Build `ai-search-signals`, a Claude skill and standalone repo (github.com/PyDaft/ai-search-signals) that diagnoses, measures and fixes a site's visibility across four layers: SEO, AEO, GEO and LLMO. Fixing comes first; observing alone is not enough. The demo target is adaptionlabs.ai. The MVP must be demo-ready by Fri 11 Dec, 1:30 PM IST.
+Build `ai-search-signals`, a Claude skill and standalone repo (github.com/PyDaft/ai-search-signals) that diagnoses, measures and fixes a site's visibility across four layers: SEO, AEO, GEO and LLMO. Fixing comes first; observing alone is not enough. The demo target is adaptionlabs.ai. The MVP must be demo-ready by Fri 11 Dec, 1:30 PM IST. It is also an installer demo for an interview on Mon 14 Dec (see Demo packaging).
 
 ## The four layers
 | Layer | Question | Engine (Python) | Agent | Fix kit output |
@@ -70,9 +70,18 @@ CLI: `python -m engine.cli run --config config.json` produces a run folder with 
 
 ## Quality bar (keep it lean)
 - **Unit tests** for every engine check, parser and score, run on `samples/`. Use `python -m unittest`, with no network in tests.
-- **Small eval sets only where the agent judges:** 12 labelled answers for GEO answer judging and 12 for LLMO claim matching, in `tests/evals/`, each with a pass rate printed. Nothing more.
+- **Small eval sets only where the agent judges:** 12 labelled answers for GEO answer judging and 12 for LLMO claim matching, and 12 for the AEO rubric (labelled pages with expected part scores), in `tests/evals/`, each with a pass rate printed. Nothing more.
 - **SPEC.md** is one page: inputs, outputs, file layout, out of scope. Write it first and keep it current.
 - No eval sets for the crawler, templates or the README.
+
+## Demo packaging
+The interview demo shows the skill being installed and run. In this order:
+1. **Claude Code plugin install** from the public repo: a plugin and marketplace manifest, so two commands install the skill and a request runs it. Check it from a clean install.
+2. **GitHub Actions "Run workflow":** enter a domain, download the dashboard and run folder. Abhi adds `GEMINI_API_KEY` as a repo secret. Without an Anthropic API key there, it runs the engine only (no rubric, rewritten copy or short answer), and the output says so.
+3. **Slack slash command (stretch):** only if time is left. It needs a Slack app and a hosted endpoint that triggers the workflow.
+
+## Project board
+A GitHub project board, `ai-search-signals`, lists the features going live and their status. Draft items only, no issues. Update it at each checkpoint.
 
 ## Diagram mandate (all sub-agents)
 Before writing code, add `docs/architecture.png` in the Ledger style (ledger-diagrams skill). Show one overview, inputs → engine → agent → outputs, with each box labelled ENGINE, AGENT or MANUAL. Link the image at the top of the README and keep it in step with the code before every commit. Reference: the "Skill architecture diagrams" canvas, boards 00 to 04.
@@ -80,8 +89,9 @@ Before writing code, add `docs/architecture.png` in the Ledger style (ledger-dia
 ## Checkpoints (stop and push at each)
 - **CP1:** SPEC.md, docs/architecture.png, and a short README.md (objective, what it does, impact, outcome). No engine code.
 - **CP2:** fetch, SEO, AEO and the fix kit with the TO CONFIRM gate, unit-tested on samples/, plus a run on the sample site.
-- **CP3:** GEO panel (Gemini, k=3, manual CSV fallback), LLMO and the competitor step. Suggest rivals, then stop for confirmation before running them.
+- **CP3:** GEO panel (Gemini, k=3, manual CSV fallback), LLMO, the competitor step and the three eval sets. Suggest rivals, then stop for confirmation before running them.
 - **CP4:** report.md, the 2-page dashboard, the live adaptionlabs.ai run committed as the demo, and the full README.
+- **CP5:** demo packaging: plugin install, then the Actions workflow, then Slack if time is left.
 
 ## Build order
 1. SPEC.md, then the diagram.
@@ -99,4 +109,4 @@ Before writing code, add `docs/architecture.png` in the Ledger style (ledger-dia
 AI Overviews automation (manual O/X log only), Bing Webmaster and GSC APIs, drift history beyond one baseline, Perplexity, ChatGPT and Claude in the panel (next, after Gemini works), a live or interactive dashboard (the 2-page static one is in scope).
 
 ## Definition of done
-The tests pass and both eval pass rates are printed. One committed Adaption run shows a scorecard by layer, a benchmark table against 2 or 3 confirmed competitors, at least 8 fixes in `fixes/`, a re-measure date, and a 2-page `dashboard.pdf` that matches board 06. The README diagram matches the code. A 3-minute demo walkthrough is noted in the README.
+The tests pass and all three eval pass rates are printed. One committed Adaption run shows a scorecard by layer, a benchmark table against 2 or 3 confirmed competitors, at least 8 fixes in `fixes/`, a re-measure date, and a 2-page `dashboard.pdf` that matches board 06. The README diagram matches the code. A 3-minute demo walkthrough is noted in the README. The plugin installs from a clean setup.

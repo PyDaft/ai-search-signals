@@ -1,0 +1,150 @@
+{
+  "instructions": "Score each page text on the six-part rubric (SKILL.md).",
+  "facts": [],
+  "cases": [
+    {
+      "id": "r01",
+      "text": "What is data deduplication?\nData deduplication removes repeated rows from a training set before training.\nWhy does it matter?\nIn a March 2026 test on a public set, 12% of rows were duplicates (source: our audit, linked).\nHow do you do it?\n1. Hash each row.\n2. Drop exact matches.\n3. Compare near matches with embeddings.\nWhat can go wrong?\nNear matches that differ in the label need a human check.\nUpdated 2 June 2026.",
+      "expected": {
+        "answer_readiness": 5,
+        "quotability": 5,
+        "evidence": 5,
+        "depth": 4,
+        "freshness": 5,
+        "structure": 5
+      }
+    },
+    {
+      "id": "r02",
+      "text": "Welcome. Better data. Faster models. Join us.",
+      "expected": {
+        "answer_readiness": 0,
+        "quotability": 1,
+        "evidence": 0,
+        "depth": 0,
+        "freshness": 0,
+        "structure": 1
+      }
+    },
+    {
+      "id": "r03",
+      "text": "Acme is a data cleaning service for machine learning teams.",
+      "expected": {
+        "answer_readiness": 4,
+        "quotability": 4,
+        "evidence": 0,
+        "depth": 0,
+        "freshness": 0,
+        "structure": 1
+      }
+    },
+    {
+      "id": "r04",
+      "text": "Our story began long ago. We love data and the people who work with it. We believe the future is bright and we cannot wait to share it with you all. Stay tuned for what comes next.",
+      "expected": {
+        "answer_readiness": 0,
+        "quotability": 0,
+        "evidence": 0,
+        "depth": 1,
+        "freshness": 0,
+        "structure": 1
+      }
+    },
+    {
+      "id": "r05",
+      "text": "What does it cost?\nA team plan costs $49 a month.\nIs there a free tier?\nYes, for the first thousand rows.",
+      "expected": {
+        "answer_readiness": 5,
+        "quotability": 5,
+        "evidence": 2,
+        "depth": 2,
+        "freshness": 0,
+        "structure": 4
+      }
+    },
+    {
+      "id": "r06",
+      "text": "In May 2026 we measured a 40% cut in labelling time across 3 customer sets after one dedupe pass. The method and the raw counts are published in the linked report.",
+      "expected": {
+        "answer_readiness": 2,
+        "quotability": 4,
+        "evidence": 5,
+        "depth": 2,
+        "freshness": 4,
+        "structure": 1
+      }
+    },
+    {
+      "id": "r07",
+      "text": "Connecting a dataset takes three steps: upload the file, pick the label column and start the pass.\nStep 1: upload\nCSV and JSON work.\nStep 2: pick\nChoose one column.\nStep 3: start\nThe report arrives by email.",
+      "expected": {
+        "answer_readiness": 4,
+        "quotability": 4,
+        "evidence": 1,
+        "depth": 3,
+        "freshness": 0,
+        "structure": 5
+      }
+    },
+    {
+      "id": "r08",
+      "text": "Login",
+      "expected": {
+        "answer_readiness": 0,
+        "quotability": 0,
+        "evidence": 0,
+        "depth": 0,
+        "freshness": 0,
+        "structure": 0
+      }
+    },
+    {
+      "id": "r09",
+      "text": "Cleaning data is important for many reasons and there are many ways to think about it, and while some teams prefer one approach others prefer another, and it really depends on what you are trying to do, which is something only you can know after looking carefully at your own situation and goals and constraints over time.",
+      "expected": {
+        "answer_readiness": 1,
+        "quotability": 0,
+        "evidence": 0,
+        "depth": 1,
+        "freshness": 0,
+        "structure": 0
+      }
+    },
+    {
+      "id": "r10",
+      "text": "Release notes\n2 June 2026: Parquet support added.\n14 May 2026: faster dedupe pass.\n3 April 2026: new report page.",
+      "expected": {
+        "answer_readiness": 1,
+        "quotability": 3,
+        "evidence": 2,
+        "depth": 1,
+        "freshness": 5,
+        "structure": 4
+      }
+    },
+    {
+      "id": "r11",
+      "text": "How do I remove duplicate rows?\nHash every row and drop exact matches. Then compare near matches by similarity and review pairs whose labels differ.",
+      "expected": {
+        "answer_readiness": 5,
+        "quotability": 5,
+        "evidence": 1,
+        "depth": 2,
+        "freshness": 0,
+        "structure": 3
+      }
+    },
+    {
+      "id": "r12",
+      "text": "Trusted by teams everywhere. 10x your results. The only platform you will ever need.",
+      "expected": {
+        "answer_readiness": 0,
+        "quotability": 1,
+        "evidence": 0,
+        "depth": 0,
+        "freshness": 0,
+        "structure": 1
+      }
+    }
+  ]
+}

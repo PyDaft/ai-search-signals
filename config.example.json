@@ -1,0 +1,12 @@
+{
+  "domain": "adaptionlabs.ai",
+  "max_pages": 25,
+  "competitor_max_pages": 10,
+  "k": 3,
+  "llmo_runs": 1,
+  "engines": ["gemini"],
+  "model": "gemini-3.5-flash",
+  "prompts": "data/adaption/prompts.csv",
+  "facts": "data/adaption/facts.json",
+  "competitors": []
+}

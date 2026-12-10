@@ -1,6 +1,6 @@
 # SPEC: ai-search-signals (MVP)
 
-Diagnose, measure and fix a site's visibility in SEO, AEO, GEO and LLMO, read against 2 or 3 rivals. Full brief: `BRIEF.md`. Status: CP2. Fetch, SEO, AEO and the SEO/AEO fix kit are built; GEO, LLMO, rivals, report and dashboard are not.
+Diagnose, measure and fix a site's visibility in SEO, AEO, GEO and LLMO, read against 2 or 3 rivals. Full brief: `BRIEF.md`. Status: CP3. The four layers, rival comparison and fix kit are built; the report, dashboard and demo packaging are not.
 
 ## Inputs
 | File | Holds |
@@ -24,6 +24,9 @@ A price, count, date or claim not in `facts.json` or a fetched page is written a
 - **SEO**, share of pages passing, weighted: indexable 20, title 30-60 characters 15, description 70-160 characters 10, one H1 10, canonical 15, valid JSON-LD 10; plus sitemap coverage 15 and a real 404 5.
 - **AEO checks**: answer in the first 60 words 50, figures with a year in the same block 25, FAQ markup matching visible text 25. A part with nothing to check is left out. Legal, login, booking and `noindex` pages are skipped.
 - **AEO with rubric**: half checks, half the agent's six-part rubric.
+- **GEO**: citation rate on prompts that don't name the brand, grounded answers only. Spread is the lowest and highest rate across the k runs. Share of citations counts a domain once per answer.
+- **LLMO**: share of browsing-off answers where the model knows this company. Another company with a similar name counts as unknown. Right and wrong claims are reported beside it, for the site only.
+- **Benchmark**: SEO and AEO checks are averaged over page types every site has; AEO leaves the rubric out so all sites use one basis. Gap is leader minus site. Overall averages the layers measured for every site. Fixes are ranked by gap, then effort.
 - The first-60-words check is a heuristic: a full sentence naming the brand or the H1 topic, with a verb such as is, helps or builds. Pages are read as raw HTML, with no JavaScript.
 
 ## Outputs (`runs/<domain>/<date>/`)
@@ -40,7 +43,7 @@ A price, count, date or claim not in `facts.json` or a fetched page is written a
 ## File layout
 ```
 SKILL.md  SPEC.md  README.md  config.example.json  .env.example
-engine/     fetch page seo aeo score fixkit cli   (later: geo llmo benchmark dashboard)
+engine/     fetch page seo aeo gemini geo llmo benchmark score fixkit cli   (later: dashboard)
 templates/  dashboard.html
 data/adaption/   samples/   tests/ (with tests/evals/)
 docs/       architecture.png, render_diagram.py
@@ -49,7 +52,10 @@ runs/       gitignored, except runs/demo/
 Run: `python -m engine.cli run --config samples/config.json`
 
 ## Tests
-`python -m unittest` on `samples/`, no network. Two evals of 12 cases each: GEO answer judging and LLMO claim matching, each printing a pass rate.
+`python -m unittest` on `samples/`, no network. Three evals of 12 cases each: GEO answer judging, LLMO claim matching and the AEO rubric, each printing a pass rate.
+
+## Demo packaging (CP5)
+Claude Code plugin install, a GitHub Actions "Run workflow" (engine only without an Anthropic key), and a Slack command if time is left.
 
 ## Out of scope
 AI Overviews automation, Bing Webmaster and GSC APIs, drift history beyond one baseline, Perplexity, ChatGPT and Claude in the panel, a live dashboard, deploying fixes to any site.

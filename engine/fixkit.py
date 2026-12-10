@@ -211,3 +211,88 @@ def build(out, manifest, run_dir, seo_result, aeo_result, facts, copy=None):
                            f"could not be traced to facts.json or a fetched page read `{TBC}`.\n"
                            "The check covers numbers only, so read every claim before publishing.\n")
     return kit.fixes
+
+
+SEARCH_BOTS = ("OAI-SearchBot", "Claude-SearchBot", "PerplexityBot")
+FETCH_BOTS = ("ChatGPT-User", "Claude-User", "Perplexity-User")
+TRAINING_BOTS = ("GPTBot", "ClaudeBot", "Google-Extended", "CCBot")
+
+
+def _default_disallows(robots):
+    """A bot with its own group ignores the * group, so those rules must be repeated."""
+    rules, agents, in_rules = [], [], False
+    for line in robots.splitlines():
+        name, _, value = line.split("#")[0].partition(":")
+        name, value = name.strip().lower(), value.strip()
+        if name == "user-agent":
+            agents = [value] if in_rules else agents + [value]
+            in_rules = False
+        elif name in ("allow", "disallow"):
+            in_rules = True
+            if "*" in agents and name == "disallow" and value:
+                rules.append(f"Disallow: {value}")
+    return rules
+
+
+def _robots_after(robots):
+    rules = _default_disallows(robots)
+    lines = [robots.rstrip(), "", "# AI search: lets answer engines cite the site"]
+    lines += [f"User-agent: {bot}" for bot in SEARCH_BOTS] + (rules or ["Allow: /"])
+    lines += ["", "# Live fetch: a person asked an assistant to open a page"]
+    lines += [f"User-agent: {bot}" for bot in FETCH_BOTS] + (rules or ["Allow: /"])
+    lines += ["", f"# Training: allow or block is the owner's choice ({TBC})"]
+    lines += [f"# User-agent: {bot}" for bot in TRAINING_BOTS]
+    return "\n".join(lines).strip()
+
+
+def build_ai(out, manifest, run_dir, facts, geo=None, profiles=()):
+    """GEO and LLMO fixes."""
+    kit = _Kit(out)
+    base = manifest["base"]
+    name = facts.get("name") or TBC
+
+    pages = [f"- [{doc.title or entry['url']}]({entry['url']}): {doc.description or TBC}"
+             for entry, doc in seo.pages_of(manifest, run_dir)
+             if seo.is_indexable(doc, entry["headers"]) and not aeo.is_utility(entry["url"])]
+    llms = "\n".join([f"# {name}", "", f"> {_value(facts.get('definition')) or TBC}", "", "## Pages", *pages])
+    kit.write("llms.txt", llms + "\n")
+    kit.note("llms.md", "llms.txt for the site root",
+             [(f"{base}llms.txt", manifest.get("llms_txt", {}).get("text") or "(no llms.txt)", llms)])
+    kit.add("GEO", "Publish llms.txt", "llms.txt", "low")
+
+    robots = manifest["robots"]["text"]
+    kit.note("robots-policy.md", "robots.txt by purpose: search, live fetch, training",
+             [(f"{base}robots.txt", robots or "(no robots.txt)", _robots_after(robots))])
+    kit.add("GEO", "State a robots policy for AI bots", "robots-policy.md", "low")
+
+    gaps = (geo or {}).get("uncited_prompts", [])
+    if gaps:
+        kit.note("source-pages.md", "Primary-source pages to write: prompts where the site was not cited",
+                 [(g["prompt"], f"cited instead: {', '.join(g['cited_instead']) or 'nobody'}",
+                   f"A page on your site answering: {g['prompt']}\nOpen with the answer in two sentences, "
+                   f"then evidence with dates and sources. Figures: {TBC}.") for g in gaps])
+        for _ in gaps:
+            kit.add("GEO", "Write a source page", "source-pages.md", "high")
+
+    links = [_value(p) for p in facts.get("profiles", [])]
+    if links:
+        kit.write("sameas.jsonld", json.dumps(
+            {"@context": "https://schema.org", "@type": "Organization", "name": name,
+             "url": _value(facts.get("url")) or base, "sameAs": links}, indent=2) + "\n")
+        kit.add("LLMO", "Link the official profiles with sameAs", "sameas.jsonld", "low")
+
+    weak = [(p["url"], f"could not be read (HTTP {p['status']})" if not p["readable"]
+             else "does not name the brand",
+             f"Check by hand: name '{name}', one-line definition and link to {base}")
+            for p in profiles if not p["readable"] or not p["names_brand"]]
+    if weak:
+        kit.note("profiles.md", "Profiles to check", weak)
+        kit.add("LLMO", "Make profile names and facts match", "profiles.md", "medium")
+
+    if re.search(r"ai-train\s*=\s*no", robots, re.I):
+        kit.note("content-signal.md", "The ai-train=no content signal",
+                 [(f"{base}robots.txt", "ai-train=no",
+                   "This asks that pages are not used to train models, so models are less likely to "
+                   f"learn the brand. Keep it or set ai-train=yes: owner's choice ({TBC}).")])
+        kit.add("LLMO", "Decide on ai-train=no", "content-signal.md", "low")
+    return kit.fixes

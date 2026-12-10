@@ -1,0 +1,9 @@
+{
+  "grounded": {
+    "default": {"candidates": [{"content": {"parts": [{"text": "Rival Rows and Acme Dataworks both clean training data."}]}, "groundingMetadata": {"webSearchQueries": ["clean training data"], "groundingChunks": [{"web": {"title": "rival.test", "uri": "https://rival.test/"}}, {"web": {"title": "reddit.com", "uri": "https://reddit.com/r/x"}}]}}]},
+    "What is Acme Dataworks?": {"candidates": [{"content": {"parts": [{"text": "Acme Dataworks is a data cleaning service."}]}, "groundingMetadata": {"groundingChunks": [{"web": {"title": "sample.test", "uri": "https://sample.test/"}}]}}]}
+  },
+  "plain": {
+    "default": {"candidates": [{"content": {"parts": [{"text": "I don't have reliable information about that."}]}}]}
+  }
+}

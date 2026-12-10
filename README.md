@@ -30,7 +30,7 @@ One run is built to produce:
 Nothing is deployed to any live site.
 
 ## Status
-Checkpoint 2: fetching, the SEO and AEO checks, and their fix kit work. GEO, LLMO, the rival comparison, the report and the dashboard are not built yet. See [SPEC.md](SPEC.md) and [BRIEF.md](BRIEF.md).
+Checkpoint 3: the four layers, the rival comparison and the fix kit work. The report and dashboard are not built yet. The Gemini citation panel needs a key with Google Search grounding quota; without one, you fill `panel-manual.csv` by hand. See [SPEC.md](SPEC.md) and [BRIEF.md](BRIEF.md).
 
 Try it on the saved sample site (Python 3.12, no installs, no network):
 
@@ -40,6 +40,14 @@ py -3.12 -m engine.cli run --config samples/config.json
 
 ```powershell
 py -3.12 -m unittest
+```
+
+For a real site, copy `config.example.json`, put `GEMINI_API_KEY` in `.env` and run it the same way. The first run suggests rivals and stops; add the ones you confirm to `competitors`.
+
+Eval pass rates (they need the agent's answers first):
+
+```powershell
+py -3.12 -m tests.evals.run_evals
 ```
 
 For the MVP, GEO runs on Gemini with Google Search grounding only. ChatGPT, Perplexity and Claude come later.

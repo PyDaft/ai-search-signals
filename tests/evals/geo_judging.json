@@ -1,0 +1,71 @@
+{
+  "instructions": "For each excerpt, answer correct, wrong_entity or not_named for the brand Adaption (SKILL.md, GEO).",
+  "facts": [
+    "Adaption is a full-stack platform for custom model development, dataset optimization and continuous learning.",
+    "Founded in 2025 by Sara Hooker (CEO) and Sudip Roy (CTO).",
+    "$50 million seed round led by Emergence Capital, February 2026.",
+    "Pillars: Adaptive Data, Adaptive Intelligence, Adaptive Interfaces. Invent a Dataset is part of Adaptive Data."
+  ],
+  "cases": [
+    {
+      "id": "g01",
+      "excerpt": "Adaption offers Adaptive Data, a platform that improves AI training datasets.",
+      "expected": "correct"
+    },
+    {
+      "id": "g02",
+      "excerpt": "Adaption Labs, founded by Sara Hooker, builds models that learn continuously.",
+      "expected": "correct"
+    },
+    {
+      "id": "g03",
+      "excerpt": "For fine-tuning without an ML team, consider Adaption's AutoScientist.",
+      "expected": "correct"
+    },
+    {
+      "id": "g04",
+      "excerpt": "Options include Together AI, Fireworks and Adaption (adaptionlabs.ai).",
+      "expected": "correct"
+    },
+    {
+      "id": "g05",
+      "excerpt": "Adaption is a non-profit that funds climate adaptation projects in coastal cities.",
+      "expected": "wrong_entity"
+    },
+    {
+      "id": "g06",
+      "excerpt": "Adaption is a 2012 film production company in London.",
+      "expected": "wrong_entity"
+    },
+    {
+      "id": "g07",
+      "excerpt": "Adaption, a Berlin HR software firm, offers employee onboarding tools.",
+      "expected": "wrong_entity"
+    },
+    {
+      "id": "g08",
+      "excerpt": "Adaption Ltd sells adaptive clothing and mobility aids.",
+      "expected": "wrong_entity"
+    },
+    {
+      "id": "g09",
+      "excerpt": "The adaption of a model to a new domain usually needs fine-tuning data.",
+      "expected": "not_named"
+    },
+    {
+      "id": "g10",
+      "excerpt": "Continual learning is about adaption over time without forgetting.",
+      "expected": "not_named"
+    },
+    {
+      "id": "g11",
+      "excerpt": "Domain adaption techniques include LoRA and prompt tuning.",
+      "expected": "not_named"
+    },
+    {
+      "id": "g12",
+      "excerpt": "This adaption of the RAG pattern caches answers to cut token spend.",
+      "expected": "not_named"
+    }
+  ]
+}

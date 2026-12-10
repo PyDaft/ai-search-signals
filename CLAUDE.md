@@ -4,7 +4,7 @@ You are the build agent for `ai-search-signals`, a Claude skill and standalone r
 
 ## How we work
 - A separate Claude chat acts as planner and reviewer. You build; Abhi relays review notes between us. Treat pasted review notes as instructions from Abhi.
-- Work in the four checkpoints listed in BRIEF.md. At the end of each one, stop and wait. Do not start the next checkpoint until Abhi says so.
+- Work in the five checkpoints listed in BRIEF.md. At the end of each one, stop and wait. Do not start the next checkpoint until Abhi says so.
 - At each checkpoint: run all tests, commit with a clear message, push to origin, then reply with a 5-line summary: what's done, test count, what's next, open questions, anything skipped.
 - When something in BRIEF.md is unclear or conflicts with what you find, ask. Don't guess on scope.
 - Work only inside this folder. Create nothing outside it.
@@ -15,7 +15,7 @@ You are the build agent for `ai-search-signals`, a Claude skill and standalone r
 - **Never invent facts.** A price, count, date or claim not in `facts.json` or in fetched pages becomes `TO CONFIRM`.
 - **Fetch each page once** into the run folder's `raw/`. Every layer reads from there.
 - **Fixes are files**, ready to paste, with before and after text. Nothing is deployed to any live site.
-- Keep it lean. Unit tests for engine code. Small eval sets only where the agent judges (GEO answer judging, LLMO claim matching), 12 cases each. No other evals.
+- Keep it lean. Unit tests for engine code. Small eval sets only where the agent judges (GEO answer judging, LLMO claim matching, AEO rubric), 12 cases each. No other evals.
 
 ## Docs and diagram
 - SPEC.md is one page. Write it first and keep it current with the code.
