@@ -188,9 +188,16 @@ def _method(data):
                      f"{method.get('k', '?')} times each, with Google Search on.")
     else:
         lines.append("We have not run the citation panel yet.")
-    lines.append("We asked 1 model about each brand with browsing off, and checked the answers against facts.json.")
-    lines.append("A person confirmed the rivals. We have no fact sheet for them, so we only record whether the "
-                 "model knows them." if rivals else "No rivals are confirmed yet.")
+    asked = bool(data["llmo"].get("results"))
+    lines.append("We asked 1 model about each brand with browsing off, and checked the answers against facts.json."
+                 if asked else "We did not ask a model about the brands in this run.")
+    if not rivals:
+        lines.append("No rivals are confirmed yet.")
+    elif asked:
+        lines.append("A person confirmed the rivals. We have no fact sheet for them, so we only record whether "
+                     "the model knows them.")
+    else:
+        lines.append("A person chose the rivals.")
     return lines
 
 

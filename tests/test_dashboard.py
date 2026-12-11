@@ -99,5 +99,8 @@ class EngineOnlyTest(unittest.TestCase):
                 "llmo": {"status": "skipped", "score": None}}
         self.assertIn("Engine only", dashboard.html_page(data))
         self.assertIn("Engine only", dashboard.report(data))
+        # no model was asked, so the method must not say one was
+        self.assertNotIn("We asked", dashboard.report(data))
+        self.assertIn("We did not ask a model", dashboard.report(data))
         data["aeo"]["rubric"] = {"https://x.test/": {"depth": 1}}
         self.assertNotIn("Engine only", dashboard.html_page(data))
