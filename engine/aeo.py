@@ -23,8 +23,9 @@ def _words(text):
 
 
 def is_utility(url):
-    """Legal, login and booking pages are not expected to answer a question."""
-    return any(UTILITY.fullmatch(part) for part in urlsplit(url).path.lower().split("/"))
+    """Legal, login, booking and search-result pages are not expected to answer a question."""
+    path = urlsplit(url).path.lower()
+    return path.strip("/") == "search" or any(UTILITY.fullmatch(part) for part in path.split("/"))
 
 
 def answers_first(doc, names):
