@@ -1,4 +1,4 @@
-"""report.md, dashboard.html and dashboard.pdf, built from aggregates.json. No new numbers from the agent."""
+"""report.md, dashboard.html and the PDF report, built from aggregates.json. No new numbers from the agent."""
 import json
 import re
 import shutil
@@ -36,6 +36,15 @@ def names(data):
     found = dict(data.get("names") or {})
     found.setdefault(data["domain"], data["facts"].get("name") or data["domain"])
     return found
+
+
+def pdf_name(data):
+    """<Brand>_AEO_GEO_SEO_report_<run date>.pdf, so a saved or shared copy says what it is."""
+    domain = data["domain"]
+    brand = ((data.get("names") or {}).get(domain) or data.get("facts", {}).get("name")
+             or domain.split(".")[0].title())
+    brand = re.sub(r"[^A-Za-z0-9]+", "-", brand).strip("-")
+    return f"{brand}_AEO_GEO_SEO_report_{data['date']}.pdf"
 
 
 def table(data):
@@ -128,6 +137,8 @@ def _metrics(data):
     seo_panel = ([("Pages checked", len(pages)),
                   ("Pages passing every check", f"{sum(all(p['checks'].values()) for p in pages)} of {len(pages)}"),
                   ("Sitemap coverage", _percent(seo["site"]["sitemap_coverage"]))],
+                 "Each basic check passes on at least 90% of pages."
+                 if (seo["components"].get(weakest) or 0) >= 0.9 else
                  f"Only {_percent(seo['components'].get(weakest))} of pages {labels[weakest]}. Fix this first.")
 
     answered = sum(p["answer_first"] for p in aeo["pages"])
@@ -463,7 +474,7 @@ def pdf_pages(path):
 
 
 def write(run_dir, pdf=True):
-    """Write report.md, dashboard.html and, with a browser, dashboard.pdf. Returns warnings."""
+    """Write report.md, dashboard.html and, with a browser, the PDF report. Returns warnings."""
     run_dir = Path(run_dir)
     data = json.loads((run_dir / "aggregates.json").read_text(encoding="utf-8"))
     judged = run_dir / "judgements.json"
@@ -476,7 +487,7 @@ def write(run_dir, pdf=True):
     if not pdf:
         return []
     try:
-        if not write_pdf(page, run_dir / "dashboard.pdf"):
+        if not write_pdf(page, run_dir / pdf_name(data)):
             return ["No Chrome or Edge found: dashboard.html written, no PDF."]
         spilled = overflow(page)
     except (subprocess.SubprocessError, OSError, RuntimeError) as error:

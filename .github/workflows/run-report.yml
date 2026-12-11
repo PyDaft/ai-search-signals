@@ -40,6 +40,22 @@ jobs:
             cat run.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Name the PDF
+        shell: bash
+        run: |
+          pdf=$(find runs -name '*_AEO_GEO_SEO_report_*.pdf' -not -path 'runs/demo/*' | head -1)
+          if [ -n "$pdf" ]; then
+            name=$(basename "$pdf" .pdf)
+            echo "PDF_NAME=$name" >> "$GITHUB_ENV"
+            echo "PDF_PATH=$pdf" >> "$GITHUB_ENV"
+            echo "**Your PDF:** $name, under Artifacts at the bottom of this page." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload the PDF on its own
+        if: env.PDF_NAME != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PDF_NAME }}
+          path: ${{ env.PDF_PATH }}
       - name: Upload the dashboard and run folder
         uses: actions/upload-artifact@v4
         with:

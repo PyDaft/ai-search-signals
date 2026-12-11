@@ -1147,15 +1147,11 @@
         4
       ],
       [
-        "secondtalent.com",
-        3
-      ],
-      [
         "dailydoseofds.com",
         3
       ],
       [
-        "reddit.com",
+        "secondtalent.com",
         3
       ],
       [
@@ -1163,11 +1159,15 @@
         3
       ],
       [
-        "hugoinc.com",
+        "tonic.ai",
         3
       ],
       [
-        "tonic.ai",
+        "reddit.com",
+        3
+      ],
+      [
+        "hugoinc.com",
         3
       ],
       [
@@ -1183,11 +1183,11 @@
         2
       ],
       [
-        "ksolves.com",
+        "k2view.com",
         2
       ],
       [
-        "k2view.com",
+        "ksolves.com",
         2
       ]
     ],
@@ -1225,8 +1225,8 @@
       {
         "prompt": "Which platforms let me train a custom model and own the weights?",
         "cited_instead": [
-          "huggingface.co",
           "together.ai",
+          "huggingface.co",
           "youtube.com",
           "medium.com",
           "layer3labs.io"
@@ -1235,10 +1235,10 @@
       {
         "prompt": "Best platforms to build a custom healthcare AI model",
         "cited_instead": [
-          "appinventiv.com",
-          "sigma.software",
           "mindk.com",
           "edenlab.io",
+          "sigma.software",
+          "appinventiv.com",
           "worldpharmatoday.com"
         ]
       },
@@ -1246,20 +1246,20 @@
         "prompt": "Alternatives to Together AI for fine-tuning open-weight models",
         "cited_instead": [
           "kensink.com",
-          "inworld.ai",
-          "cerebrium.ai",
-          "runpod.io",
-          "devtoollab.com"
+          "northflank.com",
+          "nodus-compute.ai",
+          "taku.ai",
+          "cerebrium.ai"
         ]
       },
       {
         "prompt": "How do I extend a training dataset to low-resource languages?",
         "cited_instead": [
-          "github.io",
-          "medium.com",
           "aclanthology.org",
-          "mbzuai.ac.ae",
-          "towardsdatascience.com"
+          "medium.com",
+          "towardsdatascience.com",
+          "github.io",
+          "mbzuai.ac.ae"
         ]
       },
       {
@@ -1267,9 +1267,9 @@
         "cited_instead": [
           "aras.com",
           "splunk.com",
-          "thehackettgroup.com",
           "soprasteria.be",
-          "wandz.ai"
+          "wandz.ai",
+          "acceldata.io"
         ]
       }
     ],
@@ -1545,9 +1545,9 @@
         "layer": "Overall",
         "site": 44,
         "rivals": {
+          "tonic.ai": 54,
           "together.ai": 55,
-          "fireworks.ai": 58,
-          "tonic.ai": 54
+          "fireworks.ai": 58
         },
         "leader": "fireworks.ai",
         "gap": 14

@@ -40,7 +40,7 @@ A price, count, date or claim not in `facts.json` or a fetched page is written a
 | `competitors-suggested.csv` | domain, why, confidence |
 | `fixes/` | paste-ready files with before and after text |
 | `report.md` | scorecard, top fixes, re-measure date (day 14; LLMO quarterly) |
-| `dashboard.html`, `dashboard.pdf` | exactly 4 A4 pages: summary, detail (board 06 layout) and two of vitals checklist |
+| `dashboard.html`, `<Brand>_AEO_GEO_SEO_report_<date>.pdf` | exactly 4 A4 pages: summary, detail (board 06 layout) and two of vitals checklist |
 
 ## File layout
 ```

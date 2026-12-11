@@ -48,7 +48,7 @@ For a real site, copy `config.example.json`, put `GEMINI_API_KEY` in `.env` and 
 
 ## Demo run: adaptionlabs.ai, 10 December 2026
 
-The whole run is in [runs/demo/adaptionlabs.ai/2026-12-10](runs/demo/adaptionlabs.ai/2026-12-10): start with [dashboard.pdf](runs/demo/adaptionlabs.ai/2026-12-10/dashboard.pdf).
+The whole run is in [runs/demo/adaptionlabs.ai/2026-12-10](runs/demo/adaptionlabs.ai/2026-12-10): start with [Adaption_AEO_GEO_SEO_report_2026-12-10.pdf](runs/demo/adaptionlabs.ai/2026-12-10/Adaption_AEO_GEO_SEO_report_2026-12-10.pdf).
 
 | Layer | Adaption | Together AI | Fireworks AI | Tonic.ai |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ Read these numbers with their limits. Only 25 of 66 unbranded answers searched t
 
 ## Three-minute walkthrough
 
-1. **0:00** Open `dashboard.pdf`, page 1. Read the short answer, then the verdict line above the scorecard: ahead on citations, last on model knowledge.
+1. **0:00** Open `Adaption_AEO_GEO_SEO_report_2026-12-10.pdf`, page 1. Read the short answer, then the verdict line above the scorecard: ahead on citations, last on model knowledge.
 2. **0:45** In your own run folder, show the LLMO answers in `aggregates.json` (`llmo.answers`). The model describes a different company. The published demo leaves page text and model answers out.
 3. **1:15** Page 2 has the figures behind each score. Pages 3 and 4 are the checklist: show one "Catch up" row (FAQ markup) and one "Open to all" row (dated figures).
 4. **1:45** Open `fixes/`: `sameas.jsonld`, `titles-and-meta.csv`, `answer-first.md`. Each has before and after text.

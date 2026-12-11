@@ -37,6 +37,11 @@ class DashboardTest(unittest.TestCase):
         self.assertNotRegex(html, r"\$[a-z_{]")
         self.assertIn("Rival Rows", html)
 
+    def test_a_nearly_clean_site_is_not_told_off(self):
+        data = json.loads(json.dumps(self.data))
+        data["seo"]["components"] = {k: 0.96 for k in data["seo"]["components"]}
+        self.assertEqual(dashboard._metrics(data)["SEO"][1], "Each basic check passes on at least 90% of pages.")
+
     def test_fixes_are_grouped_across_pages(self):
         top = dashboard.top_fixes(self.data["fixes"], 50)
         keys = [(f["layer"], f["title"]) for f in top]
@@ -68,6 +73,15 @@ class DashboardTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NamingTest(unittest.TestCase):
+    def test_the_pdf_is_named_after_the_brand_and_the_run_date(self):
+        data = {"domain": "humantic.ai", "date": "2026-12-11"}
+        self.assertEqual(dashboard.pdf_name(data), "Humantic_AEO_GEO_SEO_report_2026-12-11.pdf")
+        # spaces and punctuation do not belong in a file name
+        data["names"] = {"humantic.ai": "Together AI, Inc."}
+        self.assertEqual(dashboard.pdf_name(data), "Together-AI-Inc_AEO_GEO_SEO_report_2026-12-11.pdf")
 
 
 class ReadingTest(unittest.TestCase):

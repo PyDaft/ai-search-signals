@@ -15,7 +15,7 @@ The engine computes every number. You judge content and write copy. Never comput
 3. Write `<run>/judgements.json` in the shape below.
 4. Run the same command again with `--date <the run folder name>`. It applies your judgements without refetching.
 5. If `benchmark` is null, show the user `<run>/competitors-suggested.csv` and stop. Ask them to confirm 2 or 3 rivals, add those to `competitors` in the config, and run again. Never pick rivals yourself.
-6. The run also writes `report.md`, `dashboard.html` and `dashboard.pdf`. Open `dashboard.html` for the user. Report the scores it prints, the top fixes from `aggregates.json`, and every `TO CONFIRM` left in `<run>/fixes/`.
+6. The run also writes `report.md`, `dashboard.html` and a PDF named `<Brand>_AEO_GEO_SEO_report_<date>.pdf`. Open `dashboard.html` for the user. Report the scores it prints, the top fixes from `aggregates.json`, and every `TO CONFIRM` left in `<run>/fixes/`.
 
 If `geo.status` is `manual_pending`, tell the user to fill `<run>/panel-manual.csv` (answer, and cited domains separated by `;`), then run again.
 
