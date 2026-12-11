@@ -52,9 +52,9 @@
       "layer": "Overall",
       "site": 44,
       "rivals": {
-        "fireworks.ai": 58,
         "tonic.ai": 54,
-        "together.ai": 55
+        "together.ai": 55,
+        "fireworks.ai": 58
       },
       "leader": "fireworks.ai",
       "gap": 14
@@ -71,7 +71,7 @@
       "leader": "together.ai"
     },
     {
-      "signal": "a model that knows it with browsing off",
+      "signal": "recognition by the model without browsing",
       "leader": "together.ai"
     }
   ],

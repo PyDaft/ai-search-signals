@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-from engine import fixkit
+from engine import checklist, fixkit
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "dashboard.html"
 LAYERS = ("SEO", "AEO", "GEO", "LLMO")
@@ -61,6 +61,41 @@ def _gap_text(gap):
     return "leads" if gap <= 0 else f"−{gap}"
 
 
+def band(score):
+    """Our own reading of a score. These bands are not an industry standard."""
+    if score is None:
+        return "n/a"
+    return "Strong" if score >= 80 else "Fair" if score >= 60 else "Weak" if score >= 40 else "Poor"
+
+
+def _ordinal(number):
+    suffix = {1: "st", 2: "nd", 3: "rd"}.get(number, "th")
+    return f"{number}{suffix}"
+
+
+def verdict_line(data):
+    """Is the overall score good, and where is there most room to improve?"""
+    rows = table(data)
+    overall = next((r for r in rows if r["layer"] == "Overall"), None)
+    weak = sorted((r for r in rows if r["layer"] != "Overall" and r["site"] is not None and r["site"] < 80),
+                  key=lambda r: r["site"])[:2]
+    parts = []
+    if overall and overall["site"] is not None:
+        rank = 1 + sum(v is not None and v > overall["site"] for v in overall["rivals"].values())
+        place = f", and ranks {_ordinal(rank)} of {len(overall['rivals']) + 1}" if overall["rivals"] else ""
+        parts.append(f"{names(data)[data['domain']]} scores {overall['site']} overall, which is "
+                     f"{band(overall['site']).lower()}{place}.")
+    if weak:
+        layers = " and ".join(r["layer"] for r in weak)
+        parts.append(f"The biggest {'opportunities are' if len(weak) > 1 else 'opportunity is'} {layers}.")
+    return " ".join(parts)
+
+
+def logo_tag(data):
+    uri = data.get("logo") or ""
+    return f'<img class="logo" alt="" src="{escape(uri)}">' if uri.startswith("data:image/") else ""
+
+
 def short_answer(data):
     name = names(data)[data["domain"]]
     rows = [r for r in table(data) if r["layer"] != "Overall"]
@@ -68,15 +103,15 @@ def short_answer(data):
     ahead = [r["layer"] for r in rows if r["gap"] == 0]
     fix = top_fixes(data["fixes"], 1)
     if not data.get("benchmark"):
-        first = f"{name} has no confirmed rivals yet, so this run shows its own scores."
-        second = "The weakest layer is the one with the lowest score below."
+        first = f"{name} has no confirmed rivals yet, so this report shows its own scores."
+        second = "The scorecard below shows which layer needs the most work."
     else:
-        first = (f"{name} leads or ties on {', '.join(ahead)}." if ahead
-                 else f"{name} trails on every measured layer.")
+        first = (f"{name} leads or ties its rivals on {', '.join(ahead)}." if ahead
+                 else f"{name} trails its rivals on every layer we measured.")
         second = (f"The widest gap is {behind[0]['layer']}, {behind[0]['gap']} points behind "
                   f"{names(data).get(behind[0]['leader'], behind[0]['leader'])}." if behind
-                  else "No layer trails a rival, so the widest gap is none.")
-    third = f"Start with this fix: {fix[0]['title'].lower()}." if fix else "There is nothing to fix."
+                  else "No rival leads on any layer, so there is no gap to close.")
+    third = f"Start with this fix: {fix[0]['title'].lower()}." if fix else "We found nothing to fix."
     return f"{first} {second} {third}"
 
 
@@ -86,13 +121,14 @@ def _metrics(data):
     seo, aeo, geo, llmo = data["seo"], data["aeo"], data["geo"], data["llmo"]
 
     pages = seo["pages"]
-    labels = {"indexable": "indexable", "title": "title length", "description": "description length",
-              "h1": "one H1", "canonical": "canonical link", "json_ld": "JSON-LD"}
+    labels = {"indexable": "are open to search engines", "title": "have a title of the right length",
+              "description": "have a description of the right length", "h1": "have exactly one H1",
+              "canonical": "have a canonical link", "json_ld": "carry valid JSON-LD"}
     weakest = min(labels, key=lambda k: seo["components"].get(k) or 0)
     seo_panel = ([("Pages checked", len(pages)),
                   ("Pages passing every check", f"{sum(all(p['checks'].values()) for p in pages)} of {len(pages)}"),
                   ("Sitemap coverage", _percent(seo["site"]["sitemap_coverage"]))],
-                 f"Weakest check: {labels[weakest]}, passed by {_percent(seo['components'].get(weakest))} of pages.")
+                 f"Only {_percent(seo['components'].get(weakest))} of pages {labels[weakest]}. Fix this first.")
 
     answered = sum(p["answer_first"] for p in aeo["pages"])
     marked = sum(p["faq"]["status"] != "none" for p in aeo["pages"])
@@ -103,7 +139,8 @@ def _metrics(data):
         third = ("Content rubric", "not scored")
     aeo_panel = ([("Answer in first 60 words", f"{answered} of {len(aeo['pages'])}"),
                   ("Pages with FAQ markup", marked), third],
-                 f"{len(aeo['pages']) - answered} of {len(aeo['pages'])} pages do not open with a direct answer.")
+                 f"{len(aeo['pages']) - answered} of {len(aeo['pages'])} pages do not answer a question in "
+                 "their first 60 words.")
 
     if geo.get("sites"):
         own = geo["sites"][domain]
@@ -113,8 +150,8 @@ def _metrics(data):
         geo_panel = ([("Citation rate", _percent(own["citation_rate"]) + spread),
                       ("Answers naming it, unbranded", f"{named} of {geo['answers']}"),
                       (f"{name} pages cited", len(geo["cited_pages"].get(domain, [])))],
-                     f"Cited in {_percent(own['citation_rate'])} of searched answers, named in "
-                     f"{_percent(own['mention_rate'])} of all answers.")
+                     f"AI engines cite {name} in {_percent(own['citation_rate'])} of searched answers, but "
+                     f"name it in only {_percent(own['mention_rate'])} of answers.")
     else:
         geo_panel = ([("Citation rate", "n/a"), ("Answers naming it", "n/a"), ("Pages cited", "n/a")],
                      f"The citation panel has not run ({geo['status'].replace('_', ' ')}).")
@@ -126,7 +163,7 @@ def _metrics(data):
         llmo_panel = ([("Answers that know it", f"{known} of {own['judged']}"),
                        ("Right / wrong answers", f"{own['right']} / {own['wrong']}"),
                        ("Profiles naming it", f"{sum(bool(p['names_brand']) for p in profiles)} of {len(profiles)}")],
-                      f"With browsing off, the model does not know {name}." if not known
+                      f"The model does not know {name} when it cannot browse." if not known
                       else f"The model knows {name} in {known} of {own['judged']} answers.")
     else:
         llmo_panel = ([("Answers that know it", "n/a"), ("Right / wrong answers", "n/a"),
@@ -144,26 +181,27 @@ def _mode(data, summary):
 def _method(data):
     method = data.get("method", {})
     rivals = method.get("rival_pages", {})
-    lines = [f"{len(data['seo']['pages'])} pages read on {data['domain']}, raw HTML only"
-             + (f"; up to {max(rivals.values())} per rival" if rivals else "")]
+    lines = [f"We read {len(data['seo']['pages'])} pages on {data['domain']} as raw HTML"
+             + (f", and up to {max(rivals.values())} pages per rival" if rivals else "") + "."]
     if data["geo"].get("sites"):
-        lines.append(f"{method.get('prompts', '?')} prompts × {method.get('k', '?')} runs on "
-                     f"{method.get('model', 'Gemini')} with Google Search")
+        lines.append(f"We asked {method.get('model', 'Gemini')} {method.get('prompts', '?')} questions, "
+                     f"{method.get('k', '?')} times each, with Google Search on.")
     else:
-        lines.append("Citation panel not run yet")
-    lines.append("LLMO: 1 model, browsing off, checked against facts.json")
-    lines.append("Rivals confirmed by a person; no fact sheet, so known or unknown only" if rivals
-                 else "Rivals not confirmed")
+        lines.append("We have not run the citation panel yet.")
+    lines.append("We asked 1 model about each brand with browsing off, and checked the answers against facts.json.")
+    lines.append("A person confirmed the rivals. We have no fact sheet for them, so we only record whether the "
+                 "model knows them." if rivals else "No rivals are confirmed yet.")
     return lines
 
 
 def _footnote(data):
     bench = data.get("benchmark")
     if not bench:
-        return "Scores cover every page read."
-    return (f"SEO and AEO compare the same page types on every site ({', '.join(bench['page_types'])}), "
-            f"without the rubric. Over every page read: SEO {_value(data['seo']['score'])}, "
-            f"AEO {_value(data['aeo']['score'])} ({data['aeo']['basis']}).")
+        return "These scores cover every page we read."
+    return (f"To compare like with like, SEO and AEO here use only the page types every site has "
+            f"({', '.join(bench['page_types'])}), without the content rubric. Across every page we read, "
+            f"{names(data)[data['domain']]} scores {_value(data['seo']['score'])} on SEO and "
+            f"{_value(data['aeo']['score'])} on AEO.")
 
 
 def _citation_bars(data):
@@ -190,10 +228,10 @@ def _scorecard(data):
     rows = table(data)
     domain = data["domain"]
     columns = [domain, *(rows[0]["rivals"] if rows else [])]
-    style = f"grid-template-columns:190px repeat({len(columns)},minmax(0,1fr)) 74px"
+    style = f"grid-template-columns:180px repeat({len(columns)},minmax(0,1fr)) 96px"
     head = "".join(f'<span class="{"own" if d == domain else ""}">'
                    f"{escape(_short(names(data).get(d, d), 14).upper())}</span>" for d in columns)
-    out = [f'<div class="score head" style="{style}"><span>LAYER</span>{head}<span>GAP</span></div>']
+    out = [f'<div class="score head" style="{style}"><span>LAYER</span>{head}<span>VERDICT</span></div>']
     for row in rows:
         values = {domain: row["site"], **row["rivals"]}
         cells = "".join(
@@ -203,9 +241,48 @@ def _scorecard(data):
                  f'<span><i class="chip {row["layer"]}">{row["layer"]}</i>{QUESTIONS[row["layer"]]}</span>')
         total = " total" if row["layer"] == "Overall" else ""
         behind = " behind" if (row["gap"] or 0) > 0 else ""
+        word = band(row["site"])
         out.append(f'<div class="score{total}" style="{style}">{label}{cells}'
-                   f'<span class="gap{behind}">{_gap_text(row["gap"])}</span></div>')
+                   f'<span class="verdict"><i class="band {word.split("/")[0]}">{word}</i>'
+                   f'<span class="gap{behind}">{_gap_text(row["gap"])}</span></span></div>')
     return "".join(out)
+
+
+def _mark(value):
+    kind = checklist.status(value)
+    text = {"yes": "&#10003;", "no": "&#10007;", "na": "&ndash;"}.get(kind) or _percent(value)
+    return f'<span class="mark {kind}">{text}</span>'
+
+
+def _checklist(data):
+    rows = data.get("checklist") or []
+    domain = data["domain"]
+    columns = [domain, *(rows[0]["rivals"] if rows else [])]
+    style = f"grid-template-columns:minmax(0,1fr) repeat({len(columns)},80px) 82px"
+    head = "".join(f"<span>{escape(_short(names(data).get(d, d), 13).upper())}</span>" for d in columns)
+    out = [f'<div class="vital head" style="{style}"><span>CHECK</span>{head}<span>VERDICT</span></div>']
+    layer = None
+    for row in rows:
+        if row["layer"] != layer:
+            layer = row["layer"]
+            out.append(f'<div class="group"><i class="chip {layer}">{layer}</i></div>')
+        values = {domain: row["site"], **row["rivals"]}
+        verdict = row["verdict"]
+        out.append(f'<div class="vital" style="{style}"><span>{escape(row["label"])}</span>'
+                   + "".join(_mark(values.get(d)) for d in columns)
+                   + f'<span class="todo {verdict.split(" ")[0]}">{verdict}</span></div>')
+    return "".join(out)
+
+
+def _checklist_summary(data):
+    rows = data.get("checklist") or []
+    name = names(data)[data["domain"]]
+    done = sum(checklist.status(r["site"]) == "yes" for r in rows)
+    measured = sum(r["site"] is not None for r in rows)
+    behind = sum(r["verdict"] == "Catch up" for r in rows)
+    shared = sum(r["verdict"] == "Open to all" for r in rows)
+    return (f"{name} passes {done} of {measured} checks. A rival already passes {behind} of the rest, and "
+            f"no site in this comparison passes the other {shared}.")
 
 
 def _fix_rows(data):
@@ -239,13 +316,14 @@ def _differences(data):
     if not found:
         return '<div class="muted">Nothing observed that a layer leader has and this site lacks.</div>'
     return "".join(f'<div class="diff"><i>&#10003;</i><span><b>{escape(names(data).get(d["leader"], d["leader"]))}'
-                   f'</b> has {escape(d["signal"])}; {escape(names(data)[data["domain"]])} does not.</span></div>'
+                   f'</b> has {escape(d["signal"])}. {escape(names(data)[data["domain"]])} does not.</span></div>'
                    for d in found)
 
 
 def _figures(data):
     """Every figure the dashboard itself shows: what agent copy is allowed to quote."""
-    parts = [json.dumps(table(data)), json.dumps(_metrics(data), default=str), _citation_bars(data)[0],
+    parts = [verdict_line(data), _checklist_summary(data),
+             json.dumps(table(data)), json.dumps(_metrics(data), default=str), _citation_bars(data)[0],
              _citation_bars(data)[1], " ".join(_method(data)), _footnote(data), data["date"], data["remeasure"]]
     return " ".join(parts)
 
@@ -254,10 +332,22 @@ def html_page(data, summary=None):
     answer = fixkit.gate(summary, fixkit.tokens(_figures(data))) if summary else short_answer(data)
     name = names(data)[data["domain"]]
     rivals = len(table(data)[0]["rivals"])
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", _short(answer, 520))
+    leads = ("Where you stand", "Biggest gap", "Start here")
+    if len(sentences) == len(leads):
+        answer_html = "".join(f'<p class="answer"><b>{lead}</b>{escape(s)}</p>' for lead, s in zip(leads, sentences))
+    else:
+        answer_html = f'<p class="answer">{escape(_short(answer, 520))}</p>'
     bars, caption = _citation_bars(data)
     return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
-        title=escape(f"How AI search sees {name}" + (f", against {rivals} rivals" if rivals else "")),
-        answer=escape(_short(answer, 520)),
+        name=escape(name),
+        intro=escape(f"We scored {name}" + (f" and {rivals} rivals" if rivals else "")
+                     + " from 0 to 100 on four layers, using the same checks for every site."),
+        logo=logo_tag(data),
+        verdict=escape(verdict_line(data)),
+        checklist=_checklist(data),
+        checklist_summary=escape(_checklist_summary(data)),
+        answer=answer_html,
         mode=escape(_mode(data, summary)),
         bars=bars,
         bars_note=escape(caption),
@@ -279,31 +369,43 @@ def report(data, summary=None):
     domain = data["domain"]
     rows = table(data)
     columns = [domain, *rows[0]["rivals"]]
-    lines = [f"# AI search report: {shown[domain]} ({domain})", "",
+    lines = [f"# Scorecard Summary - {shown[domain]} ({domain})", "",
              f"Run {data['date']}. Re-measure SEO, AEO and GEO on {data['remeasure']}; LLMO each quarter.", "",
              summary or short_answer(data), "", *([_mode(data, summary), ""] if _mode(data, summary) else []),
-             "## Scorecard", "",
+             "## Scorecard", "", verdict_line(data), "",
              "| Layer | " + " | ".join(shown.get(d, d) for d in columns) + " | Leader | Gap |",
              "|---" * (len(columns) + 3) + "|"]
     for row in rows:
         values = {domain: row["site"], **row["rivals"]}
         lines.append(f"| {row['layer']} | " + " | ".join(_value(values.get(d)) for d in columns)
                      + f" | {shown.get(row['leader'], row['leader'] or 'n/a')} | {_value(row['gap'])} |")
-    lines += ["", _footnote(data), "", "## What was found", ""]
+    lines += ["", _footnote(data), "", "Bands: 80 and above is strong, 60 to 79 fair, 40 to 59 weak, below "
+              "40 poor. These are our own bands, not an industry standard.", "", "## Detailed scorecard", ""]
     for layer, (figures, finding) in _metrics(data).items():
         lines.append(f"- **{layer}**: {finding} " + "; ".join(f"{k}: {v}" for k, v in figures) + ".")
     bench = data.get("benchmark")
     if bench:
-        lines += ["", "## What a layer leader does that you don't", ""]
+        lines += ["", "## What leading rivals do that you do not", ""]
         lines += [f"- {shown.get(d['leader'], d['leader'])} has {d['signal']}."
                   for d in bench["differences"]] or ["- Nothing observed."]
+    if data.get("checklist"):
+        def mark(value):
+            return {"yes": "yes", "no": "no", "na": "-"}.get(checklist.status(value)) or _percent(value)
+
+        lines += ["", "## Vitals checklist", "", _checklist_summary(data), "",
+                  "| Layer | Check | " + " | ".join(shown.get(d, d) for d in columns) + " | Verdict |",
+                  "|---" * (len(columns) + 3) + "|"]
+        for row in data["checklist"]:
+            values = {domain: row["site"], **row["rivals"]}
+            lines.append(f"| {row['layer']} | {row['label']} | "
+                         + " | ".join(mark(values.get(d)) for d in columns) + f" | {row['verdict']} |")
     lines += ["", "## Top fixes", "", "| # | Layer | Fix | Pages | Effort | File |", "|---|---|---|---|---|---|"]
     for number, fix in enumerate(top_fixes(data["fixes"], 10), 1):
         lines.append(f"| {number} | {fix['layer']} | {fix['title']} | {fix['pages']} | {fix['effort']} "
                      f"| `fixes/{fix['file']}` |")
     lines += ["", f"{len(data['fixes'])} fixes in total, in `fixes/`. Nothing has been deployed.", "",
               "## Method and limits", ""]
-    lines += [f"- {line}." for line in _method(data)]
+    lines += [f"- {line}" for line in _method(data)]
     lines += ["- Figures in agent copy that cannot be traced read TO CONFIRM. Other claims need a human check.", ""]
     return "\n".join(lines)
 

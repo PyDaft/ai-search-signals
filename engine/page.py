@@ -29,6 +29,13 @@ class Page:
     blocks: list = field(default_factory=list)     # main content
     after_h1: list = field(default_factory=list)   # main content below the first H1
     text: str = ""                                 # all visible text
+    lang: str = ""
+    viewport: bool = False
+    og: set = field(default_factory=set)           # og:* properties with content
+    images: int = 0
+    images_with_alt: int = 0                       # alt="" counts: the image is marked decorative
+    headings: list = field(default_factory=list)   # h2 and h3
+    icons: list = field(default_factory=list)      # site icons, best first
 
 
 class _Parser(HTMLParser):
@@ -43,6 +50,7 @@ class _Parser(HTMLParser):
         self.captured = []
         self.h1 = None
         self.seen_h1 = False
+        self.heading = None
 
     def _flush(self):
         text = squash("".join(self.buffer))
@@ -64,12 +72,27 @@ class _Parser(HTMLParser):
             return
         if self.skip:
             return
+        if tag == "html":
+            self.page.lang = a.get("lang", "").strip()
+        elif tag == "img":
+            self.page.images += 1
+            self.page.images_with_alt += any(name == "alt" for name, _ in attrs)
+        if tag == "meta" and a.get("property", "").lower().startswith("og:") and a.get("content"):
+            self.page.og.add(a["property"].lower())
+        if tag == "link" and a.get("href"):
+            rel = a.get("rel", "").lower()
+            if "apple-touch-icon" in rel:
+                self.page.icons.insert(0, a["href"].strip())
+            elif "icon" in rel.split():
+                self.page.icons.append(a["href"].strip())
         if tag == "title" and not self.page.title:
             self.capture, self.captured = "title", []
         elif tag == "meta":
             name = a.get("name", "").lower()
             if name == "description":
                 self.page.description = squash(a.get("content", ""))
+            elif name == "viewport":
+                self.page.viewport = True
             elif name in ("robots", "googlebot"):
                 self.page.robots = squash(f"{self.page.robots} {a.get('content', '').lower()}")
         elif tag == "link" and "canonical" in a.get("rel", "").lower().split():
@@ -84,6 +107,8 @@ class _Parser(HTMLParser):
                 self.open[tag] = self.open.get(tag, 0) + 1
         if tag == "h1":
             self.h1 = []
+        elif tag in ("h2", "h3"):
+            self.heading = []
 
     def handle_endtag(self, tag):
         if tag == "script" and self.capture == "ld":
@@ -101,6 +126,9 @@ class _Parser(HTMLParser):
             self.page.h1s.append(squash("".join(self.h1)))
             self._flush()          # while self.h1 is set, so the heading is not "after" itself
             self.h1, self.seen_h1 = None, True
+        if tag in ("h2", "h3") and self.heading is not None:
+            self.page.headings.append(squash("".join(self.heading)))
+            self.heading = None
         if tag in BLOCK_TAGS:
             self._flush()
             if self.open.get(tag):
@@ -115,6 +143,8 @@ class _Parser(HTMLParser):
         self.buffer.append(data)
         if self.h1 is not None:
             self.h1.append(data)
+        if self.heading is not None:
+            self.heading.append(data)
 
     def _add_json_ld(self, raw):
         try:

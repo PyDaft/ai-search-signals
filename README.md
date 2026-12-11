@@ -60,15 +60,15 @@ The whole run is in [runs/demo/adaptionlabs.ai/2026-12-10](runs/demo/adaptionlab
 
 SEO and AEO here compare the same page types on every site (home and product pages). Across all 25 Adaption pages they are 82 and 36.
 
-Gemini reads Adaption's pages: they were cited in 48% of the answers that searched the web, though only 2 of 66 answers named the company. With browsing off it does not know Adaption at all, and answered about Adept AI instead. The run produced 70 fixes.
+Gemini reads Adaption's pages: they were cited in 48% of the answers that searched the web, though only 2 of 66 answers named the company. With browsing off it does not know Adaption at all, and answered about Adept AI instead. The run produced 68 fixes. Page 3 of the dashboard checks 26 vitals: Adaption passes 15, a rival already passes 7 of the rest, and no site passes the other 4.
 
 Read these numbers with their limits. Only 25 of 66 unbranded answers searched the web, one model was asked each brand question once, and the rubric scores and brand judgements are an agent's opinion.
 
 ## Three-minute walkthrough
 
-1. **0:00** Open `dashboard.pdf`, page 1. Read the short answer, then the scorecard: ahead on citations, last on model knowledge.
+1. **0:00** Open `dashboard.pdf`, page 1. Read the short answer, then the verdict line above the scorecard: ahead on citations, last on model knowledge.
 2. **0:45** In your own run folder, show the LLMO answers in `aggregates.json` (`llmo.answers`). The model describes a different company. The published demo leaves page text and model answers out.
-3. **1:15** Page 2: the figures behind each score, and what a leader does that Adaption doesn't.
+3. **1:15** Page 2 has the figures behind each score. Page 3 is the checklist: show one "Catch up" row (FAQ markup) and one "Open to all" row (dated figures).
 4. **1:45** Open `fixes/`: `sameas.jsonld`, `titles-and-meta.csv`, `answer-first.md`. Each has before and after text.
 5. **2:30** Run the sample command from the quickstart and show the same files appear.
 
@@ -78,7 +78,7 @@ Read these numbers with their limits. Only 25 of 66 unbranded answers searched t
 - Pages are read as raw HTML. Anything drawn by JavaScript is not seen (on 10 December the AutoScientist page's improvement figures read 0% in raw HTML).
 - The honesty gate checks figures, so a person should read every other claim before pasting.
 - Eval pass rates on 10 December: GEO answer judging 12/12, LLMO claim matching 12/12, AEO rubric 10/12. A fresh agent answered without seeing the labels, but the cases are small and written by the same model that built the skill.
-- `dashboard.html` loads the Outfit font from Google Fonts. The PDF has it embedded.
+- `dashboard.html` loads the Outfit font from Google Fonts. The PDF has it embedded. The site icon in the header belongs to the company being checked.
 
 ## Tests
 

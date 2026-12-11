@@ -1,10 +1,12 @@
-# AI search report: Adaption (adaptionlabs.ai)
+# Scorecard Summary - Adaption (adaptionlabs.ai)
 
 Run 2026-12-10. Re-measure SEO, AEO and GEO on 2026-12-24; LLMO each quarter.
 
-AI search reads adaptionlabs.ai and cites it, but with browsing off the model does not know Adaption, although it knew every rival. Adaption is cited in 48% of searched answers and named in only 3% of all answers. Start by tying the official profiles to the site with Organization markup, then open each product page with a plain sentence that names Adaption.
+AI search already reads and cites adaptionlabs.ai, yet Adaption trails every rival overall. The model does not know Adaption when it cannot browse, and it knows every rival. Review the ai-train=no signal in robots.txt, then open each product page with a sentence that names Adaption.
 
 ## Scorecard
+
+Adaption scores 44 overall, which is weak, and ranks 4th of 4. The biggest opportunities are LLMO and AEO.
 
 | Layer | Adaption | Together AI | Fireworks AI | Tonic.ai | Leader | Gap |
 |---|---|---|---|---|---|---|
@@ -14,42 +16,77 @@ AI search reads adaptionlabs.ai and cites it, but with browsing off the model do
 | LLMO | 0 | 100 | 100 | 100 | Together AI | 100 |
 | Overall | 44 | 55 | 58 | 54 | Fireworks AI | 14 |
 
-SEO and AEO compare the same page types on every site (home, product), without the rubric. Over every page read: SEO 82, AEO 36 (checks+rubric).
+To compare like with like, SEO and AEO here use only the page types every site has (home, product), without the content rubric. Across every page we read, Adaption scores 82 on SEO and 36 on AEO.
 
-## What was found
+Bands: 80 and above is strong, 60 to 79 fair, 40 to 59 weak, below 40 poor. These are our own bands, not an industry standard.
 
-- **SEO**: Weakest check: title length, passed by 44% of pages. Pages checked: 25; Pages passing every check: 3 of 25; Sitemap coverage: 100%.
-- **AEO**: 12 of 20 pages do not open with a direct answer. Answer in first 60 words: 8 of 20; Pages with FAQ markup: 0; Content rubric: 2.3 of 5.
-- **GEO**: Cited in 48% of searched answers, named in 3% of all answers. Citation rate: 48% (22 to 67); Answers naming it, unbranded: 2 of 66; Adaption pages cited: 13.
-- **LLMO**: With browsing off, the model does not know Adaption. Answers that know it: 0 of 4; Right / wrong answers: 0 / 0; Profiles naming it: 4 of 4.
+## Detailed scorecard
 
-## What a layer leader does that you don't
+- **SEO**: Only 44% of pages have a title of the right length. Fix this first. Pages checked: 25; Pages passing every check: 3 of 25; Sitemap coverage: 100%.
+- **AEO**: 12 of 20 pages do not answer a question in their first 60 words. Answer in first 60 words: 8 of 20; Pages with FAQ markup: 0; Content rubric: 2.3 of 5.
+- **GEO**: AI engines cite Adaption in 48% of searched answers, but name it in only 3% of answers. Citation rate: 48% (22 to 67); Answers naming it, unbranded: 2 of 66; Adaption pages cited: 13.
+- **LLMO**: The model does not know Adaption when it cannot browse. Answers that know it: 0 of 4; Right / wrong answers: 0 / 0; Profiles naming it: 4 of 4.
+
+## What leading rivals do that you do not
 
 - Together AI has FAQ markup.
 - Together AI has a canonical link on every page.
-- Together AI has a model that knows it with browsing off.
+- Together AI has recognition by the model without browsing.
+
+## Vitals checklist
+
+Adaption passes 15 of 26 checks. A rival already passes 7 of the rest, and no site in this comparison passes the other 4.
+
+| Layer | Check | Adaption | Together AI | Fireworks AI | Tonic.ai | Verdict |
+|---|---|---|---|---|---|---|
+| SEO | Pages open to search engines | yes | yes | yes | yes |  |
+| SEO | Title of 30 to 60 characters | 44% | yes | 30% | 30% | Catch up |
+| SEO | Meta description of 70 to 160 characters | 64% | yes | 40% | yes | Catch up |
+| SEO | Exactly one H1 heading | 64% | yes | yes | yes | Catch up |
+| SEO | Canonical link | yes | yes | yes | yes |  |
+| SEO | XML sitemap | yes | yes | yes | yes |  |
+| SEO | robots.txt file | yes | yes | yes | yes |  |
+| SEO | Missing pages return a 404 | yes | yes | yes | yes |  |
+| SEO | Social preview tags (title and image) | yes | yes | yes | yes |  |
+| SEO | Mobile viewport tag | yes | yes | yes | yes |  |
+| SEO | Page language declared | yes | yes | yes | yes |  |
+| SEO | Images with alt text | yes | yes | yes | yes |  |
+| AEO | Answer in the first 60 words | 30% | 20% | 40% | no | Open to all |
+| AEO | Headings written as questions | 10% | 80% | 20% | 89% | Open to all |
+| AEO | FAQ markup | no | yes | yes | yes | Catch up |
+| AEO | Content schema (article, product, FAQ) | 40% | 40% | 40% | 89% | Open to all |
+| AEO | Figures carry a date | no | no | no | no | Open to all |
+| GEO | llms.txt file | yes | yes | yes | yes |  |
+| GEO | AI search bots allowed in robots.txt | yes | yes | yes | yes |  |
+| GEO | Documentation pages | yes | yes | yes | yes |  |
+| GEO | Pricing page | no | yes | yes | yes | Catch up |
+| GEO | Comparison or alternatives page | no | yes | no | yes | Catch up |
+| GEO | Cited by AI search in this run | yes | yes | yes | yes |  |
+| LLMO | Organization markup | yes | yes | yes | yes |  |
+| LLMO | Official profiles linked (sameAs) | yes | yes | yes | yes |  |
+| LLMO | Model knows the brand without browsing | no | yes | yes | yes | Catch up |
 
 ## Top fixes
 
 | # | Layer | Fix | Pages | Effort | File |
 |---|---|---|---|---|---|
-| 1 | LLMO | Link the official profiles with sameAs | 1 | low | `fixes/sameas.jsonld` |
+| 1 | LLMO | Add missing profiles to sameAs | 1 | low | `fixes/sameas.jsonld` |
 | 2 | LLMO | Decide on ai-train=no | 1 | low | `fixes/content-signal.md` |
 | 3 | SEO | Rewrite the title | 14 | low | `fixes/titles-and-meta.csv` |
 | 4 | SEO | Rewrite the description | 9 | low | `fixes/titles-and-meta.csv` |
 | 5 | SEO | Add a canonical link | 1 | low | `fixes/canonical.md` |
 | 6 | SEO | Keep one H1 | 9 | low | `fixes/h1.md` |
-| 7 | SEO | Publish full Organization markup | 1 | low | `fixes/organization.jsonld` |
-| 8 | AEO | Date the figures | 11 | low | `fixes/stat-dates.md` |
-| 9 | AEO | Make FAQ text and markup match | 1 | medium | `fixes/faq-adaptive-data.jsonld` |
-| 10 | AEO | Answer in the first 60 words | 12 | medium | `fixes/answer-first.md` |
+| 7 | AEO | Date the figures | 11 | low | `fixes/stat-dates.md` |
+| 8 | AEO | Make FAQ text and markup match | 1 | medium | `fixes/faq-adaptive-data.jsonld` |
+| 9 | AEO | Answer in the first 60 words | 12 | medium | `fixes/answer-first.md` |
+| 10 | AEO | Write a question page | 3 | high | `fixes/question-briefs.md` |
 
-70 fixes in total, in `fixes/`. Nothing has been deployed.
+68 fixes in total, in `fixes/`. Nothing has been deployed.
 
 ## Method and limits
 
-- 25 pages read on adaptionlabs.ai, raw HTML only; up to 10 per rival.
-- 25 prompts × 3 runs on gemini-3.5-flash with Google Search.
-- LLMO: 1 model, browsing off, checked against facts.json.
-- Rivals confirmed by a person; no fact sheet, so known or unknown only.
+- We read 25 pages on adaptionlabs.ai as raw HTML, and up to 10 pages per rival.
+- We asked gemini-3.5-flash 25 questions, 3 times each, with Google Search on.
+- We asked 1 model about each brand with browsing off, and checked the answers against facts.json.
+- A person confirmed the rivals. We have no fact sheet for them, so we only record whether the model knows them.
 - Figures in agent copy that cannot be traced read TO CONFIRM. Other claims need a human check.

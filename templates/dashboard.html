@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>$title</title>
+<title>AI search scorecard - $name</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=block" rel="stylesheet">
 <style>
 @page { size: A4; margin: 0 }
@@ -21,7 +21,29 @@ h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500 }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
 .card { border: 1px solid #E6E7EA; border-radius: 10px; padding: 13px 16px; display: flex; flex-direction: column; gap: 7px }
 .card p { margin: 0; font-size: 12px; line-height: 17px; color: #4A4D53 }
-.card p.answer { font-size: 14px; line-height: 21px; color: #2E3035 }
+.card p.answer { font-size: 13px; line-height: 18px; color: #2E3035 }
+.answer b { display: block; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #1F5BD1 }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 34px }
+.logo { height: 34px; max-width: 150px; object-fit: contain; filter: grayscale(1); opacity: .55 }
+.verdict { display: flex; flex-direction: column; align-items: flex-end; gap: 1px }
+.band { padding: 0 7px; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 16px }
+.Strong { background: #E0FCED; color: #007D53 }
+.Fair { background: #E5EEFF; color: #1F5BD1 }
+.Weak { background: #FEEEE1; color: #A84A06 }
+.Poor { background: #FDEDFF; color: #9A2A97 }
+.card p.lede, .lede { margin: 0; font-size: 14px; line-height: 20px; color: #2E3035 }
+.vital { display: grid; column-gap: 6px; align-items: center; height: 25px; border-top: 1px solid #EEEFF1; font-size: 12px; color: #4A4D53 }
+.vital.head { border: 0; height: 20px; font-size: 10px; font-weight: 600; letter-spacing: .06em; color: #6F737A }
+.vital.head span:not(:first-child) { text-align: center }
+.group { padding: 7px 0 3px }
+.mark { text-align: center; font-weight: 600 }
+.mark.yes { color: #007D53 }
+.mark.part { color: #A84A06; font-weight: 500 }
+.mark.no { color: #9A2A97 }
+.mark.na { color: #A3A6AC }
+.todo { text-align: center; font-size: 11px; font-weight: 600; border-radius: 5px }
+.todo.Catch { background: #FEEEE1; color: #A84A06 }
+.todo.Open { background: #E5EEFF; color: #1F5BD1 }
 .blue { background: #F8FAFF; border-color: #D6E5FF }
 .green { background: #F2FBF6; border-color: #CBF7E1 }
 .label { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #6F737A }
@@ -32,7 +54,7 @@ h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500 }
 .track div { height: 10px; border-radius: 3px; background: #D3D6DB }
 .bar.own { font-weight: 600 }
 .bar.own .track div { background: #468AFF }
-.score { display: grid; column-gap: 8px; align-items: center; height: 40px; border-top: 1px solid #EEEFF1; font-size: 12px; color: #5F6368 }
+.score { display: grid; column-gap: 8px; align-items: center; height: 42px; border-top: 1px solid #EEEFF1; font-size: 12px; color: #5F6368 }
 .score.head { height: 24px; border: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #6F737A; text-align: center }
 .score.head > span:first-child { text-align: left }
 .score.head .own { color: #1F5BD1 }
@@ -61,27 +83,35 @@ h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500 }
 </head>
 <body>
 <section class="page">
-<span class="tag">AI-SEARCH-SIGNALS · RUN REPORT</span>
-<h1>$title</h1>
-<p class="sub">SEO, AEO, GEO and LLMO, scored 0 to 100 on the same checks for every site. $mode</p>
+<div class="top"><span class="tag">AI-SEARCH-SIGNALS · RUN REPORT</span>$logo</div>
+<h1>Scorecard Summary - $name</h1>
+<p class="sub">$intro $mode</p>
 <div class="two">
-<div class="card blue"><div class="label">THE SHORT ANSWER</div><p class="answer">$answer</p></div>
+<div class="card blue"><div class="label">THE SHORT ANSWER</div>$answer</div>
 <div class="card"><div class="label">GEO · SHARE OF CITATIONS</div><div>$bars</div><div class="muted">$bars_note</div></div>
 </div>
-<div class="card"><div class="label">SCORECARD · 0 TO 100 · LEADER HIGHLIGHTED</div><div>$scorecard</div><div class="muted">$footnote</div></div>
-<div class="card"><div class="label">TOP 5 FIXES · RANKED BY GAP TO THE LEADER, THEN EFFORT</div><div>$fixes</div><div class="muted">All $fix_count fixes are ready to paste in <a href="fixes/">fixes/</a>.</div></div>
-<div class="foot"><span>$domain · run $date · full data in this run folder</span><span>Page 1 of 2</span></div>
+<div class="card"><div class="label">SCORECARD · 0 TO 100 · LEADER HIGHLIGHTED</div><p class="lede">$verdict</p><div>$scorecard</div><div class="muted">80 and above is strong, 60 to 79 fair, 40 to 59 weak, below 40 poor. These are our bands, not an industry standard. $footnote</div></div>
+<div class="card"><div class="label">TOP 5 FIXES · BIGGEST GAP FIRST, THEN LEAST EFFORT</div><div>$fixes</div><div class="muted">You can paste all $fix_count fixes from <a href="fixes/">fixes/</a>.</div></div>
+<div class="foot"><span>$domain · run $date · full data in this run folder</span><span>Page 1 of 3</span></div>
 </section>
 <section class="page">
-<span class="tag">AI-SEARCH-SIGNALS · THE PROOF</span>
-<h2>What sits behind each score</h2>
+<div class="top"><span class="tag">AI-SEARCH-SIGNALS · THE DETAIL</span>$logo</div>
+<h2>Detailed Scorecard - $name</h2>
 <div class="two">$panels</div>
-<div class="card"><div class="label">WHAT A LAYER LEADER DOES THAT THIS SITE DOES NOT · OBSERVED ONLY</div><div>$differences</div></div>
+<div class="card"><div class="label">WHAT LEADING RIVALS DO THAT THIS SITE DOES NOT · OBSERVED ONLY</div><div>$differences</div></div>
 <div class="two">
 <div class="card"><div class="label">METHOD</div><p>$method</p></div>
-<div class="card green"><div class="label">NEXT MEASUREMENT</div><span class="date">$remeasure</span><p>SEO, AEO, GEO and the benchmark re-run after fixes ship. LLMO re-runs next quarter.</p></div>
+<div class="card green"><div class="label">NEXT MEASUREMENT</div><span class="date">$remeasure</span><p>We re-run SEO, AEO, GEO and the comparison after you ship the fixes. We re-run LLMO next quarter.</p></div>
 </div>
-<div class="foot"><span>$domain · run $date · <a href="report.md">report.md</a></span><span>Page 2 of 2</span></div>
+<div class="foot"><span>$domain · run $date · <a href="report.md">report.md</a></span><span>Page 2 of 3</span></div>
+</section>
+<section class="page">
+<div class="top"><span class="tag">AI-SEARCH-SIGNALS · THE CHECKLIST</span>$logo</div>
+<h2>Vitals Checklist - $name</h2>
+<p class="lede">$checklist_summary</p>
+<div>$checklist</div>
+<div class="muted">&#10003; passes on at least 90% of pages. A percentage means partly done. &#10007; is missing, and &ndash; was not measured. "Catch up" means a rival already does it. "Open to all" means no site here does it yet.</div>
+<div class="foot"><span>$domain · run $date</span><span>Page 3 of 3</span></div>
 </section>
 <script>
 document.body.setAttribute("data-overflow", Array.from(document.querySelectorAll(".page"))

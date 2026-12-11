@@ -46,7 +46,7 @@ COLUMNS = [
     ]),
     ("OUTPUTS", [
         ("ENGINE", "scoreboard", "report.md", "scorecard and fixes"),
-        ("ENGINE", "dashboard", "dashboard.pdf", "2 A4 pages"),
+        ("ENGINE", "dashboard", "dashboard.pdf", "3 A4 pages"),
         ("ENGINE", "folder_zip", "fixes/", "paste-ready, before and after"),
         ("MANUAL", "publish", "Apply fixes", "nothing is auto-deployed"),
     ]),

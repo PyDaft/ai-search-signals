@@ -139,13 +139,18 @@ def _technical(kit, seo_result):
         kit.add("SEO", "Fix broken links and the 404 response", "404.md", "medium")
 
 
+def _home_organization(manifest, run_dir):
+    """The Organization markup the home page already has, or {}."""
+    for _, doc in seo.pages_of(manifest, run_dir):  # the home page is first
+        return next((n for n in doc.json_ld if n.get("@type") == "Organization"), {})
+    return {}
+
+
 def _organization(kit, manifest, run_dir, facts):
-    current = "(no Organization markup found)"
-    for entry, doc in seo.pages_of(manifest, run_dir):
-        found = [n for n in doc.json_ld if n.get("@type") == "Organization"]
-        if found:
-            current = json.dumps(found[0], indent=2, ensure_ascii=False)
-        break  # the home page is first
+    found = _home_organization(manifest, run_dir)
+    if all(found.get(key) for key in ("name", "url", "description", "founder", "sameAs")):
+        return  # replacing it could drop details the site already publishes
+    current = json.dumps(found, indent=2, ensure_ascii=False) if found else "(no Organization markup found)"
     block = json.dumps(organization(facts, manifest["base"]), indent=2, ensure_ascii=False)
     kit.write("organization.jsonld", block + "\n")
     kit.note("organization.md", "Organization markup for the home page", [(manifest["base"], current, block)])
@@ -256,10 +261,10 @@ def build_ai(out, manifest, run_dir, facts, geo=None, profiles=()):
              for entry, doc in seo.pages_of(manifest, run_dir)
              if seo.is_indexable(doc, entry["headers"]) and not aeo.is_utility(entry["url"])]
     llms = "\n".join([f"# {name}", "", f"> {_value(facts.get('definition')) or TBC}", "", "## Pages", *pages])
-    kit.write("llms.txt", llms + "\n")
-    kit.note("llms.md", "llms.txt for the site root",
-             [(f"{base}llms.txt", manifest.get("llms_txt", {}).get("text") or "(no llms.txt)", llms)])
-    kit.add("GEO", "Publish llms.txt", "llms.txt", "low")
+    if manifest.get("llms_txt", {}).get("status") != 200:
+        kit.write("llms.txt", llms + "\n")
+        kit.note("llms.md", "llms.txt for the site root", [(f"{base}llms.txt", "(no llms.txt)", llms)])
+        kit.add("GEO", "Publish llms.txt", "llms.txt", "low")
 
     robots = manifest["robots"]["text"]
     kit.note("robots-policy.md", "robots.txt by purpose: search, live fetch, training",
@@ -276,11 +281,16 @@ def build_ai(out, manifest, run_dir, facts, geo=None, profiles=()):
             kit.add("GEO", "Write a source page", "source-pages.md", "high")
 
     links = [_value(p) for p in facts.get("profiles", [])]
-    if links:
+    existing = _home_organization(manifest, run_dir).get("sameAs") or []
+    existing = [existing] if isinstance(existing, str) else existing
+    same = lambda url: url.lower().rstrip("/").replace("//www.", "//")
+    missing = [url for url in links if same(url) not in {same(u) for u in existing}]
+    if missing:
         kit.write("sameas.jsonld", json.dumps(
             {"@context": "https://schema.org", "@type": "Organization", "name": name,
-             "url": _value(facts.get("url")) or base, "sameAs": links}, indent=2) + "\n")
-        kit.add("LLMO", "Link the official profiles with sameAs", "sameas.jsonld", "low")
+             "url": _value(facts.get("url")) or base, "sameAs": [*existing, *missing]}, indent=2) + "\n")
+        title = "Add missing profiles to sameAs" if existing else "Link the official profiles with sameAs"
+        kit.add("LLMO", title, "sameas.jsonld", "low")
 
     weak = [(p["url"], f"could not be read (HTTP {p['status']})" if not p["readable"]
              else "does not name the brand",

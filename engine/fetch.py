@@ -58,7 +58,8 @@ def fixture_get(site_dir):
         name = path.strip("/") or "index"
         for candidate in (site / name, site / f"{name}.html"):
             if candidate.is_file() and candidate.resolve().is_relative_to(site.resolve()):
-                kind = {".xml": "application/xml", ".txt": "text/plain"}.get(candidate.suffix, "text/html")
+                kind = {".xml": "application/xml", ".txt": "text/plain", ".png": "image/png",
+                        ".svg": "image/svg+xml"}.get(candidate.suffix, "text/html")
                 headers = {"content-type": kind, **extra.get(path, {})}
                 return Response(200, url, headers, candidate.read_bytes())
         return Response(404, url, {"content-type": "text/html"}, b"<h1>Not found</h1>")

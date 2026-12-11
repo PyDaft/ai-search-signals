@@ -1147,11 +1147,11 @@
         4
       ],
       [
-        "dailydoseofds.com",
+        "secondtalent.com",
         3
       ],
       [
-        "secondtalent.com",
+        "dailydoseofds.com",
         3
       ],
       [
@@ -1163,11 +1163,11 @@
         3
       ],
       [
-        "hugoinc.com",
+        "tonic.ai",
         3
       ],
       [
-        "tonic.ai",
+        "hugoinc.com",
         3
       ],
       [
@@ -1179,15 +1179,15 @@
         3
       ],
       [
-        "k2view.com",
-        2
-      ],
-      [
         "ksolves.com",
         2
       ],
       [
         "turingpost.com",
+        2
+      ],
+      [
+        "k2view.com",
         2
       ]
     ],
@@ -1225,9 +1225,9 @@
       {
         "prompt": "Which platforms let me train a custom model and own the weights?",
         "cited_instead": [
+          "together.ai",
           "youtube.com",
           "huggingface.co",
-          "together.ai",
           "medium.com",
           "layer3labs.io"
         ]
@@ -1236,9 +1236,9 @@
         "prompt": "Best platforms to build a custom healthcare AI model",
         "cited_instead": [
           "sigma.software",
-          "appinventiv.com",
-          "edenlab.io",
           "mindk.com",
+          "edenlab.io",
+          "appinventiv.com",
           "worldpharmatoday.com"
         ]
       },
@@ -1246,20 +1246,20 @@
         "prompt": "Alternatives to Together AI for fine-tuning open-weight models",
         "cited_instead": [
           "kensink.com",
-          "nodus-compute.ai",
-          "taku.ai",
+          "runpod.io",
           "inworld.ai",
-          "runpod.io"
+          "northflank.com",
+          "secondtalent.com"
         ]
       },
       {
         "prompt": "How do I extend a training dataset to low-resource languages?",
         "cited_instead": [
           "mbzuai.ac.ae",
-          "towardsdatascience.com",
-          "aclanthology.org",
           "github.io",
-          "medium.com"
+          "towardsdatascience.com",
+          "medium.com",
+          "aclanthology.org"
         ]
       },
       {
@@ -1267,9 +1267,9 @@
         "cited_instead": [
           "splunk.com",
           "aras.com",
-          "acceldata.io",
-          "neurond.com",
-          "thehackettgroup.com"
+          "soprasteria.be",
+          "wandz.ai",
+          "neurond.com"
         ]
       }
     ],
@@ -1545,9 +1545,9 @@
         "layer": "Overall",
         "site": 44,
         "rivals": {
-          "fireworks.ai": 58,
           "tonic.ai": 54,
-          "together.ai": 55
+          "together.ai": 55,
+          "fireworks.ai": 58
         },
         "leader": "fireworks.ai",
         "gap": 14
@@ -1564,7 +1564,7 @@
         "leader": "together.ai"
       },
       {
-        "signal": "a model that knows it with browsing off",
+        "signal": "recognition by the model without browsing",
         "leader": "together.ai"
       }
     ],
@@ -1573,10 +1573,325 @@
       "Rivals have no fact sheet: LLMO shows known or unknown, not accuracy."
     ]
   },
+  "checklist": [
+    {
+      "layer": "SEO",
+      "key": "indexable",
+      "label": "Pages open to search engines",
+      "site": 0.96,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "title",
+      "label": "Title of 30 to 60 characters",
+      "site": 0.44,
+      "rivals": {
+        "together.ai": 0.9,
+        "fireworks.ai": 0.3,
+        "tonic.ai": 0.3
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "SEO",
+      "key": "description",
+      "label": "Meta description of 70 to 160 characters",
+      "site": 0.64,
+      "rivals": {
+        "together.ai": 0.9,
+        "fireworks.ai": 0.4,
+        "tonic.ai": 0.9
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "SEO",
+      "key": "h1",
+      "label": "Exactly one H1 heading",
+      "site": 0.64,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 0.9,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "SEO",
+      "key": "canonical",
+      "label": "Canonical link",
+      "site": 0.96,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "sitemap",
+      "label": "XML sitemap",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "robots_txt",
+      "label": "robots.txt file",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "real_404",
+      "label": "Missing pages return a 404",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "open_graph",
+      "label": "Social preview tags (title and image)",
+      "site": 0.96,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "viewport",
+      "label": "Mobile viewport tag",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "language",
+      "label": "Page language declared",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "alt_text",
+      "label": "Images with alt text",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "AEO",
+      "key": "answer_first",
+      "label": "Answer in the first 60 words",
+      "site": 0.3,
+      "rivals": {
+        "together.ai": 0.2,
+        "fireworks.ai": 0.4,
+        "tonic.ai": 0.0
+      },
+      "verdict": "Open to all"
+    },
+    {
+      "layer": "AEO",
+      "key": "questions",
+      "label": "Headings written as questions",
+      "site": 0.1,
+      "rivals": {
+        "together.ai": 0.8,
+        "fireworks.ai": 0.2,
+        "tonic.ai": 0.8888888888888888
+      },
+      "verdict": "Open to all"
+    },
+    {
+      "layer": "AEO",
+      "key": "faq",
+      "label": "FAQ markup",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "AEO",
+      "key": "content_schema",
+      "label": "Content schema (article, product, FAQ)",
+      "site": 0.4,
+      "rivals": {
+        "together.ai": 0.4,
+        "fireworks.ai": 0.4,
+        "tonic.ai": 0.8888888888888888
+      },
+      "verdict": "Open to all"
+    },
+    {
+      "layer": "AEO",
+      "key": "dated_figures",
+      "label": "Figures carry a date",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 0.0,
+        "tonic.ai": 0.0
+      },
+      "verdict": "Open to all"
+    },
+    {
+      "layer": "GEO",
+      "key": "llms_txt",
+      "label": "llms.txt file",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "GEO",
+      "key": "ai_bots",
+      "label": "AI search bots allowed in robots.txt",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "GEO",
+      "key": "docs",
+      "label": "Documentation pages",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "GEO",
+      "key": "pricing",
+      "label": "Pricing page",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "GEO",
+      "key": "comparison",
+      "label": "Comparison or alternatives page",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 0.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "GEO",
+      "key": "cited",
+      "label": "Cited by AI search in this run",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "LLMO",
+      "key": "organization",
+      "label": "Organization markup",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "LLMO",
+      "key": "same_as",
+      "label": "Official profiles linked (sameAs)",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "LLMO",
+      "key": "known",
+      "label": "Model knows the brand without browsing",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    }
+  ],
+  "logo": "data:image/vnd.microsoft.icon;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAICSURBVHgB7VW9TsJQFD4Y5jpqDBgXjQHjXNQJTUEnNYDO4gOAD8DfpAaFSR2EWYENY2g3XOhspBvECE/AyII9l7RpC5dQRHHol5zQ23sP5+t3fq6t2+32YIaYgxnDImAR+BUCYq0Gp6ETWHEuw4F/H9qtFvWsjdaG+VwOBF6A9E0aHE4ntNttSCWS4HK7IBKN6s5ogeeMAVmPB54Kz2CKALJHYLDIRRTyjzlIJZPk3Wfri/zubG2P/DotFB8j7DQHDCxJEgSCAbLm/D4QBAE4jlPPxOIxWYW8zm+YAi63mxaGrsBPUCoWCTGpXifyK2n8MwJmMPM2tMOE6HQ6UCoUyTPn4wYkxlYUayLpGs7no/4PNQUYAHM47L0oiiQ4PiMcDge88hVgGIass5kMZG8zqk8sEYezcBhMETDTYiRIXA5y3g+y6d5QySGQ2Hv9Y6jf1GqAmWdgElBrACcXTYFSsURaTQGmgGVZdY0zRBlaCJr8iInbEAeOUOHJcyAUVPOvQOB5uYYkeQ6wZBZMncC08H+vY5R41JWKNyFWOxq2nRlfHTAFw2zP6+0tLSyqdnx4pO69lMu6PbS3anUsX6NRFcAC0gInG22vvy+O5WsElYCxcrVXKla2EThyx/EdAE2aZrMpS7mrSthsNHT715dXvfXVNWIPd/emfLVmtaFFwCLwDXpSoNZokcc4AAAAAElFTkSuQmCC",
   "fixes": [
     {
       "layer": "LLMO",
-      "title": "Link the official profiles with sameAs",
+      "title": "Add missing profiles to sameAs",
       "file": "sameas.jsonld",
       "effort": "low",
       "url": null
@@ -1820,13 +2135,6 @@
       "url": "https://adaptionlabs.ai/ambassadors-application"
     },
     {
-      "layer": "SEO",
-      "title": "Publish full Organization markup",
-      "file": "organization.jsonld",
-      "effort": "low",
-      "url": "https://adaptionlabs.ai/"
-    },
-    {
       "layer": "AEO",
       "title": "Date the figures",
       "file": "stat-dates.md",
@@ -2013,13 +2321,6 @@
       "title": "Write a question page",
       "file": "question-briefs.md",
       "effort": "high",
-      "url": null
-    },
-    {
-      "layer": "GEO",
-      "title": "Publish llms.txt",
-      "file": "llms.txt",
-      "effort": "low",
       "url": null
     },
     {

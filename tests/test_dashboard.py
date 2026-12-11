@@ -29,9 +29,11 @@ class DashboardTest(unittest.TestCase):
         for expected in ("## Scorecard", "Rival Rows", "| GEO |", "## Top fixes", "2026-12-24"):
             self.assertIn(expected, text)
 
-    def test_html_is_two_page_blocks_with_nothing_left_unfilled(self):
+    def test_html_is_three_page_blocks_with_nothing_left_unfilled(self):
         html = dashboard.html_page(self.data)
-        self.assertEqual(html.count('class="page"'), 2)
+        self.assertEqual(html.count('class="page"'), 3)
+        for expected in ("Scorecard Summary - Acme", "Detailed Scorecard - Acme", "Vitals Checklist - Acme"):
+            self.assertIn(expected, html)
         self.assertNotRegex(html, r"\$[a-z_{]")
         self.assertIn("Rival Rows", html)
 
@@ -52,20 +54,39 @@ class DashboardTest(unittest.TestCase):
     def test_agent_text_is_escaped(self):
         self.assertNotIn("<script>x", dashboard.html_page(self.data, "<script>x</script>"))
 
-    def test_pdf_is_exactly_two_pages_and_nothing_overflows(self):
+    def test_pdf_is_exactly_three_pages_and_nothing_overflows(self):
         if not dashboard.browser():
             self.skipTest("no Chrome or Edge")
         page = self.tmp / "dashboard.html"
         page.write_text(dashboard.html_page(self.data), encoding="utf-8")
         self.assertEqual(dashboard.overflow(page), [])
         self.assertTrue(dashboard.write_pdf(page, self.tmp / "dashboard.pdf"))
-        self.assertEqual(dashboard.pdf_pages(self.tmp / "dashboard.pdf"), 2)
+        self.assertEqual(dashboard.pdf_pages(self.tmp / "dashboard.pdf"), 3)
         # a link in a printed page would carry this machine's folder path
         self.assertNotIn(b"file:", (self.tmp / "dashboard.pdf").read_bytes())
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadingTest(unittest.TestCase):
+    def test_score_bands(self):
+        self.assertEqual([dashboard.band(v) for v in (80, 79, 60, 40, 39, None)],
+                         ["Strong", "Fair", "Fair", "Weak", "Poor", "n/a"])
+
+    def test_the_overall_line_says_rank_and_where_to_improve(self):
+        data = {"domain": "a", "facts": {"name": "Acme"}, "benchmark": {"table": [
+            {"layer": "SEO", "site": 92, "rivals": {"b": 98}, "leader": "b", "gap": 6},
+            {"layer": "LLMO", "site": 0, "rivals": {"b": 100}, "leader": "b", "gap": 100},
+            {"layer": "Overall", "site": 46, "rivals": {"b": 99}, "leader": "b", "gap": 53}]}}
+        self.assertEqual(dashboard.verdict_line(data),
+                         "Acme scores 46 overall, which is weak, and ranks 2nd of 2. "
+                         "The biggest opportunity is LLMO.")
+
+    def test_a_logo_appears_only_when_there_is_one(self):
+        self.assertEqual(dashboard.logo_tag({"logo": ""}), "")
+        self.assertIn('src="data:image/png;base64,AA"', dashboard.logo_tag({"logo": "data:image/png;base64,AA"}))
 
 
 class EngineOnlyTest(unittest.TestCase):

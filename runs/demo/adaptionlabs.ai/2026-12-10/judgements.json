@@ -160,7 +160,7 @@
       "structure": 3
     }
   },
-  "summary": "AI search reads adaptionlabs.ai and cites it, but with browsing off the model does not know Adaption, although it knew every rival. Adaption is cited in 48% of searched answers and named in only 3% of all answers. Start by tying the official profiles to the site with Organization markup, then open each product page with a plain sentence that names Adaption.",
+  "summary": "AI search already reads and cites adaptionlabs.ai, yet Adaption trails every rival overall. The model does not know Adaption when it cannot browse, and it knows every rival. Review the ai-train=no signal in robots.txt, then open each product page with a sentence that names Adaption.",
   "copy": {
     "titles": {
       "https://adaptionlabs.ai/auto-scientist": {

@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from engine import aeo, benchmark, dashboard, fetch, fixkit, gemini, geo, llmo, seo
+from engine import aeo, benchmark, checklist, dashboard, fetch, fixkit, gemini, geo, llmo, logo, seo
 
 REMEASURE_DAYS = 14
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,6 +138,14 @@ def run(config_path, date=None):
     fixes += fixkit.build_ai(fixes_dir, manifest, run_dir, facts, geo_result, profiles)
 
     bench, rival_pages = None, {}
+    cited = geo_result.get("cited_pages")
+    rates = {d: r["known_rate"] for d, r in llmo_result.get("results", {}).items()}
+
+    def vitals(site, crawled, folder):
+        found = None if cited is None else cited.get(site, [])
+        return checklist.site_values(crawled, folder, found, rates.get(site))
+
+    checks = {domain: vitals(domain, manifest, run_dir)}
     if rivals:
         sites, failed = {domain: (manifest, run_dir, facts)}, {}
         for rival, entry in rivals.items():
@@ -156,10 +164,10 @@ def run(config_path, date=None):
         layers["GEO"] = {d: percent(geo_result.get("sites", {}).get(d, {}).get("citation_rate")) for d in sites}
         layers["LLMO"] = {d: percent(llmo_result.get("results", {}).get(d, {}).get("known_rate")) for d in sites}
         table = benchmark.compare(layers, domain)
-        cited = geo_result.get("cited_pages", {})
-        found = {d: benchmark.signals(m, folder, cited.get(d)) for d, (m, folder, _) in sites.items()}
+        found = {d: benchmark.signals(m, folder, (cited or {}).get(d)) for d, (m, folder, _) in sites.items()}
+        checks = {d: vitals(d, m, folder) for d, (m, folder, _) in sites.items()}
         for d in found:
-            found[d]["a model that knows it with browsing off"] = bool(layers["LLMO"][d])
+            found[d]["recognition by the model without browsing"] = bool(layers["LLMO"][d])
         fixes = benchmark.rank_fixes(fixes, table)
         bench = {"page_types": page_types, "table": table, "failed": failed,
                  "differences": benchmark.differences(found, domain, table),
@@ -187,6 +195,8 @@ def run(config_path, date=None):
         "geo": geo_result,
         "llmo": llmo_result,
         "benchmark": bench,
+        "checklist": checklist.compare(checks, domain),
+        "logo": logo.data_uri(manifest, run_dir, get),
         "fixes": fixes,
     })
     for warning in dashboard.write(run_dir, config.get("pdf", True)):
