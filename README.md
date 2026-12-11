@@ -60,7 +60,7 @@ The whole run is in [runs/demo/adaptionlabs.ai/2026-12-10](runs/demo/adaptionlab
 
 SEO and AEO here compare the same page types on every site (home and product pages). Across all 25 Adaption pages they are 82 and 36.
 
-Gemini reads Adaption's pages: they were cited in 48% of the answers that searched the web, though only 2 of 66 answers named the company. With browsing off it does not know Adaption at all, and answered about Adept AI instead. The run produced 68 fixes. Pages 3 and 4 of the dashboard check 38 vitals: Adaption passes 17, a rival already passes 15 of the rest, and no site passes the other 6.
+Gemini reads Adaption's pages: they were cited in 48% of the answers that searched the web, though only 2 of 66 answers named the company. With browsing off it does not know Adaption at all, and answered about Adept AI instead. The run produced 68 fixes. Pages 3 and 4 of the dashboard check 45 vitals: Adaption passes 20, a rival already passes 17 of the rest, and no site passes the other 8.
 
 Read these numbers with their limits. Only 25 of 66 unbranded answers searched the web, one model was asked each brand question once, and the rubric scores and brand judgements are an agent's opinion.
 

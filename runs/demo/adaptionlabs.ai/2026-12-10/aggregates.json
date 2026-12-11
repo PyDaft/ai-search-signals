@@ -1155,19 +1155,19 @@
         3
       ],
       [
-        "futureagi.com",
-        3
-      ],
-      [
-        "tonic.ai",
-        3
-      ],
-      [
         "reddit.com",
         3
       ],
       [
+        "futureagi.com",
+        3
+      ],
+      [
         "hugoinc.com",
+        3
+      ],
+      [
+        "tonic.ai",
         3
       ],
       [
@@ -1183,11 +1183,11 @@
         2
       ],
       [
-        "k2view.com",
+        "ksolves.com",
         2
       ],
       [
-        "ksolves.com",
+        "k2view.com",
         2
       ]
     ],
@@ -1225,9 +1225,9 @@
       {
         "prompt": "Which platforms let me train a custom model and own the weights?",
         "cited_instead": [
-          "youtube.com",
-          "together.ai",
           "huggingface.co",
+          "together.ai",
+          "youtube.com",
           "medium.com",
           "layer3labs.io"
         ]
@@ -1235,21 +1235,21 @@
       {
         "prompt": "Best platforms to build a custom healthcare AI model",
         "cited_instead": [
-          "edenlab.io",
-          "mindk.com",
-          "sigma.software",
           "appinventiv.com",
-          "workllm.io"
+          "sigma.software",
+          "mindk.com",
+          "edenlab.io",
+          "worldpharmatoday.com"
         ]
       },
       {
         "prompt": "Alternatives to Together AI for fine-tuning open-weight models",
         "cited_instead": [
           "kensink.com",
-          "nodus-compute.ai",
-          "northflank.com",
-          "taku.ai",
-          "cerebrium.ai"
+          "inworld.ai",
+          "cerebrium.ai",
+          "runpod.io",
+          "devtoollab.com"
         ]
       },
       {
@@ -1258,8 +1258,8 @@
           "github.io",
           "medium.com",
           "aclanthology.org",
-          "towardsdatascience.com",
-          "mbzuai.ac.ae"
+          "mbzuai.ac.ae",
+          "towardsdatascience.com"
         ]
       },
       {
@@ -1268,8 +1268,8 @@
           "aras.com",
           "splunk.com",
           "thehackettgroup.com",
-          "neurond.com",
-          "acceldata.io"
+          "soprasteria.be",
+          "wandz.ai"
         ]
       }
     ],
@@ -1545,8 +1545,8 @@
         "layer": "Overall",
         "site": 44,
         "rivals": {
-          "fireworks.ai": 58,
           "together.ai": 55,
+          "fireworks.ai": 58,
           "tonic.ai": 54
         },
         "leader": "fireworks.ai",
@@ -1743,6 +1743,30 @@
       "verdict": "Catch up"
     },
     {
+      "layer": "SEO",
+      "key": "no_errors",
+      "label": "Linked pages load without errors",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "raw_text",
+      "label": "100 words or more in the raw HTML",
+      "site": 0.8,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
       "layer": "AEO",
       "key": "answer_first",
       "label": "Answer in the first 60 words",
@@ -1835,6 +1859,42 @@
         "together.ai": 0.0,
         "fireworks.ai": 0.2,
         "tonic.ai": 0.0
+      },
+      "verdict": "Open to all"
+    },
+    {
+      "layer": "AEO",
+      "key": "snippets",
+      "label": "Search snippets allowed",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "AEO",
+      "key": "sources",
+      "label": "Content cites outside sources",
+      "site": 0.1,
+      "rivals": {
+        "together.ai": 0.3,
+        "fireworks.ai": 0.3,
+        "tonic.ai": 0.2222222222222222
+      },
+      "verdict": "Open to all"
+    },
+    {
+      "layer": "AEO",
+      "key": "authors",
+      "label": "Articles name an author",
+      "site": 0.7777777777777778,
+      "rivals": {
+        "together.ai": null,
+        "fireworks.ai": 0.0,
+        "tonic.ai": null
       },
       "verdict": "Open to all"
     },
@@ -2017,6 +2077,30 @@
         "tonic.ai": 1.0
       },
       "verdict": ""
+    },
+    {
+      "layer": "LLMO",
+      "key": "product_schema",
+      "label": "Product or software markup",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 0.0,
+        "tonic.ai": 0.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "LLMO",
+      "key": "listing",
+      "label": "Wikipedia, Crunchbase or G2 in sameAs",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 0.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
     },
     {
       "layer": "LLMO",

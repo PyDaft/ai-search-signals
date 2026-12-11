@@ -38,6 +38,8 @@ class Page:
     icons: list = field(default_factory=list)      # site icons, best first
     lists: int = 0                                 # list items and tables outside menus and footers
     dated: bool = False                            # says when it was published or updated
+    body_links: list = field(default_factory=list)  # links outside menus and footers
+    author: bool = False                           # names who wrote it
 
 
 class _Parser(HTMLParser):
@@ -99,6 +101,8 @@ class _Parser(HTMLParser):
             name = a.get("name", "").lower()
             if name == "description":
                 self.page.description = squash(a.get("content", ""))
+            elif name == "author" and a.get("content"):
+                self.page.author = True
             elif name == "viewport":
                 self.page.viewport = True
             elif name in ("robots", "googlebot"):
@@ -107,6 +111,8 @@ class _Parser(HTMLParser):
             self.page.canonical = a.get("href", "").strip()
         elif tag == "a" and a.get("href"):
             self.page.links.append(a["href"].strip())
+            if not any(self.open.get(t, 0) for t in ("nav", "header", "footer", "aside")):
+                self.page.body_links.append(a["href"].strip())
         elif tag == "br":
             self.buffer.append(" ")
         if tag in BLOCK_TAGS:
@@ -188,4 +194,6 @@ def parse(html):
     page.text = " ".join(r[0] for r in records)
     page.dated = page.dated or any(n.get("dateModified") or n.get("datePublished") for n in page.json_ld)
     page.dated = bool(page.dated)
+    page.author = page.author or any(n.get("author") for n in page.json_ld)
+    page.author = bool(page.author)
     return page

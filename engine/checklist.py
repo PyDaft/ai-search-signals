@@ -5,8 +5,12 @@ from urllib.parse import urljoin, urlsplit
 
 from engine import aeo, seo
 
-AI_SEARCH_BOTS = ("OAI-SearchBot", "Claude-SearchBot", "PerplexityBot")
-AI_MODEL_BOTS = ("GPTBot", "ChatGPT-User", "ClaudeBot", "Google-Extended")
+AI_SEARCH_BOTS = ("OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Bingbot")
+AI_MODEL_BOTS = ("GPTBot", "ChatGPT-User", "ClaudeBot", "Google-Extended", "CCBot")
+SOCIAL = ("x.com", "twitter.com", "linkedin.com", "facebook.com", "instagram.com", "youtube.com", "youtu.be",
+          "discord.gg", "discord.com", "tiktok.com", "t.me")
+LISTINGS = ("wikipedia.org", "wikidata.org", "crunchbase.com", "g2.com")
+MIN_WORDS = 100  # our own line for "there is something to read without JavaScript"
 # site-wide pages a buyer or an assistant looks for: key -> pattern over the site's own links
 PAGES = {
     "docs": r"//docs\.|/(docs|documentation)(/|$)",
@@ -37,6 +41,8 @@ ITEMS = (
     ("SEO", "language", "Page language declared"),
     ("SEO", "alt_text", "Images with alt text"),
     ("SEO", "breadcrumbs", "Breadcrumb markup"),
+    ("SEO", "no_errors", "Linked pages load without errors"),
+    ("SEO", "raw_text", "100 words or more in the raw HTML"),
     ("AEO", "answer_first", "Answer in the first 60 words"),
     ("AEO", "questions", "Headings written as questions"),
     ("AEO", "faq", "FAQ markup"),
@@ -45,6 +51,9 @@ ITEMS = (
     ("AEO", "subheadings", "Content split by subheadings"),
     ("AEO", "lists", "Lists or tables in the content"),
     ("AEO", "updated", "Pages show when they were updated"),
+    ("AEO", "snippets", "Search snippets allowed"),
+    ("AEO", "sources", "Content cites outside sources"),
+    ("AEO", "authors", "Articles name an author"),
     ("GEO", "llms_txt", "llms.txt file"),
     ("GEO", "ai_bots", "AI search bots allowed in robots.txt"),
     ("GEO", "training_bots", "AI model crawlers allowed in robots.txt"),
@@ -60,6 +69,8 @@ ITEMS = (
     ("GEO", "cited", "Cited by AI search in this run"),
     ("LLMO", "organization", "Organization markup"),
     ("LLMO", "same_as", "Official profiles linked (sameAs)"),
+    ("LLMO", "product_schema", "Product or software markup"),
+    ("LLMO", "listing", "Wikipedia, Crunchbase or G2 in sameAs"),
     ("LLMO", "known", "Model knows the brand without browsing"),
 )
 
@@ -81,6 +92,29 @@ def _types(doc):
         kind = node.get("@type")
         found += kind if isinstance(kind, list) else [kind]
     return {kind for kind in found if isinstance(kind, str)}
+
+
+def _host(url):
+    return urlsplit(url).netloc.lower().removeprefix("www.")
+
+
+def _on(host, sites):
+    return any(host == site or host.endswith("." + site) for site in sites)
+
+
+def _cites(base, entry, doc):
+    """Does the body link to a page outside this site that is not a social profile?"""
+    for link in doc.body_links:
+        url = urljoin(entry["url"], link)
+        host = _host(url)
+        if url.startswith("http") and not _on(host, (_host(base),)) and not _on(host, SOCIAL):
+            return True
+    return False
+
+
+def _snippets(doc, headers):
+    directives = f"{doc.robots},{headers.get('x-robots-tag', '')}".lower()
+    return not re.search(r"nosnippet|max-snippet\s*:\s*0(?!\d)", directives)
 
 
 def _own_links(base, pages):
@@ -110,6 +144,12 @@ def site_values(manifest, run_dir, cited_pages=None, known_rate=None):
     linked = _own_links(manifest["base"], pages)
     home = _own_links(manifest["base"], pages[:1])  # the home page is first
     organizations = [n for doc in docs for n in doc.json_ld if n.get("@type") == "Organization"]
+    readable = [(entry, doc) for entry, doc in pages
+                if not aeo.is_utility(entry["url"]) and seo.is_indexable(doc, entry["headers"])]
+    articles = [doc for entry, doc in readable  # a page under the blog, not its index
+                if re.search(PAGES["blog"] + r"[^/?#]", entry["url"].lower().rstrip("/"))]
+    profiles = [url for n in organizations for url in
+                ([n["sameAs"]] if isinstance(n.get("sameAs"), str) else n.get("sameAs") or [])]
     images = sum(doc.images for doc in docs)
 
     values = {key: found["components"].get(key)
@@ -136,6 +176,14 @@ def site_values(manifest, run_dir, cited_pages=None, known_rate=None):
         "subheadings": _share(len(doc.headings) >= 2 for doc in content),
         "lists": _share(doc.lists > 0 for doc in content),
         "updated": _share(doc.dated for doc in content),
+        "no_errors": _share(entry["status"] < 400 for entry in manifest["pages"]),
+        "raw_text": _share(len(doc.text.split()) >= MIN_WORDS for doc in content),
+        "snippets": _share(_snippets(doc, entry["headers"]) for entry, doc in pages),
+        "sources": _share(_cites(manifest["base"], entry, doc) for entry, doc in readable),
+        "authors": _share(doc.author for doc in articles),
+        "product_schema": float(any(_types(doc) & {"Product", "SoftwareApplication", "WebApplication"}
+                                    for doc in docs)),
+        "listing": float(any(_on(_host(url), LISTINGS) for url in profiles if isinstance(url, str))),
         "cited": None if cited_pages is None else float(bool(cited_pages)),
         "organization": float(bool(organizations)),
         "same_as": float(any(n.get("sameAs") for n in organizations)),

@@ -5,7 +5,7 @@
 **Before**
 
 ```
-cited instead: youtube.com, together.ai, huggingface.co, medium.com, layer3labs.io
+cited instead: huggingface.co, together.ai, youtube.com, medium.com, layer3labs.io
 ```
 
 **After**
@@ -20,7 +20,7 @@ Open with the answer in two sentences, then evidence with dates and sources. Fig
 **Before**
 
 ```
-cited instead: edenlab.io, mindk.com, sigma.software, appinventiv.com, workllm.io
+cited instead: appinventiv.com, sigma.software, mindk.com, edenlab.io, worldpharmatoday.com
 ```
 
 **After**
@@ -35,7 +35,7 @@ Open with the answer in two sentences, then evidence with dates and sources. Fig
 **Before**
 
 ```
-cited instead: kensink.com, nodus-compute.ai, northflank.com, taku.ai, cerebrium.ai
+cited instead: kensink.com, inworld.ai, cerebrium.ai, runpod.io, devtoollab.com
 ```
 
 **After**
@@ -50,7 +50,7 @@ Open with the answer in two sentences, then evidence with dates and sources. Fig
 **Before**
 
 ```
-cited instead: github.io, medium.com, aclanthology.org, towardsdatascience.com, mbzuai.ac.ae
+cited instead: github.io, medium.com, aclanthology.org, mbzuai.ac.ae, towardsdatascience.com
 ```
 
 **After**
@@ -65,7 +65,7 @@ Open with the answer in two sentences, then evidence with dates and sources. Fig
 **Before**
 
 ```
-cited instead: aras.com, splunk.com, thehackettgroup.com, neurond.com, acceldata.io
+cited instead: aras.com, splunk.com, thehackettgroup.com, soprasteria.be, wandz.ai
 ```
 
 **After**

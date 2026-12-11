@@ -74,6 +74,42 @@ class SiteStructureTest(unittest.TestCase):
         self.assertEqual(self.values("<nav><ul><li>menu</li></ul></nav><p>text</p>")["lists"], 0.0)
 
 
+class GuideChecksTest(unittest.TestCase):
+    """From the Lumar GEO guide: access, readable text, sourcing, authorship and listings."""
+
+    def values(self, home, robots="", url="https://x.test/", extra_pages=()):
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = one_site(folder, home, robots)
+            manifest["pages"][0]["url"] = url
+            manifest["pages"] += extra_pages
+            return checklist.site_values(manifest, folder)
+
+    def test_snippets_errors_and_text_without_javascript(self):
+        broken = {"url": "https://x.test/gone", "status": 500, "headers": {}, "file": "001.html"}
+        found = self.values('<meta name="robots" content="nosnippet"><p>short</p>', extra_pages=(broken,))
+        self.assertEqual((found["snippets"], found["raw_text"], found["no_errors"]), (0.0, 0.0, 0.5))
+        found = self.values("<p>" + "word " * 120 + "</p>")
+        self.assertEqual((found["snippets"], found["raw_text"], found["no_errors"]), (1.0, 1.0, 1.0))
+
+    def test_sources_authors_product_markup_and_listings(self):
+        found = self.values(
+            '<meta name="author" content="A. Writer"><p><a href="https://arxiv.org/abs/1">study</a></p>'
+            '<script type="application/ld+json">[{"@type":"SoftwareApplication"},{"@type":"Organization",'
+            '"sameAs":["https://www.crunchbase.com/organization/x"]}]</script>',
+            url="https://x.test/blog/post")
+        self.assertEqual((found["sources"], found["authors"], found["product_schema"], found["listing"]),
+                         (1.0, 1.0, 1.0, 1.0))
+
+    def test_menu_and_social_links_are_not_sources(self):
+        found = self.values('<footer><a href="https://other.test/">f</a></footer><p><a href="https://x.com/a">x</a></p>')
+        self.assertEqual(found["sources"], 0.0)
+        self.assertIsNone(found["authors"])  # no articles, so nothing to judge
+
+    def test_bing_and_common_crawl_count_as_ai_crawlers(self):
+        found = self.values("<p>a</p>", "User-agent: CCBot\nDisallow: /\n\nUser-agent: Bingbot\nDisallow: /\n")
+        self.assertEqual((found["training_bots"], found["ai_bots"]), (0.0, 0.0))
+
+
 class LogoTest(unittest.TestCase):
     def run_logo(self, content_type):
         with tempfile.TemporaryDirectory() as folder:

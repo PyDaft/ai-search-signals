@@ -27,7 +27,7 @@ A price, count, date or claim not in `facts.json` or a fetched page is written a
 - **GEO**: citation rate on prompts that don't name the brand, grounded answers only. Spread is the lowest and highest rate across the k runs. Share of citations counts a domain once per answer.
 - **LLMO**: share of browsing-off answers where the model knows this company. Another company with a similar name counts as unknown. Right and wrong claims are reported beside it, for the site only.
 - **Verdicts**: 80 and above strong, 60 to 79 fair, 40 to 59 weak, below 40 poor. Our own bands.
-- **Vitals checklist**: 38 yes, partly or no checks per site; yes means at least 90% of pages. A gap a rival has closed reads "Catch up", one no site has closed reads "Open to all". The checklist does not change any score.
+- **Vitals checklist**: 45 yes, partly or no checks per site; yes means at least 90% of pages. A gap a rival has closed reads "Catch up", one no site has closed reads "Open to all". The checklist does not change any score.
 - **Benchmark**: pages under `/product`, `/products`, `/platform`, `/solutions` or `/features`, and other one-level pages, count as product pages. SEO and AEO checks are averaged over page types every site has; AEO leaves the rubric out so all sites use one basis. Gap is leader minus site. Overall averages the layers measured for every site. Fixes are ranked by gap, then effort.
 - The first-60-words check is a heuristic: a full sentence naming the brand or the H1 topic, with a verb such as is, helps or builds. Pages are read as raw HTML, with no JavaScript.
 
