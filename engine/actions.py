@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-DOMAIN = re.compile(r"[a-z0-9-]+(\.[a-z0-9-]+)+")
+DOMAIN = re.compile(r"([a-z0-9-]+\.)+[a-z]{2,}")  # a name, never an IP address
 MAX_RIVALS = 3
 
 

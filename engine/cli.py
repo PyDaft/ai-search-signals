@@ -8,6 +8,7 @@ import argparse
 import csv
 import datetime
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -204,6 +205,15 @@ def run(config_path, date=None):
     return run_dir
 
 
+def keep_report(run_dir, data, folder=Path("reports")):
+    """Copy the PDF to one top-level folder, so nobody has to dig through the run folders."""
+    source = run_dir / dashboard.pdf_name(data)
+    if not source.is_file():
+        return None
+    folder.mkdir(parents=True, exist_ok=True)
+    return Path(shutil.copy(source, folder / source.name))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m engine.cli")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -226,6 +236,9 @@ def main(argv=None):
     if not data["benchmark"]:
         print("Rivals not confirmed: see competitors-suggested.csv, then set 'competitors' in the config.")
     print(run_dir)
+    kept = keep_report(run_dir, data)
+    if kept:
+        print(f"Your PDF: {kept}")
 
 
 if __name__ == "__main__":

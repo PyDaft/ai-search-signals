@@ -64,6 +64,17 @@ Gemini reads Adaption's pages: they were cited in 48% of the answers that search
 
 Read these numbers with their limits. Only 25 of 66 unbranded answers searched the web, one model was asked each brand question once, and the rubric scores and brand judgements are an agent's opinion.
 
+## Ask from Slack
+
+Type `health check humantic.ai vs regie.ai, gong.io` in a channel and the PDF comes back in the thread. A small listener runs on your own machine, so there is no server to host, and the machine must stay on.
+
+1. At api.slack.com/apps, create an app from [docs/slack-app-manifest.json](docs/slack-app-manifest.json) and install it.
+2. Invite the app to a channel.
+3. Add `SLACK_BOT_TOKEN` and `SLACK_CHANNEL_ID` to `.env`.
+4. Run `python -m engine.slack`.
+
+Asking about `adaptionlabs.ai`, or naming no site, returns the finished four-layer report. Any other site gets the automatic SEO and AEO checks. Every PDF is also copied to `reports/`.
+
 ## Three-minute walkthrough
 
 1. **0:00** Open `Adaption_AEO_GEO_SEO_report_2026-12-10.pdf`, page 1. Read the short answer, then the verdict line above the scorecard: ahead on citations, last on model knowledge.

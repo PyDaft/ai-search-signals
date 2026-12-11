@@ -45,7 +45,7 @@ A price, count, date or claim not in `facts.json` or a fetched page is written a
 ## File layout
 ```
 SKILL.md  SPEC.md  README.md  config.example.json  .env.example
-engine/     fetch page seo aeo gemini geo llmo benchmark score fixkit checklist logo dashboard cli
+engine/     fetch page seo aeo gemini geo llmo benchmark score fixkit checklist logo dashboard cli actions slack
 templates/  dashboard.html
 data/adaption/   samples/   tests/ (with tests/evals/)
 docs/       architecture.png, render_diagram.py

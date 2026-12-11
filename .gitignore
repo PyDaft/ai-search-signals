@@ -3,6 +3,7 @@
 __pycache__/
 runs/*
 !runs/demo/
+reports/
 docs/.build/
 # fetched pages and raw model answers are never published
 raw/
