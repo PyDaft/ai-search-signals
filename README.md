@@ -26,7 +26,7 @@ It needs Python 3.12 on the machine.
 
 ## Run it from GitHub
 
-In the repo's Actions tab, pick "Run workflow", choose Run workflow and enter a domain. Download the dashboard from the finished run. This is the engine alone: no rubric, rewritten copy or written short answer. Add a repo secret named `GEMINI_API_KEY` for the citation panel and model checks, which cost a little on each run.
+In the repo's Actions tab, pick "Run workflow", choose Run workflow and enter a domain, with up to 3 competitor domains if you want a comparison. Download the dashboard from the finished run. This is the engine alone: no rubric, rewritten copy or written short answer. Add a repo secret named `GEMINI_API_KEY` for the citation panel and model checks, which cost a little on each run.
 
 ## Quickstart
 

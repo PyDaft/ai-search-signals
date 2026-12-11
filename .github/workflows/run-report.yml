@@ -7,6 +7,10 @@ on:
         description: Site to check, such as adaptionlabs.ai
         required: true
         default: adaptionlabs.ai
+      competitors:
+        description: Up to 3 competitor domains, comma separated (empty keeps the saved ones for adaptionlabs.ai)
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -21,21 +25,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run the engine
+        shell: bash  # with pipefail, so a failed run does not show green
         env:
           DOMAIN: ${{ inputs.domain }}
+          COMPETITORS: ${{ inputs.competitors }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python - <<'PY'
-          import json, os, re, sys
-          domain = os.environ["DOMAIN"].strip().lower()
-          if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", domain):
-              sys.exit("Give a bare domain, such as example.com")
-          config = json.load(open("config.example.json", encoding="utf-8"))
-          if domain != config["domain"]:
-              # another site has no prompts, fact sheet or confirmed rivals yet
-              config = {"domain": domain, "max_pages": 25}
-          json.dump(config, open("actions-config.json", "w", encoding="utf-8"))
-          PY
+          python -m engine.actions
           python -m engine.cli run --config actions-config.json | tee run.log
           {
             echo "## ai-search-signals"
