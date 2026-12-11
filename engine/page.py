@@ -36,6 +36,8 @@ class Page:
     images_with_alt: int = 0                       # alt="" counts: the image is marked decorative
     headings: list = field(default_factory=list)   # h2 and h3
     icons: list = field(default_factory=list)      # site icons, best first
+    lists: int = 0                                 # list items and tables outside menus and footers
+    dated: bool = False                            # says when it was published or updated
 
 
 class _Parser(HTMLParser):
@@ -85,6 +87,12 @@ class _Parser(HTMLParser):
                 self.page.icons.insert(0, a["href"].strip())
             elif "icon" in rel.split():
                 self.page.icons.append(a["href"].strip())
+        if tag in ("li", "table") and not any(self.open.get(t, 0) for t in ("nav", "header", "footer", "aside")):
+            self.page.lists += 1
+        elif tag == "time" and a.get("datetime"):
+            self.page.dated = True
+        elif tag == "meta" and a.get("property", "").lower() in ("article:modified_time", "article:published_time"):
+            self.page.dated = True
         if tag == "title" and not self.page.title:
             self.capture, self.captured = "title", []
         elif tag == "meta":
@@ -178,4 +186,6 @@ def parse(html):
     after = [r[0] for r in content if r[3]]
     page.after_h1 = after if parser.seen_h1 else page.blocks
     page.text = " ".join(r[0] for r in records)
+    page.dated = page.dated or any(n.get("dateModified") or n.get("datePublished") for n in page.json_ld)
+    page.dated = bool(page.dated)
     return page

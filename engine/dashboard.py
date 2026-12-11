@@ -261,8 +261,9 @@ def _mark(value):
     return f'<span class="mark {kind}">{text}</span>'
 
 
-def _checklist(data):
-    rows = data.get("checklist") or []
+def _checklist(data, layers):
+    every = data.get("checklist") or []
+    rows = [r for r in every if r["layer"] in layers]
     domain = data["domain"]
     columns = [domain, *(rows[0]["rivals"] if rows else [])]
     style = f"grid-template-columns:minmax(0,1fr) repeat({len(columns)},80px) 82px"
@@ -352,7 +353,8 @@ def html_page(data, summary=None):
                      + " from 0 to 100 on four layers, using the same checks for every site."),
         logo=logo_tag(data),
         verdict=escape(verdict_line(data)),
-        checklist=_checklist(data),
+        checklist=_checklist(data, ("SEO", "AEO")),
+        checklist_more=_checklist(data, ("GEO", "LLMO")),
         checklist_summary=escape(_checklist_summary(data)),
         answer=answer_html,
         mode=escape(_mode(data, summary)),

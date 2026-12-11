@@ -45,7 +45,7 @@ Every finding is read against 2 or 3 competitors, so the report says where the s
 - The fix kit is ranked by gap to the leader first, then by effort.
 
 ## Dashboard (the main deliverable)
-One self-contained HTML file, `dashboard.html`, filled by the engine and printed to exactly 3 A4 pages (`dashboard.pdf`). Page 3, the vitals checklist, was added on 11 December: each SEO, AEO, GEO and LLMO check for the site and its rivals. Build it to the layout of board 06 on the "Skill architecture diagrams" canvas, in the Ledger style (Outfit, greys, pastel layer chips).
+One self-contained HTML file, `dashboard.html`, filled by the engine and printed to exactly 4 A4 pages (`dashboard.pdf`). Pages 3 and 4, the vitals checklist, were added on 11 December: each SEO, AEO, GEO and LLMO check for the site and its rivals. Build it to the layout of board 06 on the "Skill architecture diagrams" canvas, in the Ledger style (Outfit, greys, pastel layer chips).
 - **Page 1, the answer:** the 3-sentence short answer (the only text the agent writes), GEO share of citations as one bar chart, the scorecard (4 layers × Adaption plus rivals, leader highlighted, gap to leader, overall row), and the top 5 fixes ranked by gap, each with layer and effort.
 - **Page 2, the proof:** one panel per layer with 3 metrics and a one-line finding, "what the leader does that you don't" (up to 6 items, observed only), method in 4 lines, and the next measurement date.
 - Everything else (CSVs, every fix, raw answers) stays in the run folder; the dashboard links to it and never repeats it.

@@ -35,7 +35,7 @@ Bands: 80 and above is strong, 60 to 79 fair, 40 to 59 weak, below 40 poor. Thes
 
 ## Vitals checklist
 
-Adaption passes 15 of 26 checks. A rival already passes 7 of the rest, and no site in this comparison passes the other 4.
+Adaption passes 17 of 38 checks. A rival already passes 15 of the rest, and no site in this comparison passes the other 6.
 
 | Layer | Check | Adaption | Together AI | Fireworks AI | Tonic.ai | Verdict |
 |---|---|---|---|---|---|---|
@@ -45,22 +45,34 @@ Adaption passes 15 of 26 checks. A rival already passes 7 of the rest, and no si
 | SEO | Exactly one H1 heading | 64% | yes | yes | yes | Catch up |
 | SEO | Canonical link | yes | yes | yes | yes |  |
 | SEO | XML sitemap | yes | yes | yes | yes |  |
-| SEO | robots.txt file | yes | yes | yes | yes |  |
+| SEO | robots.txt page | yes | yes | yes | yes |  |
+| SEO | robots.txt names the sitemap | yes | yes | yes | yes |  |
 | SEO | Missing pages return a 404 | yes | yes | yes | yes |  |
 | SEO | Social preview tags (title and image) | yes | yes | yes | yes |  |
 | SEO | Mobile viewport tag | yes | yes | yes | yes |  |
 | SEO | Page language declared | yes | yes | yes | yes |  |
 | SEO | Images with alt text | yes | yes | yes | yes |  |
+| SEO | Breadcrumb markup | no | no | yes | yes | Catch up |
 | AEO | Answer in the first 60 words | 30% | 20% | 40% | no | Open to all |
 | AEO | Headings written as questions | 10% | 80% | 20% | 89% | Open to all |
 | AEO | FAQ markup | no | yes | yes | yes | Catch up |
 | AEO | Content schema (article, product, FAQ) | 40% | 40% | 40% | 89% | Open to all |
 | AEO | Figures carry a date | no | no | no | no | Open to all |
+| AEO | Content split by subheadings | 75% | yes | yes | yes | Catch up |
+| AEO | Lists or tables in the content | 5% | yes | 50% | no | Catch up |
+| AEO | Pages show when they were updated | 45% | no | 20% | no | Open to all |
 | GEO | llms.txt file | yes | yes | yes | yes |  |
 | GEO | AI search bots allowed in robots.txt | yes | yes | yes | yes |  |
-| GEO | Documentation pages | yes | yes | yes | yes |  |
+| GEO | AI model crawlers allowed in robots.txt | yes | no | yes | yes |  |
+| GEO | Agent instructions page linked from home | no | no | no | no | Open to all |
+| GEO | Documentation pages | no | yes | yes | yes | Catch up |
 | GEO | Pricing page | no | yes | yes | yes | Catch up |
 | GEO | Comparison or alternatives page | no | yes | no | yes | Catch up |
+| GEO | Use case or industry pages | no | yes | yes | yes | Catch up |
+| GEO | Integrations page | no | no | no | yes | Catch up |
+| GEO | Customer stories | no | yes | yes | yes | Catch up |
+| GEO | Blog or news | yes | yes | yes | yes |  |
+| GEO | Glossary | no | no | no | yes | Catch up |
 | GEO | Cited by AI search in this run | yes | yes | yes | yes |  |
 | LLMO | Organization markup | yes | yes | yes | yes |  |
 | LLMO | Official profiles linked (sameAs) | yes | yes | yes | yes |  |

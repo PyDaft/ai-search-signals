@@ -60,7 +60,7 @@ The whole run is in [runs/demo/adaptionlabs.ai/2026-12-10](runs/demo/adaptionlab
 
 SEO and AEO here compare the same page types on every site (home and product pages). Across all 25 Adaption pages they are 82 and 36.
 
-Gemini reads Adaption's pages: they were cited in 48% of the answers that searched the web, though only 2 of 66 answers named the company. With browsing off it does not know Adaption at all, and answered about Adept AI instead. The run produced 68 fixes. Page 3 of the dashboard checks 26 vitals: Adaption passes 15, a rival already passes 7 of the rest, and no site passes the other 4.
+Gemini reads Adaption's pages: they were cited in 48% of the answers that searched the web, though only 2 of 66 answers named the company. With browsing off it does not know Adaption at all, and answered about Adept AI instead. The run produced 68 fixes. Pages 3 and 4 of the dashboard check 38 vitals: Adaption passes 17, a rival already passes 15 of the rest, and no site passes the other 6.
 
 Read these numbers with their limits. Only 25 of 66 unbranded answers searched the web, one model was asked each brand question once, and the rubric scores and brand judgements are an agent's opinion.
 
@@ -68,7 +68,7 @@ Read these numbers with their limits. Only 25 of 66 unbranded answers searched t
 
 1. **0:00** Open `dashboard.pdf`, page 1. Read the short answer, then the verdict line above the scorecard: ahead on citations, last on model knowledge.
 2. **0:45** In your own run folder, show the LLMO answers in `aggregates.json` (`llmo.answers`). The model describes a different company. The published demo leaves page text and model answers out.
-3. **1:15** Page 2 has the figures behind each score. Page 3 is the checklist: show one "Catch up" row (FAQ markup) and one "Open to all" row (dated figures).
+3. **1:15** Page 2 has the figures behind each score. Pages 3 and 4 are the checklist: show one "Catch up" row (FAQ markup) and one "Open to all" row (dated figures).
 4. **1:45** Open `fixes/`: `sameas.jsonld`, `titles-and-meta.csv`, `answer-first.md`. Each has before and after text.
 5. **2:30** Run the sample command from the quickstart and show the same files appear.
 

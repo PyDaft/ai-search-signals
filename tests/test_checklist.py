@@ -36,6 +36,44 @@ class ChecklistTest(unittest.TestCase):
         self.assertEqual(rows["sitemap"]["verdict"], "")
 
 
+def one_site(folder, home, robots=""):
+    raw = Path(folder) / "raw"
+    raw.mkdir()
+    (raw / "001.html").write_text(home, encoding="utf-8")
+    return {"base": "https://x.test/", "pages": [{"url": "https://x.test/", "status": 200, "headers": {}, "file": "001.html"}],
+            "robots": {"status": 200, "text": robots}, "llms_txt": {"status": 404, "text": ""},
+            "sitemap": {"files": [], "urls": []}, "probe_404": {"status": 404}}
+
+
+class SiteStructureTest(unittest.TestCase):
+    def values(self, home, robots=""):
+        with tempfile.TemporaryDirectory() as folder:
+            return checklist.site_values(one_site(folder, home, robots), folder)
+
+    def test_pages_a_buyer_looks_for_are_read_from_the_site_links(self):
+        found = self.values('<a href="/ai-agent-instructions">AI</a><a href="/solutions/refunds">S</a>'
+                            '<a href="/integrations/">I</a><a href="/customers/acme">C</a>'
+                            '<a href="https://blog.x.test/">B</a><a href="/glossary/term">G</a>')
+        for key in ("agent_page", "use_cases", "integrations", "stories", "blog", "glossary"):
+            self.assertEqual(found[key], 1.0, key)
+
+    def test_another_sites_pages_do_not_count(self):
+        found = self.values('<a href="https://other.test/pricing">P</a><a href="https://other.test/integrations">I</a>')
+        self.assertEqual((found["pricing"], found["integrations"]), (0.0, 0.0))
+
+    def test_robots_txt_and_content_structure(self):
+        found = self.values(
+            '<script type="application/ld+json">{"@type":"BreadcrumbList","dateModified":"2026-01-01"}</script>'
+            '<nav><ul><li>menu</li></ul></nav><h1>A</h1><h2>B</h2><h3>C</h3><table><tr><td>1</td></tr></table>',
+            "User-agent: GPTBot\nDisallow: /\n\nSitemap: https://x.test/sitemap.xml\n")
+        self.assertEqual((found["training_bots"], found["ai_bots"], found["sitemap_in_robots"]), (0.0, 1.0, 1.0))
+        self.assertEqual((found["breadcrumbs"], found["subheadings"], found["lists"], found["updated"]),
+                         (1.0, 1.0, 1.0, 1.0))
+
+    def test_a_menu_is_not_a_list_in_the_content(self):
+        self.assertEqual(self.values("<nav><ul><li>menu</li></ul></nav><p>text</p>")["lists"], 0.0)
+
+
 class LogoTest(unittest.TestCase):
     def run_logo(self, content_type):
         with tempfile.TemporaryDirectory() as folder:

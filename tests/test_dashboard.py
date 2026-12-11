@@ -29,9 +29,9 @@ class DashboardTest(unittest.TestCase):
         for expected in ("## Scorecard", "Rival Rows", "| GEO |", "## Top fixes", "2026-12-24"):
             self.assertIn(expected, text)
 
-    def test_html_is_three_page_blocks_with_nothing_left_unfilled(self):
+    def test_html_is_four_page_blocks_with_nothing_left_unfilled(self):
         html = dashboard.html_page(self.data)
-        self.assertEqual(html.count('class="page"'), 3)
+        self.assertEqual(html.count('class="page"'), 4)
         for expected in ("Scorecard Summary - Acme", "Detailed Scorecard - Acme", "Vitals Checklist - Acme"):
             self.assertIn(expected, html)
         self.assertNotRegex(html, r"\$[a-z_{]")
@@ -54,14 +54,14 @@ class DashboardTest(unittest.TestCase):
     def test_agent_text_is_escaped(self):
         self.assertNotIn("<script>x", dashboard.html_page(self.data, "<script>x</script>"))
 
-    def test_pdf_is_exactly_three_pages_and_nothing_overflows(self):
+    def test_pdf_is_exactly_four_pages_and_nothing_overflows(self):
         if not dashboard.browser():
             self.skipTest("no Chrome or Edge")
         page = self.tmp / "dashboard.html"
         page.write_text(dashboard.html_page(self.data), encoding="utf-8")
         self.assertEqual(dashboard.overflow(page), [])
         self.assertTrue(dashboard.write_pdf(page, self.tmp / "dashboard.pdf"))
-        self.assertEqual(dashboard.pdf_pages(self.tmp / "dashboard.pdf"), 3)
+        self.assertEqual(dashboard.pdf_pages(self.tmp / "dashboard.pdf"), 4)
         # a link in a printed page would carry this machine's folder path
         self.assertNotIn(b"file:", (self.tmp / "dashboard.pdf").read_bytes())
 

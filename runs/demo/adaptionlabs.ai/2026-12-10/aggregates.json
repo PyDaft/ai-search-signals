@@ -1131,11 +1131,11 @@
         6
       ],
       [
-        "ximilar.com",
+        "premai.io",
         4
       ],
       [
-        "premai.io",
+        "ximilar.com",
         4
       ],
       [
@@ -1155,15 +1155,15 @@
         3
       ],
       [
-        "reddit.com",
-        3
-      ],
-      [
         "futureagi.com",
         3
       ],
       [
         "tonic.ai",
+        3
+      ],
+      [
+        "reddit.com",
         3
       ],
       [
@@ -1179,15 +1179,15 @@
         3
       ],
       [
-        "ksolves.com",
-        2
-      ],
-      [
         "turingpost.com",
         2
       ],
       [
         "k2view.com",
+        2
+      ],
+      [
+        "ksolves.com",
         2
       ]
     ],
@@ -1225,8 +1225,8 @@
       {
         "prompt": "Which platforms let me train a custom model and own the weights?",
         "cited_instead": [
-          "together.ai",
           "youtube.com",
+          "together.ai",
           "huggingface.co",
           "medium.com",
           "layer3labs.io"
@@ -1235,41 +1235,41 @@
       {
         "prompt": "Best platforms to build a custom healthcare AI model",
         "cited_instead": [
-          "sigma.software",
-          "mindk.com",
           "edenlab.io",
+          "mindk.com",
+          "sigma.software",
           "appinventiv.com",
-          "worldpharmatoday.com"
+          "workllm.io"
         ]
       },
       {
         "prompt": "Alternatives to Together AI for fine-tuning open-weight models",
         "cited_instead": [
           "kensink.com",
-          "runpod.io",
-          "inworld.ai",
+          "nodus-compute.ai",
           "northflank.com",
-          "secondtalent.com"
+          "taku.ai",
+          "cerebrium.ai"
         ]
       },
       {
         "prompt": "How do I extend a training dataset to low-resource languages?",
         "cited_instead": [
-          "mbzuai.ac.ae",
           "github.io",
-          "towardsdatascience.com",
           "medium.com",
-          "aclanthology.org"
+          "aclanthology.org",
+          "towardsdatascience.com",
+          "mbzuai.ac.ae"
         ]
       },
       {
         "prompt": "What is adaptive AI?",
         "cited_instead": [
-          "splunk.com",
           "aras.com",
-          "soprasteria.be",
-          "wandz.ai",
-          "neurond.com"
+          "splunk.com",
+          "thehackettgroup.com",
+          "neurond.com",
+          "acceldata.io"
         ]
       }
     ],
@@ -1545,9 +1545,9 @@
         "layer": "Overall",
         "site": 44,
         "rivals": {
-          "tonic.ai": 54,
+          "fireworks.ai": 58,
           "together.ai": 55,
-          "fireworks.ai": 58
+          "tonic.ai": 54
         },
         "leader": "fireworks.ai",
         "gap": 14
@@ -1649,7 +1649,19 @@
     {
       "layer": "SEO",
       "key": "robots_txt",
-      "label": "robots.txt file",
+      "label": "robots.txt page",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "SEO",
+      "key": "sitemap_in_robots",
+      "label": "robots.txt names the sitemap",
       "site": 1.0,
       "rivals": {
         "together.ai": 1.0,
@@ -1719,6 +1731,18 @@
       "verdict": ""
     },
     {
+      "layer": "SEO",
+      "key": "breadcrumbs",
+      "label": "Breadcrumb markup",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
       "layer": "AEO",
       "key": "answer_first",
       "label": "Answer in the first 60 words",
@@ -1779,6 +1803,42 @@
       "verdict": "Open to all"
     },
     {
+      "layer": "AEO",
+      "key": "subheadings",
+      "label": "Content split by subheadings",
+      "site": 0.75,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "AEO",
+      "key": "lists",
+      "label": "Lists or tables in the content",
+      "site": 0.05,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 0.5,
+        "tonic.ai": 0.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "AEO",
+      "key": "updated",
+      "label": "Pages show when they were updated",
+      "site": 0.45,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 0.2,
+        "tonic.ai": 0.0
+      },
+      "verdict": "Open to all"
+    },
+    {
       "layer": "GEO",
       "key": "llms_txt",
       "label": "llms.txt file",
@@ -1804,15 +1864,39 @@
     },
     {
       "layer": "GEO",
+      "key": "training_bots",
+      "label": "AI model crawlers allowed in robots.txt",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "GEO",
+      "key": "agent_page",
+      "label": "Agent instructions page linked from home",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 0.0,
+        "tonic.ai": 0.0
+      },
+      "verdict": "Open to all"
+    },
+    {
+      "layer": "GEO",
       "key": "docs",
       "label": "Documentation pages",
-      "site": 1.0,
+      "site": 0.0,
       "rivals": {
         "together.ai": 1.0,
         "fireworks.ai": 1.0,
         "tonic.ai": 1.0
       },
-      "verdict": ""
+      "verdict": "Catch up"
     },
     {
       "layer": "GEO",
@@ -1833,6 +1917,66 @@
       "site": 0.0,
       "rivals": {
         "together.ai": 1.0,
+        "fireworks.ai": 0.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "GEO",
+      "key": "use_cases",
+      "label": "Use case or industry pages",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "GEO",
+      "key": "integrations",
+      "label": "Integrations page",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 0.0,
+        "fireworks.ai": 0.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "GEO",
+      "key": "stories",
+      "label": "Customer stories",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": "Catch up"
+    },
+    {
+      "layer": "GEO",
+      "key": "blog",
+      "label": "Blog or news",
+      "site": 1.0,
+      "rivals": {
+        "together.ai": 1.0,
+        "fireworks.ai": 1.0,
+        "tonic.ai": 1.0
+      },
+      "verdict": ""
+    },
+    {
+      "layer": "GEO",
+      "key": "glossary",
+      "label": "Glossary",
+      "site": 0.0,
+      "rivals": {
+        "together.ai": 0.0,
         "fireworks.ai": 0.0,
         "tonic.ai": 1.0
       },
