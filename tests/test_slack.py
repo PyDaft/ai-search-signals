@@ -211,6 +211,25 @@ class NamedCompaniesTest(unittest.TestCase):
         self.type("yes")
         self.assertEqual(self.ran, [(DEMO, ["micro1.ai", "turing.com", "mercor.com"], True)])
 
+    def test_a_site_that_cannot_be_read_is_said_before_the_run(self):
+        self.memory.blocked = lambda site: "its bot protection turns automated checks away" if site == "turing.com" else None
+        asked = self.type(self.ASK)
+        self.assertIn("turing.com can't be compared: its bot protection", asked)
+        self.assertIn("another website", asked)
+
+    def test_the_same_warning_for_a_typed_website(self):
+        self.memory.blocked = lambda site: "it did not answer" if site == "gone.com" else None
+        self.type("health check adaption vs gone.com")
+        self.assertIn("gone.com can't be compared: it did not answer", self.chat.said[0][0])
+
+    def test_why_a_page_cannot_be_read(self):
+        from engine.cli import why_unreadable
+        wall = b'<html><body><iframe src="/_Incapsula_Resource?x"></iframe></body></html>'
+        self.assertIn("bot protection", why_unreadable(200, wall))
+        self.assertIn("JavaScript", why_unreadable(200, b"<html><body><div id=app></div></body></html>"))
+        self.assertIn("did not answer", why_unreadable(0, b""))
+        self.assertIsNone(why_unreadable(200, b"<html><body><p>" + b"word " * 40 + b"</p></body></html>"))
+
     def test_one_wrong_website_can_be_corrected(self):
         self.type(self.ASK)
         self.type("turing.ai")

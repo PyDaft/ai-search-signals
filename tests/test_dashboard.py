@@ -56,6 +56,12 @@ class DashboardTest(unittest.TestCase):
     def test_without_judgements_the_short_answer_is_built_from_numbers(self):
         self.assertRegex(dashboard.short_answer(self.data), r"widest gap is \w+")
 
+    def test_a_rival_left_out_is_named_with_the_reason(self):
+        data = json.loads(json.dumps(self.data))
+        data["benchmark"]["failed"] = {"turing.com": "its bot protection turns automated checks away"}
+        for text in (dashboard.html_page(data), dashboard.report(data)):
+            self.assertIn("Not compared: turing.com, because its bot protection turns automated checks away.", text)
+
     def test_agent_text_is_escaped(self):
         self.assertNotIn("<script>x", dashboard.html_page(self.data, "<script>x</script>"))
 

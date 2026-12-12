@@ -12,7 +12,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from engine import aeo, benchmark, checklist, dashboard, fetch, fixkit, gemini, geo, llmo, logo, seo
+from engine import aeo, benchmark, checklist, dashboard, fetch, fixkit, gemini, geo, llmo, logo, page, seo
 
 REMEASURE_DAYS = 14
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,9 +43,28 @@ def _rivals(config):
     return rivals
 
 
-def _readable(manifest, run_dir):
-    """False when no page has text without JavaScript, or the site turned us away."""
-    return any(len(doc.text.split()) >= 20 for _, doc in seo.pages_of(manifest, run_dir))
+# what the bot-protection services put on the page they send instead of the site
+CHALLENGES = ("_Incapsula_Resource", "challenge-platform", "<title>Just a moment", "px-captcha")
+
+
+def why_unreadable(status, body):
+    """None when the page has text to read, else the reason in words. We never try to get past a block."""
+    if isinstance(body, bytes):
+        body = body.decode("utf-8", errors="replace")
+    if status in (401, 403, 429) or any(mark in body for mark in CHALLENGES) and len(body) < 20000:
+        return "its bot protection turns automated checks away"
+    if status != 200:
+        return "it did not answer"
+    if len(page.parse(body).text.split()) < 20:
+        return "it shows no text without JavaScript"
+    return None
+
+
+def _unreadable(manifest, run_dir):
+    """The reason no page of a crawled site could be read, or None if any page could."""
+    reasons = [why_unreadable(entry["status"], fetch.read_body(run_dir, entry) if entry["status"] == 200 else b"")
+               for entry in manifest["pages"]]
+    return None if None in reasons else (reasons[0] if reasons else "it did not answer")
 
 
 def _asker(config):
@@ -163,8 +182,9 @@ def run(config_path, date=None):
             except fetch.FetchError as failure:
                 failed[rival] = str(failure)
                 continue
-            if not _readable(crawled, folder):
-                failed[rival] = "no readable text without JavaScript"
+            reason = _unreadable(crawled, folder)
+            if reason:
+                failed[rival] = reason
                 continue
             sites[rival] = (crawled, folder, {"name": entry["name"]})
             rival_pages[rival] = sum(p["status"] == 200 for p in crawled["pages"])
@@ -196,7 +216,7 @@ def run(config_path, date=None):
         "date": date,
         "remeasure": (datetime.date.fromisoformat(date) + datetime.timedelta(REMEASURE_DAYS)).isoformat(),
         "facts": facts,
-        "unreadable": not _readable(manifest, run_dir),
+        "unreadable": bool(_unreadable(manifest, run_dir)),
         "names": {domain: facts.get("name") or names[0], **{d: r["name"] for d, r in rivals.items()}},
         "method": {"prompts": len(prompts), "k": config.get("k", 3), "rival_pages": rival_pages,
                    "model": config.get("model", gemini.DEFAULT_MODEL)},

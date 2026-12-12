@@ -165,6 +165,7 @@ class Memory:
         self.known, self.last, self.pending = dict(known or {}), dict(last or {}), {}
         self.checked, self.watches, self.file = {}, {}, file
         self.lookup = lambda name: []  # company name to [(domain, title)]
+        self.blocked = lambda site: None  # website to the reason it cannot be read
         if file and Path(file).is_file():
             self.watches = json.loads(Path(file).read_text(encoding="utf-8"))
         self.jobs_file = Path(file).with_name("jobs.json") if file else None  # checks not yet delivered
@@ -211,6 +212,11 @@ class Memory:
             if table:
                 memory.last[data["domain"]] = list(table[0]["rivals"])
         return memory
+
+
+def why_blocked(site):
+    reply = fetch.http_get(f"https://{site}/")
+    return cli.why_unreadable(reply.status, reply.body)
 
 
 def _send(url, data, headers):
@@ -292,6 +298,11 @@ def _safe(title):
     return title[:60].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def _warnings(sites, memory):
+    reasons = {site: memory.blocked(site) for site in sites}
+    return "".join(f"\n:warning: {site} can't be compared: {why}." for site, why in reasons.items() if why)
+
+
 def _confirmation(job, memory):
     """Look up the companies given by name and say what will be run."""
     lines, missing, rivals = [], [], []
@@ -312,6 +323,9 @@ def _confirmation(job, memory):
         text += f"\nI can compare up to {actions.MAX_RIVALS}, so I'll leave out {', '.join(rivals[actions.MAX_RIVALS:])}."
     if missing:
         text += f"\nI couldn't find a website for {', '.join(missing)}. Send it like {_key(missing[0])}.com."
+    warned = _warnings(job["rivals"], memory)
+    if warned:
+        text += warned + " Send another website to compare instead, or reply \"yes\" to run without it."
     return (text + "\nReply \"yes\" to run, or send the right website. It's a fresh run of SEO, AEO and the "
             "checklist; GEO and LLMO aren't included.")
 
@@ -565,7 +579,7 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
     memory.checked[user] = site
     against = f" against {', '.join(rivals)}" if rivals else ""
     chat.say(f"Checking {site}{against}. It's running in the background and may take some time. "
-             "I'll ping you when it's ready. You can go grab a coffee \u2615", thread)
+             "I'll ping you when it's ready. You can go grab a coffee \u2615" + _warnings(rivals, memory), thread)
     fresh = site == demo and (job["fresh"] or bool(rivals))
     job = memory.queue(site=site, rivals=rivals, thread=thread, user=user, fresh=fresh, on=today.isoformat())
     _start(chat, check, memory, job, run)
@@ -641,6 +655,7 @@ def main():
     demo = json.loads(Path("config.example.json").read_text(encoding="utf-8"))["domain"]
     memory = Memory.from_runs()
     memory.lookup = find_sites
+    memory.blocked = why_blocked
     memory.learn(demo, "Adaption")
     published = DEMO_RUN / "aggregates.json"
     if published.is_file():

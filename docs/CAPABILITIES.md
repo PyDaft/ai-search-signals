@@ -22,6 +22,7 @@
 - [ ] **Check IP addresses or local machine addresses.** Refused.
 - [ ] **Pick rivals on its own.** A person names or confirms them.
 - [ ] Render JavaScript. A page empty without it is flagged, not read.
+- [ ] **Get past bot protection.** A protected site is named, with the reason, before the run and in the PDF.
 - [ ] Run GEO or LLMO from Slack or GitHub
 - [ ] Measure ChatGPT, Claude or Perplexity answers
 - [ ] Track Google AI Overviews, Search Console or Bing Webmaster data

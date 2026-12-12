@@ -216,7 +216,8 @@ def _footnote(data):
     bench = data.get("benchmark")
     if not bench:
         return "These scores cover every page we read."
-    return (f"To compare like with like, SEO and AEO here use only the page types every site has "
+    skipped = "".join(f"Not compared: {site}, because {why}. " for site, why in bench.get("failed", {}).items())
+    return skipped + (f"To compare like with like, SEO and AEO here use only the page types every site has "
             f"({', '.join(bench['page_types'])}), without the content rubric. Across every page we read, "
             f"{names(data)[data['domain']]} scores {_value(data['seo']['score'])} on SEO and "
             f"{_value(data['aeo']['score'])} on AEO.")
