@@ -58,7 +58,10 @@ ENDINGS = ("com", "ai", "io")
 NOT_A_NAME = {"a", "an", "the", "my", "our", "your", "their", "this", "that", "it", "me", "us", "seo", "aeo", "geo",
               "llmo", "ai", "site", "website", "health", "vitals", "visibility", "search", "report", "test"}
 GREETING = re.compile(r"(hi|hello|hey|help|what can you do)\b[^a-z]*(there)?[^a-z]*")
-THANKS = re.compile(r"(thanks|thank you|thankyou|cheers|great|perfect|ok|okay)\b[^a-z]*(so much|a lot)?[^a-z]*")
+# a message made only of these words is small talk, to be acknowledged and not refused
+PLEASANTRIES = set("thanks thank you thankyou cheers cool great awesome nice perfect good brilliant super amazing "
+                   "lovely sweet neat wow excellent fantastic ok okay kk noted got it job work done well looks that "
+                   "that's thats this is was so much very a lot all for now bye goodbye mate helpful the report".split())
 CANCEL = re.compile(r"\b(cancel|never ?mind|stop|forget it)\b")
 SAME = re.compile(r"\b(same|yes|yeah|yep|last time|previous)\b")
 NONE = re.compile(r"\b(none|no|nope|skip|nobody|just (it|them|that))\b")
@@ -469,6 +472,13 @@ def run_due(chat, check, memory, today, run=_later):
         _start(chat, check, memory, job, run)
 
 
+def _small_talk(text):
+    words = re.findall(r"[a-z']+", re.sub(r":[a-z0-9_+-]+:", " ", text))  # without Slack's :emoji:
+    if not words:
+        return bool(re.search(r":(\+1|thumbsup|clap|raised_hands|pray|tada):|[\U0001F44D\U0001F64F\U0001F389]", text))
+    return set(words) <= PLEASANTRIES
+
+
 def handle(chat, message, check, demo, memory=None, run=_later, today=None):
     """One incoming message. check(site, rivals) returns (pdf path, comment); run(job) does the slow part."""
     if message.get("bot_id") or message.get("subtype") not in (None, "thread_broadcast"):
@@ -501,6 +511,9 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
         del memory.pending[user]
         chat.say("Okay, cancelled.", job["thread"])
         return
+    if job and _small_talk(text) and not AGREE.search(text):
+        chat.say("You're welcome. My question above is still open.", job["thread"])
+        return
     confirming = job and job.get("confirm")
     if job and (confirming and not WANTS.search(text.replace("run", "")) or not (asked and asked[0])):
         if OTHER.search(text):
@@ -529,7 +542,7 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
     elif GREETING.fullmatch(text):
         chat.say(f"Hello. {HELP}", thread)
         return
-    elif THANKS.fullmatch(text):
+    elif _small_talk(text):
         chat.say("You're welcome.", thread)
         return
     else:

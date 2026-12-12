@@ -854,6 +854,197 @@
         }
       ],
       "runs": []
+    },
+    {
+      "id": "C47",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "cool thanks",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C48",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "Awesome, thank you so much!",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C49",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "nice work",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C50",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "great job",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C51",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "got it",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C52",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "perfect, cheers",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C53",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "looks good",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C54",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": ":+1:",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C55",
+      "group": "Small talk",
+      "what": "A thank-you is never refused",
+      "turns": [
+        {
+          "say": "that's brilliant",
+          "expect": [
+            "welcome"
+          ]
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C56",
+      "group": "Small talk",
+      "what": "Small talk while a question is open keeps the question",
+      "turns": [
+        {
+          "say": "check Humantic"
+        },
+        {
+          "say": "cool thanks",
+          "expect": [
+            "welcome"
+          ]
+        },
+        {
+          "say": "none"
+        }
+      ],
+      "runs": [
+        [
+          "humantic.ai",
+          [],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "C57",
+      "group": "Small talk",
+      "what": "A thank-you with a request is still a request",
+      "turns": [
+        {
+          "say": "thanks, now check humantic.ai vs gong.io",
+          "expect": [
+            "Checking humantic.ai"
+          ]
+        }
+      ],
+      "runs": [
+        [
+          "humantic.ai",
+          [
+            "gong.io"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "C58",
+      "group": "Small talk",
+      "what": "'no thanks' to a confirmation runs nothing",
+      "turns": [
+        {
+          "say": "rerun Adaption with micro1, turing, mercor"
+        },
+        {
+          "say": "no thanks",
+          "expect": [
+            "websites"
+          ]
+        }
+      ],
+      "runs": []
     }
   ]
 }

@@ -38,7 +38,7 @@ Real Slack delivery, real Gemini answers, very large sites, and sites that block
 
 <!-- results -->
 
-54 of 54 scenarios pass.
+66 of 66 scenarios pass.
 
 | ID | Group | Scenario | What is typed | Result |
 |---|---|---|---|---|
@@ -88,6 +88,18 @@ Real Slack delivery, real Gemini answers, very large sites, and sites that block
 | C44 | Watching a site | Watching a match is not a watch request | did you watch the match | Pass |
 | C45 | Failures | A failed run is reported in words | health check down.example.com vs gong.io | Pass |
 | C46 | Failures | The bot ignores bots and channel notices | health check humantic.ai / health check humantic.ai | Pass |
+| C47 | Small talk | A thank-you is never refused | cool thanks | Pass |
+| C48 | Small talk | A thank-you is never refused | Awesome, thank you so much! | Pass |
+| C49 | Small talk | A thank-you is never refused | nice work | Pass |
+| C50 | Small talk | A thank-you is never refused | great job | Pass |
+| C51 | Small talk | A thank-you is never refused | got it | Pass |
+| C52 | Small talk | A thank-you is never refused | perfect, cheers | Pass |
+| C53 | Small talk | A thank-you is never refused | looks good | Pass |
+| C54 | Small talk | A thank-you is never refused | :+1: | Pass |
+| C55 | Small talk | A thank-you is never refused | that's brilliant | Pass |
+| C56 | Small talk | Small talk while a question is open keeps the question | check Humantic / cool thanks / none | Pass |
+| C57 | Small talk | A thank-you with a request is still a request | thanks, now check humantic.ai vs gong.io | Pass |
+| C58 | Small talk | 'no thanks' to a confirmation runs nothing | rerun Adaption with micro1, turing, mercor / no thanks | Pass |
 | S01 | Websites | A normal site is scored |  | Pass |
 | S02 | Websites | A rival that is empty without JavaScript is left out |  | Pass |
 | S03 | Websites | A rival that does not answer is left out |  | Pass |
