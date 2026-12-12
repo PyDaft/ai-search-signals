@@ -43,6 +43,11 @@ def _rivals(config):
     return rivals
 
 
+def _readable(manifest, run_dir):
+    """False when no page has text without JavaScript, or the site turned us away."""
+    return any(len(doc.text.split()) >= 20 for _, doc in seo.pages_of(manifest, run_dir))
+
+
 def _asker(config):
     """Recorded replies for offline runs, else Gemini when there is a key."""
     if config.get("replies_fixture"):
@@ -90,7 +95,7 @@ def run(config_path, date=None):
     facts = _load(config["facts"]) if config.get("facts") else {}
     offline = config.get("fixture_dir")
     get = fetch.fixture_get(offline) if offline else fetch.http_get
-    names = facts.get("spellings") or [facts.get("name") or domain.split(".")[0].title()]
+    names = facts.get("spellings") or [facts.get("name") or config.get("name") or domain.split(".")[0].title()]
     rivals = _rivals(config)
 
     manifest = fetch.crawl(config, run_dir, get)
@@ -157,6 +162,9 @@ def run(config_path, date=None):
                                       folder, rival_get)
             except fetch.FetchError as failure:
                 failed[rival] = str(failure)
+                continue
+            if not _readable(crawled, folder):
+                failed[rival] = "no readable text without JavaScript"
                 continue
             sites[rival] = (crawled, folder, {"name": entry["name"]})
             rival_pages[rival] = sum(p["status"] == 200 for p in crawled["pages"])

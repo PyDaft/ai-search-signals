@@ -100,6 +100,8 @@ class ConversationTest(unittest.TestCase):
     def test_the_answer_can_be_names_websites_or_none(self):
         self.type("run an audit on Humantic")
         self.type("Gong and apollo.io")
+        self.assertEqual(self.ran, [])
+        self.type("yes")
         self.type("check humantic.ai")
         self.type("none")
         self.assertEqual(self.ran, [("humantic.ai", ["gong.io", "apollo.io"]), ("humantic.ai", [])])
@@ -179,6 +181,82 @@ class BackgroundTest(unittest.TestCase):
         self.assertEqual(len(chat.uploads), 2)
         self.assertIn("<@U1>", chat.said[-1][0])
         self.assertIn('"watch it"', chat.said[-1][0])
+
+
+class NamedCompaniesTest(unittest.TestCase):
+    ASK = "I want to rerun the test on Adaption with micro1, turing, mercor."
+    SITES = {"micro1": [("micro1.ai", "Data lab | micro1"), ("micro1.com", "Micro One <!channel> Center")],
+             "turing": [("turing.com", ""), ("turing.ai", "Turing AI")],
+             "mercor": [("mercor.com", "Mercor")]}
+
+    def setUp(self):
+        self.chat, self.ran = FakeSlack(), []
+        self.memory = slack.Memory(known={"adaption": DEMO, "gong": "gong.io"})
+        self.memory.lookup = lambda name: self.SITES.get(name, [])
+
+    def type(self, text):
+        def check(site, rivals, fresh=False):
+            self.ran.append((site, rivals, fresh))
+            return "report.pdf", "scores"
+
+        slack.handle(self.chat, {"ts": "1.0", "user": "U1", "text": text}, check, DEMO, self.memory)
+        return self.chat.said[-1][0]
+
+    def test_the_websites_are_confirmed_then_run_fresh(self):
+        asked = self.type(self.ASK)
+        self.assertEqual((self.ran, self.chat.uploads), ([], []))
+        for part in ("micro1.ai", "turing.com", "mercor.com", "turing.ai", '"yes"'):
+            self.assertIn(part, asked)
+        self.assertNotIn("<!channel>", asked)  # a page title cannot ping the channel
+        self.type("yes")
+        self.assertEqual(self.ran, [(DEMO, ["micro1.ai", "turing.com", "mercor.com"], True)])
+
+    def test_one_wrong_website_can_be_corrected(self):
+        self.type(self.ASK)
+        self.type("turing.ai")
+        self.assertEqual(self.ran, [(DEMO, ["micro1.ai", "turing.ai", "mercor.com"], True)])
+
+    def test_no_means_ask_again_not_run(self):
+        self.type(self.ASK)
+        self.assertIn("websites", self.type("no"))
+        self.assertEqual(self.ran, [])
+
+    def test_a_name_with_no_website_is_said_out_loud_not_dropped(self):
+        asked = self.type("rerun Adaption vs mercor and zzqx")
+        self.assertIn("couldn't find a website for zzqx", asked)
+        self.type("zzqx.io")
+        self.assertEqual(self.ran, [(DEMO, ["mercor.com", "zzqx.io"], True)])
+
+    def test_a_rerun_of_the_demo_site_is_never_the_saved_report(self):
+        self.assertIn("compare adaptionlabs.ai", self.type("rerun the test on Adaption"))
+        self.type("none")
+        self.assertEqual(self.ran, [(DEMO, [], True)])
+
+    def test_the_likelier_website_is_offered_first(self):
+        from engine.fetch import Response
+        pages = {"https://micro1.com/": ("https://micro1.com/", "Computer Center"),
+                 "https://micro1.ai/": ("https://www.micro1.ai/", "Data lab | micro1"),
+                 "https://micro1.io/": ("https://www.micro1.ai/", "Data lab | micro1"),
+                 "https://turing.com/": ("https://turing.com:443/", ""),
+                 "https://turing.ai/": ("https://turing.ai/", "Turing AI"),
+                 "https://turing.io/": ("https://turing.io/", "turing.io is for sale")}
+
+        def get(url):
+            final, title = pages.get(url, (url, None))
+            return Response(0 if title is None else 200, final, {}, f"<title>{title}</title>".encode())
+
+        self.assertEqual([d for d, _ in slack.find_sites("micro1", get)], ["micro1.ai", "micro1.com"])
+        self.assertEqual([d for d, _ in slack.find_sites("turing", get)], ["turing.com", "turing.ai"])
+
+
+class CaveatTest(unittest.TestCase):
+    def test_a_home_page_only_comparison_is_said_so(self):
+        data = {"seo": {"score": 82}, "aeo": {"score": 20}, "benchmark": {"page_types": ["home"], "failed": {}}}
+        said = slack._caveat(data)
+        for part in ("Only home pages", "SEO 82", "AEO 20"):
+            self.assertIn(part, said)
+        data["benchmark"] = {"page_types": ["home", "product"], "failed": {"turing.com": "no readable text"}}
+        self.assertEqual(slack._caveat(data), " I couldn't read turing.com, so it is left out.")
 
 
 class RestartTest(unittest.TestCase):

@@ -8,9 +8,11 @@ No model reads the messages: plain word matching, so a company it has not checke
 for its website rather than guessed. "watch humantic.ai" reruns it every 15 days while this runs.
 """
 import datetime
+import html
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import urllib.error
@@ -19,7 +21,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from engine import actions, cli, dashboard
+from engine import actions, cli, dashboard, fetch
 
 API = "https://slack.com/api/"
 DOMAIN = re.compile(r"\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b")
@@ -42,6 +44,16 @@ EVERY = re.compile(r"\bevery (\d+)? ?(day|week|fortnight|month)")
 PERIODS = {"day": 1, "week": 7, "fortnight": 14, "month": 30}
 DEFAULT_DAYS = 15
 NAMED = re.compile(r"\b(?:for|on|of)\s+([a-z0-9][a-z0-9&-]*(?: (?:corp|inc|ltd|labs|ai|io))?)")
+FRESH = re.compile(r"\b(re-?run|re-?test|re-?check|again|fresh|new|latest)\b")
+LIST = re.compile(r"\b(?:with|vs|versus|against|compared? to)\b\.?\s*(.*)")
+BETWEEN = re.compile(r",|;|&|/|\+|\band\b|\bor\b|\bvs\b|\bversus\b")
+FILLER = re.compile(r"\b(please|pls|thanks|too|as well|again|now|also|instead|this time|compare|with|against|vs)\b")
+AGREE = re.compile(r"\b(yes|yeah|yep|ok|okay|correct|right|go|run|confirm|proceed|sure)\b")
+DISAGREE = re.compile(r"\b(no|not|wrong)\b")
+NOT_COMPANY = {"big", "ones", "team", "up", "to", "sites", "websites", "competitors", "them", "those", "same",
+               "others", "rivals", "none", "yes", "no", "ok", "okay", "run", "go", "sure", "nope", "skip",
+               "last", "time", "usual", "nobody", "just", "cancel", "never", "mind", "stop", "forget"}
+ENDINGS = ("com", "ai", "io")
 NOT_A_NAME = {"a", "an", "the", "my", "our", "your", "their", "this", "that", "it", "me", "us", "seo", "aeo", "geo",
               "llmo", "ai", "site", "website", "health", "vitals", "visibility", "search", "report", "test"}
 GREETING = re.compile(r"(hi|hello|hey|help|what can you do)\b[^a-z]*(there)?[^a-z]*")
@@ -95,12 +107,50 @@ def parse(text, demo, known=None):
     return None, []
 
 
-def _name(text):
+def _name(text, known=None):
     """A company that was named but that we have no website for."""
-    for match in NAMED.finditer(_plain(text)):
-        if match.group(1).split()[0] not in NOT_A_NAME:
+    text = DOMAIN.sub(" ", _plain(text))
+    for match in NAMED.finditer(text):
+        first = match.group(1).split()[0]
+        if first not in NOT_A_NAME and not (known or {}).get(_key(first)):
             return match.group(1).title()
     return None
+
+
+def _unknown(text, known, whole=False):
+    """Company names in a list of rivals that we have no website for. whole: the text is only a list."""
+    listed = LIST.search(text)
+    if listed:
+        text = listed.group(1)
+    elif not whole:
+        return []
+    names = []
+    for chunk in BETWEEN.split(DOMAIN.sub(" ", text)):
+        chunk = FILLER.sub(" ", chunk).strip(" .!?:\"'()-")
+        words = chunk.split()
+        if (1 <= len(words) <= 2 and re.fullmatch(r"[a-z0-9][a-z0-9 -]*", chunk)
+                and not set(words) & (NOT_A_NAME | NOT_COMPANY) and not known.get(_key(chunk))):
+            names.append(chunk)
+    return list(dict.fromkeys(names))
+
+
+def find_sites(name, get=fetch.http_get):
+    """[(domain, page title)] that answer for a company name, likeliest first. A guess to be confirmed."""
+    found = {}
+    for ending in ENDINGS:
+        reply = get(f"https://{_key(name)}.{ending}/")
+        if reply.status != 200:
+            continue
+        host = reply.url.split("//", 1)[-1].split("/")[0].split(":")[0].lower().removeprefix("www.")
+        title = re.search(rb"<title[^>]*>(.*?)</title>", reply.body, re.S | re.I)
+        title = " ".join(html.unescape(title.group(1).decode("utf-8", errors="replace")).split()) if title else ""
+        if not DOMAIN.fullmatch(host) or re.search(r"for sale|parked|buy this domain", title, re.I):
+            continue
+        entry = found.setdefault(host, [0, title])
+        entry[0] += 1
+    # several addresses leading to one site is the best sign, then .com, then the name in the title
+    ranked = sorted(found, key=lambda h: (-found[h][0], not h.endswith(".com"), _key(name) not in _key(found[h][1])))
+    return [(host, found[host][1]) for host in ranked]
 
 
 class Memory:
@@ -109,6 +159,7 @@ class Memory:
     def __init__(self, known=None, last=None, file=None):
         self.known, self.last, self.pending = dict(known or {}), dict(last or {}), {}
         self.checked, self.watches, self.file = {}, {}, file
+        self.lookup = lambda name: []  # company name to [(domain, title)]
         if file and Path(file).is_file():
             self.watches = json.loads(Path(file).read_text(encoding="utf-8"))
         self.jobs_file = Path(file).with_name("jobs.json") if file else None  # checks not yet delivered
@@ -144,7 +195,8 @@ class Memory:
         memory = cls(file=root / "watch.json")
         for site in memory.watches:
             memory.learn(site)
-        for path in sorted(root.glob("*/*/aggregates.json"), key=lambda p: p.parent.name):
+        runs = [*root.glob("*/*/aggregates.json"), *root.glob("bot/*/*/aggregates.json")]
+        for path in sorted(runs, key=lambda p: p.parent.name):
             data = json.loads(path.read_text(encoding="utf-8"))
             if data["domain"].endswith(".test"):
                 continue
@@ -230,6 +282,56 @@ def _question(job, memory):
             f'or "none".{again}')
 
 
+def _safe(title):
+    """A title comes from a stranger's web page: keep it short and unable to mention anyone in Slack."""
+    return title[:60].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _confirmation(job, memory):
+    """Look up the companies given by name and say what will be run."""
+    lines, missing, rivals = [], [], []
+    for site in job["rivals"]:
+        rivals.append(site)
+        lines.append(f"\u2022 {site}")
+    for name in job["names"]:
+        found = memory.lookup(name)
+        if not found:
+            missing.append(name)
+            continue
+        rivals.append(found[0][0])
+        others = ", ".join(f'{d} "{_safe(t)}"' if t else d for d, t in found[1:])
+        lines.append(f"\u2022 {name}: {found[0][0]}" + (f" (also found {others})" if others else ""))
+    job["rivals"], job["missing"], job["names"] = rivals[:actions.MAX_RIVALS], missing, []
+    text = f"Just to check before I run it: {job['site']} against\n" + "\n".join(lines[:actions.MAX_RIVALS])
+    if len(rivals) > actions.MAX_RIVALS:
+        text += f"\nI can compare up to {actions.MAX_RIVALS}, so I'll leave out {', '.join(rivals[actions.MAX_RIVALS:])}."
+    if missing:
+        text += f"\nI couldn't find a website for {', '.join(missing)}. Send it like {_key(missing[0])}.com."
+    return (text + "\nReply \"yes\" to run, or send the right website. It's a fresh run of SEO, AEO and the "
+            "checklist; GEO and LLMO aren't included.")
+
+
+def _confirmed(text, job, memory):
+    """The reply to a confirmation. True means run it now."""
+    sent = [site for site in _sites(text, memory.known) if site != job["site"]]
+    if sent:
+        rivals = list(job["rivals"])
+        labels = [site.split(".")[0] for site in rivals]
+        expected = [_key(name) for name in job["missing"]]
+        if any(s.split(".")[0] in labels + expected for s in sent):  # corrections to the list
+            for site in sent:
+                label = site.split(".")[0]
+                if label in labels:
+                    rivals[labels.index(label)] = site
+                else:
+                    rivals.append(site)
+        else:
+            rivals = sent
+        job["rivals"] = rivals[:actions.MAX_RIVALS]
+        return True
+    return bool(AGREE.search(text) and not DISAGREE.search(text) and job["rivals"])
+
+
 def _answer(text, job, memory):
     """Fill in what the open question asked for. False if the reply did not answer it."""
     found = _sites(text, memory.known)
@@ -241,8 +343,11 @@ def _answer(text, job, memory):
             job["rivals"] = found[1:]
         return True
     rivals = [site for site in found if site != job["site"]]
-    if rivals:
-        job["rivals"] = rivals
+    names = _unknown(text, memory.known, whole=True)
+    typed = DOMAIN.findall(text)
+    if rivals or names:
+        job["rivals"], job["names"] = rivals, names
+        job["by_name"] = bool(names) or any(site not in typed for site in rivals)
     elif SAME.search(text) and memory.last.get(job["site"]):
         job["rivals"] = memory.last[job["site"]]
     elif NONE.search(text):
@@ -285,7 +390,7 @@ def _start(chat, check, memory, job, run):
         ok = deliver(chat, check, job["site"], job["rivals"], memory, job["thread"], job["user"], job["fresh"])
         memory.done(job)
         watch = memory.watches.get(job["site"])
-        if not ok and job["fresh"] and watch:  # a scheduled run that failed tries again tomorrow
+        if not ok and job.get("scheduled") and watch:  # a scheduled run that failed tries again tomorrow
             watch["next"] = (datetime.date.fromisoformat(job["on"]) + datetime.timedelta(1)).isoformat()
             memory.save()
 
@@ -334,6 +439,10 @@ def _watch_command(text, user, demo, memory, today):
         word = re.search(r"\b(daily|weekly|fortnightly|monthly)\b", text).group(1)
         days = {"daily": 1, "weekly": 7, "fortnightly": 14, "monthly": 30}[word]
     days = max(days, 1)
+    unknown = _unknown(text, memory.known)
+    if unknown:
+        return (f"I don't know the website for {', '.join(unknown)}. Say it with the website, "
+                f"like: watch {site} vs {_key(unknown[0])}.com")
     rivals = found[1:] or memory.last.get(site, [])
     upcoming = (today + datetime.timedelta(days)).isoformat()
     memory.watches[site] = {"rivals": rivals[:actions.MAX_RIVALS], "days": days, "next": upcoming}
@@ -354,7 +463,7 @@ def run_due(chat, check, memory, today, run=_later):
 
         chat.say(f"Scheduled check of {site}, running in the background.")
         job = memory.queue(site=site, rivals=watch["rivals"], thread=None, user=None, fresh=True,
-                           on=today.isoformat())
+                           scheduled=True, on=today.isoformat())
         _start(chat, check, memory, job, run)
 
 
@@ -386,16 +495,31 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
         del memory.pending[user]
         chat.say("Okay, cancelled.", job["thread"])
         return
-    if job and not (asked and asked[0]):
-        if OTHER.search(text) or not _answer(text, job, memory):
-            trouble = SORRY if OTHER.search(text) or text.endswith("?") else "Sorry, I didn't get that."
+    confirming = job and job.get("confirm")
+    if job and (confirming and not WANTS.search(text.replace("run", "")) or not (asked and asked[0])):
+        if OTHER.search(text):
+            ask(f"{SORRY}\nReply \"yes\", send websites, or say \"cancel\".")
+            return
+        if confirming:
+            if not _confirmed(text, job, memory):
+                ask('Which websites should I use instead? Or say "yes" or "cancel".')
+                return
+            job["names"], job["by_name"] = [], False
+        elif not _answer(text, job, memory):
+            trouble = SORRY if text.endswith("?") else "Sorry, I didn't get that."
             ask(f'{trouble}\n{_question(job, memory)} Or say "cancel".')
             return
         thread = job["thread"] = message.get("thread_ts") or job["thread"]
     elif asked:
-        site, rivals = asked
-        job = {"site": site, "name": _name(text), "rivals": rivals or ([] if site == demo else None),
-               "thread": thread}
+        site, found = asked
+        if _name(text, memory.known) and site and site != demo and site not in DOMAIN.findall(text):
+            site, found = None, [site, *found]  # the company asked about is one we don't know yet
+        names = _unknown(text, memory.known)
+        fresh = bool(FRESH.search(text))
+        rivals = found if found or names else ([] if site == demo and not fresh else None)
+        typed = DOMAIN.findall(text)
+        job = {"site": site, "name": _name(text, memory.known), "rivals": rivals, "names": names,
+               "by_name": bool(names) or any(r not in typed for r in found), "fresh": fresh, "thread": thread}
     elif GREETING.fullmatch(text):
         chat.say(f"Hello. {HELP}", thread)
         return
@@ -408,13 +532,19 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
     if job["site"] is None or job["rivals"] is None:
         ask(_question(job, memory))
         return
+    if job.get("by_name"):
+        words = _confirmation(job, memory)
+        job["confirm"], job["by_name"] = True, False
+        ask(words)
+        return
     memory.pending.pop(user, None)
     site, rivals, thread = job["site"], job["rivals"], job["thread"]
     memory.checked[user] = site
     against = f" against {', '.join(rivals)}" if rivals else ""
     chat.say(f"Checking {site}{against}. It's running in the background and may take some time. "
              "I'll ping you when it's ready. You can go grab a coffee \u2615", thread)
-    job = memory.queue(site=site, rivals=rivals, thread=thread, user=user, fresh=False, on=today.isoformat())
+    fresh = site == demo and (job["fresh"] or bool(rivals))
+    job = memory.queue(site=site, rivals=rivals, thread=thread, user=user, fresh=fresh, on=today.isoformat())
     _start(chat, check, memory, job, run)
 
 
@@ -424,7 +554,9 @@ def _summary(data, note):
 
 def _change(run_dir, data):
     """Scores against the last earlier run of the same site, only where both were measured the same way."""
-    earlier = sorted(p for p in run_dir.parent.glob("*/aggregates.json") if p.parent.name < run_dir.name)
+    folders = (run_dir.parent, Path("runs") / data["domain"])
+    earlier = sorted((p for folder in folders for p in folder.glob("*/aggregates.json")
+                      if p.parent.name < run_dir.name), key=lambda p: p.parent.name)
     if not earlier:
         return ""
     before = json.loads(earlier[-1].read_text(encoding="utf-8"))
@@ -433,23 +565,37 @@ def _change(run_dir, data):
     return f" Since {earlier[-1].parent.name}: {', '.join(moved)}." if moved else ""
 
 
+def _caveat(data):
+    """What a reader must know before trusting the comparison."""
+    bench = data.get("benchmark") or {}
+    failed = list(bench.get("failed", {}))
+    said = f" I couldn't read {', '.join(failed)}, so it is left out." if failed else ""
+    if bench.get("page_types") == ["home"]:
+        said += (" Only home pages could be compared, so read the overall score and rank with care. "
+                 f"Across the pages checked: SEO {data['seo']['score']}, AEO {data['aeo']['score']}.")
+    return said
+
+
 def check(site, rivals, fresh=False):
     base = json.loads(Path("config.example.json").read_text(encoding="utf-8"))
     if site == base["domain"] and not rivals and not fresh:  # the finished four-layer report, already published
         data = json.loads((DEMO_RUN / "aggregates.json").read_text(encoding="utf-8"))
-        return DEMO_RUN / dashboard.pdf_name(data), _summary(data, f"Full report, run {data['date']}.")
+        note = f'This is the saved full report from {data["date"]}. Say "rerun Adaption" for a fresh run.'
+        return DEMO_RUN / dashboard.pdf_name(data), _summary(data, note)
     config = actions.config_for(site, ",".join(rivals), {"domain": ""})
+    config["runs_dir"] = "runs/bot"
+    if site == base["domain"]:
+        config["name"] = "Adaption"
+    shutil.rmtree(Path("runs/bot") / site / datetime.date.today().isoformat(), ignore_errors=True)  # fetch anew
     path = Path("runs/slack-config.json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(config), encoding="utf-8")
-    finished = Path("runs") / site / datetime.date.today().isoformat() / "aggregates.json"
-    reused = " Pages fetched earlier today were reused." if finished.is_file() else ""
     run_dir = cli.run(str(path))
     data = json.loads((run_dir / "aggregates.json").read_text(encoding="utf-8"))
     pdf = cli.keep_report(run_dir, data)
     if not pdf:
         raise RuntimeError("the run finished but no PDF was written (is Chrome or Edge installed?)")
-    return pdf, _summary(data, f"Automatic checks only: GEO and LLMO need the full run.{reused}{_change(run_dir, data)}")
+    return pdf, _summary(data, f"Automatic checks only: GEO and LLMO need the full run.{_caveat(data)}{_change(run_dir, data)}")
 
 
 def _setting(name):
@@ -468,6 +614,7 @@ def main():
     chat = Slack(_setting("SLACK_BOT_TOKEN"), _setting("SLACK_CHANNEL_ID"))
     demo = json.loads(Path("config.example.json").read_text(encoding="utf-8"))["domain"]
     memory = Memory.from_runs()
+    memory.lookup = find_sites
     memory.learn(demo, "Adaption")
     published = DEMO_RUN / "aggregates.json"
     if published.is_file():

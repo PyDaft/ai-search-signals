@@ -95,6 +95,24 @@ class PanelRunTest(RunTest):
         self.assertEqual(data["llmo"]["status"], "skipped")
 
 
+class UnreadableRivalTest(RunTest):
+    def test_a_rival_with_no_readable_text_is_left_out_not_scored_zero(self):
+        shell = self.tmp / "shell"
+        shell.mkdir()
+        (shell / "index.html").write_text("<html><head></head><body><script>go()</script></body></html>",
+                                          encoding="utf-8")
+        self.config["competitors"] = [{"domain": "shell.test", "fixture_dir": str(shell)},
+                                      {"domain": "rival.test", "fixture_dir": str(ROOT / "samples" / "rival")}]
+        bench = json.loads((self.run_once() / "benchmark.json").read_text(encoding="utf-8"))
+        self.assertIn("shell.test", bench["failed"])
+        self.assertEqual(list(bench["table"][0]["rivals"]), ["rival.test"])
+
+    def test_the_site_can_be_given_a_name_without_a_fact_sheet(self):
+        del self.config["facts"]
+        self.config["name"] = "Acme"
+        self.assertEqual(self.aggregates(self.run_once())["names"]["sample.test"], "Acme")
+
+
 class InstalledSkillTest(unittest.TestCase):
     def test_the_sample_runs_from_any_folder(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as elsewhere:

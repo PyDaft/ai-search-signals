@@ -85,7 +85,7 @@ While a check runs the bot says it is working in the background, and pings you w
 3. Add `SLACK_BOT_TOKEN` and `SLACK_CHANNEL_ID` to `.env`.
 4. Run `python -m engine.slack`. It posts nothing when it starts, and a check that a restart cut off is run again.
 
-Asking about `adaptionlabs.ai`, or naming no site, returns the finished four-layer report. Any other site gets the automatic SEO and AEO checks. Every PDF is also copied to `reports/`.
+Asking for a health check of your own vitals returns the finished four-layer Adaption report. Asking to rerun it, or naming rivals, makes a fresh run with the automatic SEO and AEO checks, as for any other site. Every PDF is also copied to `reports/`. A company named in words is looked up and confirmed with you first, and a rival whose pages cannot be read is left out and named.
 
 ## Three-minute walkthrough
 
