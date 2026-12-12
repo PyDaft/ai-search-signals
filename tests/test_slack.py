@@ -52,7 +52,10 @@ class HandleTest(unittest.TestCase):
         slack.handle(chat, self.message("health check humantic.ai vs gong.io"), check, DEMO)
         self.assertEqual(asked, [("humantic.ai", ["gong.io"])])
         self.assertIn("humantic.ai", chat.said[0][0])
-        self.assertEqual(chat.uploads, [("report.pdf", "Humantic scores 64 overall.", None)])
+        self.assertEqual(chat.uploads, [("report.pdf", "Humantic scores 64 overall.", "1.0"),
+                                        ("report.pdf", "Humantic scores 64 overall.", None)])
+        self.assertIn("coffee", chat.said[0][0])
+        self.assertEqual({thread for _, thread in chat.said}, {"1.0"})
 
     def test_the_bots_own_messages_do_not_start_a_run(self):
         chat = FakeSlack()
@@ -129,7 +132,7 @@ class ConversationTest(unittest.TestCase):
     def test_a_thread_reply_is_answered_in_the_thread(self):
         self.type("check Humantic")
         self.type("none", thread_ts="9.1")
-        self.assertEqual(self.chat.uploads, [("report.pdf", "scores", "9.1")])
+        self.assertEqual(self.chat.uploads, [("report.pdf", "scores", "9.1"), ("report.pdf", "scores", None)])
 
     def test_anything_else_gets_an_apology_and_what_the_bot_can_do(self):
         for other in ("can you do a competitor analysis", "do a competitor analysis report on Gong",
@@ -165,6 +168,90 @@ class ConversationTest(unittest.TestCase):
         self.assertEqual((memory.known["humanticai"], memory.known["gong"]), ("humantic.ai", "gong.io"))
 
 
+class BackgroundTest(unittest.TestCase):
+    def test_the_wait_message_comes_first_and_the_ping_when_it_is_ready(self):
+        chat, later = FakeSlack(), []
+        slack.handle(chat, {"ts": "1.0", "user": "U1", "text": "health check humantic.ai vs gong.io"},
+                     lambda *_: ("report.pdf", "scores"), DEMO, slack.Memory(), later.append)
+        self.assertIn("I'll ping you", chat.said[0][0])
+        self.assertEqual(chat.uploads, [])
+        later[0]()
+        self.assertEqual(len(chat.uploads), 2)
+        self.assertIn("<@U1>", chat.said[-1][0])
+        self.assertIn('"watch it"', chat.said[-1][0])
+
+
+class WatchTest(unittest.TestCase):
+    def setUp(self):
+        import datetime
+        self.today = datetime.date(2026, 12, 12)
+        self.chat, self.ran = FakeSlack(), []
+        self.memory = slack.Memory(known=KNOWN, last={"humantic.ai": ["gong.io"]})
+
+    def check(self, site, rivals, fresh=False):
+        self.ran.append((site, rivals, fresh))
+        return "report.pdf", "scores"
+
+    def type(self, text):
+        slack.handle(self.chat, {"ts": "1.0", "user": "U1", "text": text}, self.check, DEMO, self.memory,
+                     today=self.today)
+        return self.chat.said[-1][0]
+
+    def test_watching_a_site_reruns_it_every_15_days(self):
+        said = self.type("watch humantic.ai")
+        self.assertIn("every 15 days", said)
+        self.assertIn("2026-12-27", said)
+        slack.run_due(self.chat, self.check, self.memory, self.today)
+        self.assertEqual(self.ran, [])
+        import datetime
+        later = datetime.date(2026, 12, 28)
+        slack.run_due(self.chat, self.check, self.memory, later)
+        slack.run_due(self.chat, self.check, self.memory, later)  # once, not every few seconds
+        self.assertEqual(self.ran, [("humantic.ai", ["gong.io"], True)])
+        self.assertEqual(self.memory.watches["humantic.ai"]["next"], "2027-01-12")
+
+    def test_the_interval_and_rivals_can_be_said(self):
+        self.type("keep an eye on Humantic vs regie.ai every 2 weeks")
+        self.assertEqual(self.memory.watches["humantic.ai"],
+                         {"rivals": ["regie.ai"], "days": 14, "next": "2026-12-26"})
+
+    def test_watch_it_means_the_site_just_checked(self):
+        self.type("health check humantic.ai vs gong.io")
+        self.type("watch it")
+        self.assertIn("humantic.ai", self.memory.watches)
+
+    def test_the_list_can_be_read_and_a_watch_stopped(self):
+        self.type("monitor humantic every month")
+        self.assertIn("humantic.ai every 30 days", self.type("what are you watching?"))
+        self.assertIn("stopped watching", self.type("stop watching humantic"))
+        self.assertIn("not watching", self.type("what are you watching"))
+
+    def test_a_failed_scheduled_run_tries_again_the_next_day(self):
+        import datetime
+        self.type("watch humantic.ai")
+        later = datetime.date(2026, 12, 27)
+
+        def broken(*_, **__):
+            raise RuntimeError("could not reach the site")
+
+        slack.run_due(self.chat, broken, self.memory, later)
+        self.assertEqual(self.memory.watches["humantic.ai"]["next"], "2026-12-28")
+
+    def test_watches_survive_a_restart(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            self.memory.file = Path(folder) / "watch.json"
+            self.type("watch humantic.ai")
+            again = slack.Memory.from_runs(Path(folder))
+        self.assertEqual(again.watches["humantic.ai"]["next"], "2026-12-27")
+
+    def test_unrelated_watching_is_refused(self):
+        self.assertIn("Sorry", self.type("did you watch the match"))
+        self.assertIn("Sorry", self.type("monitor competitor pricing"))
+        self.assertEqual(self.memory.watches, {})
+
+
 class UploadTest(unittest.TestCase):
     def test_the_file_goes_up_in_three_steps_into_the_thread(self):
         calls = []
@@ -186,6 +273,14 @@ class UploadTest(unittest.TestCase):
         self.assertEqual((done["channel_id"], done["thread_ts"], done["files"]),
                          ("C1", "1.0", [{"id": "F1", "title": "Acme_report.pdf"}]))
         self.assertNotIn("Authorization", calls[1][2])  # the token is not sent to the upload address
+
+    def test_a_thread_reply_is_also_shown_in_the_channel(self):
+        sent = []
+        chat = slack.Slack("tok", "C1", lambda url, data, headers: sent.append(json.loads(data)) or {"ok": True})
+        chat.say("hi", "1.0")
+        chat.say("hello")
+        self.assertEqual((sent[0]["thread_ts"], sent[0]["reply_broadcast"]), ("1.0", True))
+        self.assertNotIn("reply_broadcast", sent[1])
 
     def test_a_refusal_names_the_reason_and_not_the_token(self):
         chat = slack.Slack("secret-token", "C1", lambda *_: {"ok": False, "error": "not_in_channel"})

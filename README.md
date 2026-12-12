@@ -76,6 +76,10 @@ The bot does one job in a channel: health checks, asked for in everyday words.
 
 The PDF follows. Ask for anything else, such as a competitor analysis, and it says it can't do that. No model reads the messages, so a company it has not checked before is asked for its website. A small listener runs on your own machine, so there is no server to host, and the machine must stay on.
 
+While a check runs the bot says it is working in the background, and pings you when the PDF is ready. Its replies show in the thread and in the channel.
+
+**Keep an eye on a site.** Say `watch humantic.ai` and the bot reruns the check every 15 days, posts the PDF and says how SEO and AEO moved. `every 2 weeks` or `monthly` change the interval, `what are you watching` lists the sites and `stop watching humantic.ai` ends it. Scheduled runs use the automatic checks only, and happen while the listener is running; one that fell due while it was off runs when it next starts.
+
 1. At api.slack.com/apps, create an app from [docs/slack-app-manifest.json](docs/slack-app-manifest.json) and install it.
 2. Invite the app to a channel.
 3. Add `SLACK_BOT_TOKEN` and `SLACK_CHANNEL_ID` to `.env`.

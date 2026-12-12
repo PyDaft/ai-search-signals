@@ -5,7 +5,7 @@
 Runs on this machine and polls one channel, so it needs no server. Put SLACK_BOT_TOKEN and
 SLACK_CHANNEL_ID in .env. It asks which sites to compare, and says so when asked for anything else.
 No model reads the messages: plain word matching, so a company it has not checked before is asked
-for its website rather than guessed.
+for its website rather than guessed. "watch humantic.ai" reruns it every 15 days while this runs.
 """
 import datetime
 import json
@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from engine import actions, cli, dashboard
@@ -26,13 +27,20 @@ DEMO_RUN = Path("runs/demo/adaptionlabs.ai/2026-12-10")
 POLL_SECONDS = 4
 EXAMPLE = "health check humantic.ai vs regie.ai, gong.io"
 HELP = ("I run AI search health checks (SEO, AEO, GEO): how findable a website is, compared with up to "
-        f"3 others, as a PDF. Try: {EXAMPLE}")
+        f"3 others, as a PDF. Try: {EXAMPLE}. Say \"watch humantic.ai\" and I'll rerun it every 15 days.")
 SORRY = f"Sorry, I can't do that. {HELP}"
 
 WANTS = re.compile(r"\b(health[ -]?check|check|re-?run|run|test|audit|report|analy[sz]e|scan)\b")
 TOPIC = re.compile(r"\b(health|vitals?|seo|aeo|geo|llmo|visibility|audit|report|test|website|site)\b")
 SEARCH = re.compile(r"\b(health|vitals?|seo|aeo|geo|llmo|visibility)\b")
 OTHER = re.compile(r"\b(competitors?|competitive|market|pricing|sales|financial)\s+(analysis|research|report)\b")
+WATCH = re.compile(r"\b(watch|observe|monitor|track|schedule|keep an eye on)\b|\bevery (\d+ )?(day|week|month|fortnight)")
+IT = re.compile(r"\b(watch|observe|monitor|track|schedule|keep an eye on) (it|this|that)\b")
+UNWATCH = re.compile(r"\b(unwatch|stop (watching|tracking|monitoring|observing))\b")
+WATCHLIST = re.compile(r"\bwhat (are|do) you (watching|tracking|monitoring)|\bwatch ?list\b|\bwhat'?s scheduled\b")
+EVERY = re.compile(r"\bevery (\d+)? ?(day|week|fortnight|month)")
+PERIODS = {"day": 1, "week": 7, "fortnight": 14, "month": 30}
+DEFAULT_DAYS = 15
 NAMED = re.compile(r"\b(?:for|on|of)\s+([a-z0-9][a-z0-9&-]*(?: (?:corp|inc|ltd|labs|ai|io))?)")
 NOT_A_NAME = {"a", "an", "the", "my", "our", "your", "their", "this", "that", "it", "me", "us", "seo", "aeo", "geo",
               "llmo", "ai", "site", "website", "health", "vitals", "visibility", "search", "report", "test"}
@@ -98,8 +106,15 @@ def _name(text):
 class Memory:
     """What the bot knows from earlier runs, and the questions it is waiting on."""
 
-    def __init__(self, known=None, last=None):
+    def __init__(self, known=None, last=None, file=None):
         self.known, self.last, self.pending = dict(known or {}), dict(last or {}), {}
+        self.checked, self.watches, self.file = {}, {}, file
+        if file and Path(file).is_file():
+            self.watches = json.loads(Path(file).read_text(encoding="utf-8"))
+
+    def save(self):
+        if self.file:
+            Path(self.file).write_text(json.dumps(self.watches, indent=2), encoding="utf-8")
 
     def learn(self, site, label=None):
         for name in (site, site.split(".")[0], label or ""):
@@ -108,7 +123,9 @@ class Memory:
 
     @classmethod
     def from_runs(cls, root=Path("runs")):
-        memory = cls()
+        memory = cls(file=root / "watch.json")
+        for site in memory.watches:
+            memory.learn(site)
         for path in sorted(root.glob("*/*/aggregates.json"), key=lambda p: p.parent.name):
             data = json.loads(path.read_text(encoding="utf-8"))
             if data["domain"].endswith(".test"):
@@ -159,8 +176,9 @@ class Slack:
         return answer
 
     def say(self, text, thread=None):
-        return self.call("chat.postMessage", {"channel": self.channel, "text": text,
-                                              **({"thread_ts": thread} if thread else {})}).get("ts")
+        """In a thread and, so nobody misses it, in the channel too."""
+        where = {"thread_ts": thread, "reply_broadcast": True} if thread else {}
+        return self.call("chat.postMessage", {"channel": self.channel, "text": text, **where}).get("ts")
 
     def upload(self, path, comment, thread):
         path = Path(path)
@@ -216,36 +234,132 @@ def _answer(text, job, memory):
     return True
 
 
-def handle(chat, message, check, demo, memory=None):
-    """One incoming message. check(site, rivals) returns (pdf path, comment)."""
-    if message.get("bot_id") or message.get("subtype"):
+def _later(job):
+    job()
+
+
+def deliver(chat, check, site, rivals, memory, thread=None, user=None, fresh=False):
+    """Run one check and hand over the PDF, in the thread and in the channel. False if it failed."""
+    try:
+        path, comment = check(site, rivals, fresh=True) if fresh else check(site, rivals)
+        chat.upload(path, comment, thread)
+        if thread:
+            chat.upload(path, comment, None)
+        memory.learn(site)
+        for rival in rivals:
+            memory.learn(rival)
+        if rivals:
+            memory.last[site] = rivals
+        offer = "" if site in memory.watches else f' Reply "watch it" and I\'ll rerun this every {DEFAULT_DAYS} days.'
+        ping = f"<@{user}> " if user else ""
+        chat.say(f"{ping}Your {site} report is ready.{offer}", thread)
+        return True
+    except Exception as error:  # the person asking should hear about any failure
+        reason = type(error).__name__ if isinstance(error, OSError) else str(error)
+        print(f"{site}: failed ({type(error).__name__})")
+        chat.say(f"The {site} check failed: {reason}", thread)
+        return False
+
+
+def _watching(memory):
+    if not memory.watches:
+        return "I'm not watching any site. Say: watch humantic.ai"
+    lines = [f"{site} every {w['days']} days, next on {w['next']}"
+             + (f", against {', '.join(w['rivals'])}" if w["rivals"] else "")
+             for site, w in memory.watches.items()]
+    return "I'm watching:\n" + "\n".join(lines)
+
+
+def _watch_command(text, user, demo, memory, today):
+    """The reply to a message about watching a site, or None if it is about something else."""
+    if WATCHLIST.search(text):
+        return _watching(memory)
+    found = _sites(text, memory.known)
+    site = found[0] if found else memory.checked.get(user)
+    if UNWATCH.search(text):
+        if memory.watches.pop(site, None) is None:
+            return _watching(memory)
+        memory.save()
+        return f"Okay, I've stopped watching {site}."
+    if not WATCH.search(text) or (OTHER.search(text) and not SEARCH.search(text)):
+        return None
+    if not (found or IT.search(text) or SEARCH.search(text)):
+        return None
+    if not site:
+        return "Which website should I watch? Say: watch humantic.ai"
+    every = EVERY.search(text)
+    days = DEFAULT_DAYS
+    if every:
+        days = int(every.group(1) or 1) * PERIODS[every.group(2)]
+    elif re.search(r"\b(daily|weekly|fortnightly|monthly)\b", text):
+        word = re.search(r"\b(daily|weekly|fortnightly|monthly)\b", text).group(1)
+        days = {"daily": 1, "weekly": 7, "fortnightly": 14, "monthly": 30}[word]
+    days = max(days, 1)
+    rivals = found[1:] or memory.last.get(site, [])
+    upcoming = (today + datetime.timedelta(days)).isoformat()
+    memory.watches[site] = {"rivals": rivals[:actions.MAX_RIVALS], "days": days, "next": upcoming}
+    memory.learn(site)
+    memory.save()
+    against = f" against {', '.join(rivals)}" if rivals else ""
+    return (f"Watching {site}{against}, every {days} days. The first scheduled report comes on {upcoming}, "
+            f"as long as I'm running. Say \"stop watching {site}\" to end it.")
+
+
+def run_due(chat, check, memory, today, run=_later):
+    """Start a fresh run for every watched site whose day has come."""
+    for site, watch in list(memory.watches.items()):
+        if watch["next"] > today.isoformat():
+            continue
+        watch["next"] = (today + datetime.timedelta(watch["days"])).isoformat()  # booked before it runs
+        memory.save()
+
+        def job(site=site, watch=watch):
+            chat.say(f"Scheduled check of {site}, running in the background.")
+            if not deliver(chat, check, site, watch["rivals"], memory, fresh=True):
+                watch["next"] = (today + datetime.timedelta(1)).isoformat()
+                memory.save()
+
+        run(job)
+
+
+def handle(chat, message, check, demo, memory=None, run=_later, today=None):
+    """One incoming message. check(site, rivals) returns (pdf path, comment); run(job) does the slow part."""
+    if message.get("bot_id") or message.get("subtype") not in (None, "thread_broadcast"):
         return
     memory = memory or Memory()
+    today = today or datetime.date.today()
     text = _plain(message.get("text", ""))
     if not text:
         return
-    user, thread = message.get("user"), message.get("thread_ts")  # answer where the person is talking
+    user = message.get("user")
+    thread = message.get("thread_ts") or message["ts"]
     job = memory.pending.get(user)
 
     def ask(words):
-        sent = chat.say(words, thread)
-        job["threads"] = [t for t in (thread or message["ts"], sent) if t]
+        sent = chat.say(words, job["thread"])
         job["seen"] = sent or message["ts"]
         memory.pending[user] = job
 
+    watching = _watch_command(text, user, demo, memory, today)
+    if watching:
+        memory.pending.pop(user, None)
+        chat.say(watching, thread)
+        return
     asked = parse(text, demo, memory.known)
     if job and CANCEL.search(text):
         del memory.pending[user]
-        chat.say("Okay, cancelled.", thread)
+        chat.say("Okay, cancelled.", job["thread"])
         return
     if job and not (asked and asked[0]):
         if OTHER.search(text) or not _answer(text, job, memory):
             trouble = SORRY if OTHER.search(text) or text.endswith("?") else "Sorry, I didn't get that."
             ask(f'{trouble}\n{_question(job, memory)} Or say "cancel".')
             return
+        thread = job["thread"] = message.get("thread_ts") or job["thread"]
     elif asked:
         site, rivals = asked
-        job = {"site": site, "name": _name(text), "rivals": rivals or ([] if site == demo else None)}
+        job = {"site": site, "name": _name(text), "rivals": rivals or ([] if site == demo else None),
+               "thread": thread}
     elif GREETING.fullmatch(text):
         chat.say(f"Hello. {HELP}", thread)
         return
@@ -259,31 +373,32 @@ def handle(chat, message, check, demo, memory=None):
         ask(_question(job, memory))
         return
     memory.pending.pop(user, None)
-    site, rivals = job["site"], job["rivals"]
+    site, rivals, thread = job["site"], job["rivals"], job["thread"]
+    memory.checked[user] = site
     against = f" against {', '.join(rivals)}" if rivals else ""
-    chat.say(f"Checking {site}{against}. This can take a minute.", thread)
-    try:
-        path, comment = check(site, rivals)
-        chat.upload(path, comment, thread)
-    except Exception as error:  # the person asking should hear about any failure
-        reason = type(error).__name__ if isinstance(error, OSError) else str(error)
-        chat.say(f"The check failed: {reason}", thread)
-        print(f"{site}: failed ({type(error).__name__})")
-        return
-    memory.learn(site)
-    for rival in rivals:
-        memory.learn(rival)
-    if rivals:
-        memory.last[site] = rivals
+    chat.say(f"Checking {site}{against}. It's running in the background and may take some time. "
+             "I'll ping you when it's ready. You can go grab a coffee \u2615", thread)
+    run(lambda: deliver(chat, check, site, rivals, memory, thread, user))
 
 
 def _summary(data, note):
     return f"{dashboard.verdict_line(data)} {dashboard._checklist_summary(data)} {note}"
 
 
-def check(site, rivals):
+def _change(run_dir, data):
+    """Scores against the last earlier run of the same site, only where both were measured the same way."""
+    earlier = sorted(p for p in run_dir.parent.glob("*/aggregates.json") if p.parent.name < run_dir.name)
+    if not earlier:
+        return ""
+    before = json.loads(earlier[-1].read_text(encoding="utf-8"))
+    moved = [f"{layer.upper()} {before[layer]['score']} to {data[layer]['score']}" for layer in ("seo", "aeo")
+             if before[layer].get("basis") == data[layer].get("basis")]
+    return f" Since {earlier[-1].parent.name}: {', '.join(moved)}." if moved else ""
+
+
+def check(site, rivals, fresh=False):
     base = json.loads(Path("config.example.json").read_text(encoding="utf-8"))
-    if site == base["domain"] and not rivals:  # the finished four-layer report, already published
+    if site == base["domain"] and not rivals and not fresh:  # the finished four-layer report, already published
         data = json.loads((DEMO_RUN / "aggregates.json").read_text(encoding="utf-8"))
         return DEMO_RUN / dashboard.pdf_name(data), _summary(data, f"Full report, run {data['date']}.")
     config = actions.config_for(site, ",".join(rivals), {"domain": ""})
@@ -297,7 +412,7 @@ def check(site, rivals):
     pdf = cli.keep_report(run_dir, data)
     if not pdf:
         raise RuntimeError("the run finished but no PDF was written (is Chrome or Edge installed?)")
-    return pdf, _summary(data, f"Automatic checks only: GEO and LLMO need the full run.{reused}")
+    return pdf, _summary(data, f"Automatic checks only: GEO and LLMO need the full run.{reused}{_change(run_dir, data)}")
 
 
 def _setting(name):
@@ -329,9 +444,24 @@ def main():
         sys.exit(str(error))
     print("Listening. Press Ctrl+C to stop.")
 
+    worker = ThreadPoolExecutor(max_workers=1)  # checks queue up; the bot keeps listening
+    heard = set()
+
+    def run(job):
+        def safely():
+            try:
+                job()
+            except Exception as error:  # a thread would otherwise swallow it
+                print(f"Background check: {type(error).__name__}")
+
+        worker.submit(safely)
+
     def hear(message):
+        if message["ts"] in heard:
+            return
+        heard.add(message["ts"])
         try:
-            handle(chat, message, check, demo, memory)
+            handle(chat, message, check, demo, memory, run)
         except (RuntimeError, OSError) as error:
             print(f"Slack: {error}")
 
@@ -340,21 +470,19 @@ def main():
             for message in chat.messages(seen):
                 seen = message["ts"]
                 hear(message)
+            run_due(chat, check, memory, datetime.date.today(), run)
         except (RuntimeError, OSError) as error:
             print(f"Slack: {error}")
         for user, job in list(memory.pending.items()):  # answers typed as thread replies
-            for thread in job["threads"]:
-                if memory.pending.get(user) is not job:
-                    break
-                try:
-                    replies = chat.replies(thread, job["seen"])
-                except (RuntimeError, OSError) as error:
-                    print(f"Slack: {error}")
-                    continue
-                for message in replies:
-                    if message.get("user") == user and not message.get("bot_id"):
-                        job["seen"] = message["ts"]
-                        hear({**message, "thread_ts": thread})
+            try:
+                replies = chat.replies(job["thread"], job["seen"])
+            except (RuntimeError, OSError) as error:
+                print(f"Slack: {error}")
+                continue
+            for message in replies:
+                if message.get("user") == user and not message.get("bot_id"):
+                    job["seen"] = message["ts"]
+                    hear({**message, "thread_ts": job["thread"]})
         time.sleep(POLL_SECONDS)
 
 
