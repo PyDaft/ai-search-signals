@@ -11,6 +11,8 @@
 - [x] Take a request in Slack in everyday words and ask what it needs
 - [x] Look up a company's website by name and ask you to confirm it
 - [x] Rerun a watched site every 15 days while the listener runs
+- [x] Say when a site was last run, and offer to send that report or run it again
+- [x] Log each Slack request and delivery on your machine
 - [x] Run from GitHub's Run workflow button, engine only
 
 ## Cannot, or will not

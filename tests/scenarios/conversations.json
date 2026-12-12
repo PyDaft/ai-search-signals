@@ -1045,6 +1045,138 @@
         }
       ],
       "runs": []
+    },
+    {
+      "id": "C59",
+      "group": "Freshness",
+      "what": "A recent run is mentioned before running again",
+      "ran": {
+        "humantic.ai": {
+          "date": "2026-12-11",
+          "rivals": [
+            "regie.ai",
+            "gong.io"
+          ],
+          "pdf": "old.pdf",
+          "comment": "old"
+        }
+      },
+      "turns": [
+        {
+          "say": "health check humantic.ai",
+          "expect": [
+            "yesterday",
+            "rerun",
+            "send it"
+          ]
+        },
+        {
+          "say": "rerun"
+        }
+      ],
+      "runs": [
+        [
+          "humantic.ai",
+          [
+            "regie.ai",
+            "gong.io"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "C60",
+      "group": "Freshness",
+      "what": "The last report can be sent without a run",
+      "ran": {
+        "humantic.ai": {
+          "date": "2026-12-11",
+          "rivals": [
+            "regie.ai",
+            "gong.io"
+          ],
+          "pdf": "old.pdf",
+          "comment": "old"
+        }
+      },
+      "turns": [
+        {
+          "say": "health check humantic.ai",
+          "expect": [
+            "yesterday",
+            "rerun",
+            "send it"
+          ]
+        },
+        {
+          "say": "send it"
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": "C61",
+      "group": "Freshness",
+      "what": "Asking to rerun is not questioned",
+      "ran": {
+        "humantic.ai": {
+          "date": "2026-12-11",
+          "rivals": [
+            "regie.ai",
+            "gong.io"
+          ],
+          "pdf": "old.pdf",
+          "comment": "old"
+        }
+      },
+      "turns": [
+        {
+          "say": "rerun humantic.ai vs gong.io"
+        }
+      ],
+      "runs": [
+        [
+          "humantic.ai",
+          [
+            "gong.io"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "C62",
+      "group": "Freshness",
+      "what": "A competitor analysis in reply is still refused",
+      "ran": {
+        "humantic.ai": {
+          "date": "2026-12-11",
+          "rivals": [
+            "regie.ai",
+            "gong.io"
+          ],
+          "pdf": "old.pdf",
+          "comment": "old"
+        }
+      },
+      "turns": [
+        {
+          "say": "health check humantic.ai",
+          "expect": [
+            "yesterday",
+            "rerun",
+            "send it"
+          ]
+        },
+        {
+          "say": "can you do a competitor analysis",
+          "expect": [
+            "Sorry"
+          ]
+        }
+      ],
+      "runs": []
     }
   ]
 }

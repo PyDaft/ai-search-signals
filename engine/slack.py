@@ -7,6 +7,7 @@ SLACK_CHANNEL_ID in .env. It asks which sites to compare, and says so when asked
 No model reads the messages: plain word matching, so a company it has not checked before is asked
 for its website rather than guessed. "watch humantic.ai" reruns it every 15 days while this runs.
 """
+import csv
 import datetime
 import html
 import json
@@ -51,6 +52,7 @@ BETWEEN = re.compile(r",|;|&|/|\+|\band\b|\bor\b|\bvs\b|\bversus\b")
 FILLER = re.compile(r"\b(please|pls|thanks|too|as well|again|now|also|instead|this time|compare|with|against|vs)\b")
 AGREE = re.compile(r"\b(yes|yeah|yep|ok|okay|correct|right|go|run|confirm|proceed|sure)\b")
 DISAGREE = re.compile(r"\b(no|not|wrong)\b")
+SEND = re.compile(r"\b(send|that one|same report|last one|previous|old one|existing|as is)\b")
 NOT_COMPANY = {"big", "ones", "team", "up", "to", "sites", "websites", "competitors", "them", "those", "same",
                "others", "rivals", "none", "yes", "no", "ok", "okay", "run", "go", "sure", "nope", "skip",
                "last", "time", "usual", "nobody", "just", "cancel", "never", "mind", "stop", "forget"}
@@ -166,6 +168,8 @@ class Memory:
         self.checked, self.watches, self.file = {}, {}, file
         self.lookup = lambda name: []  # company name to [(domain, title)]
         self.blocked = lambda site: None  # website to the reason it cannot be read
+        self.ran = {}  # website to its last report: date, rivals, pdf, comment
+        self.log = lambda *row: None  # (event, user, detail)
         if file and Path(file).is_file():
             self.watches = json.loads(Path(file).read_text(encoding="utf-8"))
         self.jobs_file = Path(file).with_name("jobs.json") if file else None  # checks not yet delivered
@@ -176,6 +180,14 @@ class Memory:
     def save(self):
         if self.file:
             Path(self.file).write_text(json.dumps(self.watches, indent=2), encoding="utf-8")
+
+    def remember(self, run_dir, data):
+        """Note a finished report on disk, so it can be offered again."""
+        pdf = run_dir / dashboard.pdf_name(data) if "date" in data else None
+        if pdf and pdf.is_file():
+            table = (data.get("benchmark") or {}).get("table")
+            self.ran[data["domain"]] = {"date": data["date"], "rivals": list(table[0]["rivals"]) if table else [],
+                                        "pdf": str(pdf), "comment": _summary(data, f"The run from {data['date']}.")}
 
     def queue(self, **job):
         self.jobs.append(job)
@@ -211,6 +223,7 @@ class Memory:
             table = (data.get("benchmark") or {}).get("table")
             if table:
                 memory.last[data["domain"]] = list(table[0]["rivals"])
+            memory.remember(path.parent, data)
         return memory
 
 
@@ -392,6 +405,10 @@ def deliver(chat, check, site, rivals, memory, thread=None, user=None, fresh=Fal
             memory.learn(rival)
         if rivals:
             memory.last[site] = rivals
+        if Path(path).parent != DEMO_RUN:
+            memory.ran[site] = {"date": datetime.date.today().isoformat(), "rivals": rivals, "pdf": str(path),
+                                "comment": comment}
+        memory.log("delivered", user, f"{site} vs {', '.join(rivals) or 'no rivals'}: {Path(path).name}")
         offer = "" if site in memory.watches else f' Reply "watch it" and I\'ll rerun this every {DEFAULT_DAYS} days.'
         ping = f"<@{user}> " if user else ""
         chat.say(f"{ping}Your {site} report is ready.{offer}", thread)
@@ -399,6 +416,7 @@ def deliver(chat, check, site, rivals, memory, thread=None, user=None, fresh=Fal
     except Exception as error:  # the person asking should hear about any failure
         reason = type(error).__name__ if isinstance(error, OSError) else str(error)
         print(f"{site}: failed ({type(error).__name__})")
+        memory.log("failed", user, f"{site}: {reason}")
         chat.say(f"The {site} check failed: {reason}", thread)
         return False
 
@@ -486,6 +504,28 @@ def run_due(chat, check, memory, today, run=_later):
         _start(chat, check, memory, job, run)
 
 
+def _when(date, today):
+    day = datetime.date.fromisoformat(date)
+    age = (today - day).days
+    return "earlier today" if age <= 0 else "yesterday" if age == 1 else f"on {day.day} {day:%B}"
+
+
+def _worth_offering(job, demo, memory):
+    """True when a recent report would answer this request as asked."""
+    prior = memory.ran.get(job["site"])
+    if not prior or job.get("fresh") or job.get("asked") or job.get("by_name"):
+        return False
+    rivals = job["rivals"]
+    return rivals is None or (job["site"] == demo and not rivals) or set(rivals) == set(prior["rivals"])
+
+
+def _offer(job, memory, today):
+    prior = memory.ran[job["site"]]
+    against = f", against {', '.join(prior['rivals'])}" if prior["rivals"] else ""
+    return (f"We ran {job['site']} {_when(prior['date'], today)}{against}. Do you want a fresh run, or shall I "
+            'send that report again? Reply "rerun" or "send it", or name other websites to compare.')
+
+
 def _small_talk(text):
     words = re.findall(r"[a-z']+", re.sub(r":[a-z0-9_+-]+:", " ", text))  # without Slack's :emoji:
     if not words:
@@ -502,11 +542,13 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
     text = _plain(message.get("text", ""))
     if not text:
         return
+    memory.log("asked", message.get("user"), text)
     user = message.get("user")
     thread = message.get("thread_ts") or message["ts"]
     job = memory.pending.get(user)
 
     def ask(words):
+        job["asked"] = True
         sent = chat.say(words, job["thread"])
         job["seen"] = sent or message["ts"]
         memory.pending[user] = job
@@ -529,7 +571,33 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
         chat.say("You're welcome. My question above is still open.", job["thread"])
         return
     confirming = job and job.get("confirm")
-    if job and (confirming and not WANTS.search(text.replace("run", "")) or not (asked and asked[0])):
+    if job and job.get("offer") and not (asked and asked[0] and asked[0] != job["site"]):
+        prior = memory.ran[job["site"]]
+        others = [site for site in _sites(text, memory.known) if site != job["site"]]
+        names = _unknown(text, memory.known, whole=True) if LIST.search(text) else []
+        if OTHER.search(text):
+            ask(f'{SORRY}\nReply "rerun", "send it" or "cancel".')
+            return
+        if others or names:
+            job.update(rivals=others, names=names, by_name=bool(names), fresh=True)
+        elif SEND.search(text) and Path(prior["pdf"]).suffix == ".pdf":
+            del memory.pending[user]
+            thread = job["thread"]
+            chat.upload(prior["pdf"], prior["comment"], thread)
+            if thread:
+                chat.upload(prior["pdf"], prior["comment"], None)
+            memory.log("delivered", user, f"{job['site']}: {Path(prior['pdf']).name} sent again")
+            return
+        elif FRESH.search(text) or AGREE.search(text) or SAME.search(text) or re.search(r"\bfresh\b", text):
+            job.update(rivals=prior["rivals"], fresh=True)
+        elif re.search(r"\bnone\b", text):
+            job.update(rivals=[], fresh=True)
+        else:
+            ask('Sorry, I didn\'t get that. Reply "rerun", "send it" or "cancel".')
+            return
+        job["offer"] = False
+        thread = job["thread"]
+    elif job and (confirming and not WANTS.search(text.replace("run", "")) or not (asked and asked[0])):
         if OTHER.search(text):
             ask(f"{SORRY}\nReply \"yes\", send websites, or say \"cancel\".")
             return
@@ -561,6 +629,11 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
         return
     else:
         chat.say(SORRY, thread)
+        return
+    if job["site"] is not None and _worth_offering(job, demo, memory):
+        words = _offer(job, memory, today)
+        job["offer"] = True
+        ask(words)
         return
     if job["site"] is None or job["rivals"] is None:
         ask(_question(job, memory))
@@ -638,6 +711,17 @@ def check(site, rivals, fresh=False):
     return pdf, _summary(data, f"Automatic checks only: GEO and LLMO need the full run.{_caveat(data)}{_change(run_dir, data)}")
 
 
+def _write_log(event, user, detail, file=Path("runs/bot-log.csv")):
+    """What was asked and what was sent, kept on this machine only."""
+    new = not file.is_file()
+    file.parent.mkdir(exist_ok=True)
+    with open(file, "a", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        if new:
+            writer.writerow(("time", "event", "user", "detail"))
+        writer.writerow((datetime.datetime.now().isoformat(timespec="seconds"), event, user or "", detail))
+
+
 def _setting(name):
     value = os.environ.get(name, "")
     if not value and Path(".env").is_file():
@@ -656,10 +740,12 @@ def main():
     memory = Memory.from_runs()
     memory.lookup = find_sites
     memory.blocked = why_blocked
+    memory.log = _write_log
     memory.learn(demo, "Adaption")
     published = DEMO_RUN / "aggregates.json"
     if published.is_file():
         data = json.loads(published.read_text(encoding="utf-8"))
+        memory.remember(DEMO_RUN, data)  # the full four-layer report is the one to offer for the demo site
         for site, label in data.get("names", {}).items():
             memory.learn(site, label)
     seen = f"{time.time():.6f}"

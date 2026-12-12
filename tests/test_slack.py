@@ -278,6 +278,64 @@ class CaveatTest(unittest.TestCase):
         self.assertEqual(slack._caveat(data), " I couldn't read turing.com, so it is left out.")
 
 
+class FreshnessTest(unittest.TestCase):
+    def setUp(self):
+        import datetime
+        self.today = datetime.date(2026, 12, 12)
+        self.chat, self.ran = FakeSlack(), []
+        self.memory = slack.Memory(known={"humantic": "humantic.ai", "adaption": DEMO},
+                                   last={"humantic.ai": ["gong.io"]})
+        self.memory.ran = {"humantic.ai": {"date": "2026-12-11", "rivals": ["gong.io"], "pdf": "old.pdf",
+                                           "comment": "Humantic scored 64."}}
+
+    def type(self, text):
+        def check(site, rivals, fresh=False):
+            self.ran.append((site, rivals))
+            return "new.pdf", "scores"
+
+        slack.handle(self.chat, {"ts": "1.0", "user": "U1", "text": text}, check, DEMO, self.memory, today=self.today)
+        return self.chat.said[-1][0]
+
+    def test_a_recent_run_is_offered_before_running_again(self):
+        asked = self.type("health check humantic.ai")
+        for part in ("yesterday", "gong.io", '"rerun"', '"send it"'):
+            self.assertIn(part, asked)
+        self.assertEqual(self.ran, [])
+        self.type("rerun")
+        self.assertEqual(self.ran, [("humantic.ai", ["gong.io"])])
+
+    def test_the_last_report_can_be_sent_again_without_a_run(self):
+        self.type("check Humantic")
+        self.type("send it")
+        self.assertEqual((self.ran, self.chat.uploads[0]), ([], ("old.pdf", "Humantic scored 64.", "1.0")))
+
+    def test_other_websites_in_the_answer_start_a_new_comparison(self):
+        self.type("check Humantic")
+        self.type("regie.ai")
+        self.assertEqual(self.ran, [("humantic.ai", ["regie.ai"])])
+
+    def test_asking_to_rerun_is_not_questioned(self):
+        self.type("rerun humantic.ai vs gong.io")
+        self.assertEqual(self.ran, [("humantic.ai", ["gong.io"])])
+
+    def test_different_rivals_run_without_the_question(self):
+        self.type("health check humantic.ai vs regie.ai")
+        self.assertEqual(self.ran, [("humantic.ai", ["regie.ai"])])
+
+    def test_the_demo_report_says_how_old_it_is(self):
+        self.memory.ran[DEMO] = {"date": "2026-12-10", "rivals": [], "pdf": "full.pdf", "comment": "full"}
+        self.assertIn("on 10 December", self.type("health check on my vitals"))
+        self.type("send it")
+        self.assertEqual(self.chat.uploads[0][0], "full.pdf")
+
+    def test_what_was_typed_and_delivered_is_logged(self):
+        logged = []
+        self.memory.log = lambda *row: logged.append(row)
+        self.type("health check humantic.ai vs regie.ai")
+        self.assertEqual([row[0] for row in logged], ["asked", "delivered"])
+        self.assertIn("humantic.ai vs regie.ai", logged[0][2])
+
+
 class RestartTest(unittest.TestCase):
     def test_a_check_cut_off_by_a_restart_is_run_again(self):
         import tempfile

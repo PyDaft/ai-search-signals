@@ -38,7 +38,7 @@ Real Slack delivery, real Gemini answers, very large sites, and sites that block
 
 <!-- results -->
 
-66 of 66 scenarios pass.
+70 of 70 scenarios pass.
 
 | ID | Group | Scenario | What is typed | Result |
 |---|---|---|---|---|
@@ -100,6 +100,10 @@ Real Slack delivery, real Gemini answers, very large sites, and sites that block
 | C56 | Small talk | Small talk while a question is open keeps the question | check Humantic / cool thanks / none | Pass |
 | C57 | Small talk | A thank-you with a request is still a request | thanks, now check humantic.ai vs gong.io | Pass |
 | C58 | Small talk | 'no thanks' to a confirmation runs nothing | rerun Adaption with micro1, turing, mercor / no thanks | Pass |
+| C59 | Freshness | A recent run is mentioned before running again | health check humantic.ai / rerun | Pass |
+| C60 | Freshness | The last report can be sent without a run | health check humantic.ai / send it | Pass |
+| C61 | Freshness | Asking to rerun is not questioned | rerun humantic.ai vs gong.io | Pass |
+| C62 | Freshness | A competitor analysis in reply is still refused | health check humantic.ai / can you do a competitor analysis | Pass |
 | S01 | Websites | A normal site is scored |  | Pass |
 | S02 | Websites | A rival that is empty without JavaScript is left out |  | Pass |
 | S03 | Websites | A rival that does not answer is left out |  | Pass |

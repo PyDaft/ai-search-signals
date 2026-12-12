@@ -2,6 +2,7 @@
 
 --write puts the results table into docs/TEST_SCENARIOS.md. No network, no model calls.
 """
+import datetime
 import json
 import sys
 import tempfile
@@ -36,12 +37,13 @@ def conversation(case, world):
 
     memory = slack.Memory(known=world["known"], last=world["last"])
     memory.lookup = lambda name: world["lookup"].get(name, [])
+    memory.ran = dict(case.get("ran", {}))
     problems = []
     for number, turn in enumerate(case["turns"], 1):
         before = len(said)
         extra = {k: turn[k] for k in ("bot_id", "subtype") if k in turn}
         slack.handle(Chat(), {"ts": f"{number}.0", "user": turn.get("user", "U1"), "text": turn["say"], **extra},
-                     check, DEMO, memory)
+                     check, DEMO, memory, today=datetime.date(2026, 12, 12))
         reply = "\n".join(said[before:])
         problems += [f"'{turn['say']}' did not say '{want}'" for want in turn.get("expect", []) if want not in reply]
     if ran != case["runs"]:

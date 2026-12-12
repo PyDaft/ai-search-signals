@@ -14,7 +14,16 @@ A Claude skill that checks how visible a site is to search engines and AI assist
 A Python engine (standard library only) fetches each page once and computes every number. A Claude agent judges content and answers and writes the fix copy. A figure it can't trace to a fact sheet or a fetched page is written as `TO CONFIRM`, and nothing is ever deployed to a live site.
 
 
-**Documents:** [PRD](docs/PRD.md) · [what it can and cannot do](docs/CAPABILITIES.md) · [test scenarios and eval sets](docs/TEST_SCENARIOS.md)
+## Where to look
+| What | Where |
+|---|---|
+| Product requirements, and skill or agent | [docs/PRD.md](docs/PRD.md) |
+| What it can and cannot do | [docs/CAPABILITIES.md](docs/CAPABILITIES.md) |
+| Architecture and impact | [docs/architecture.png](docs/architecture.png) |
+| Harness: the scenario runner | [tests/scenarios/run.py](tests/scenarios/run.py) |
+| Scenario results | [docs/TEST_SCENARIOS.md](docs/TEST_SCENARIOS.md) |
+| Agent eval sets | [tests/evals/](tests/evals/) |
+| Bot log: what was asked and sent | `runs/bot-log.csv`, on your own machine only |
 
 ## Install as a Claude Code skill
 
