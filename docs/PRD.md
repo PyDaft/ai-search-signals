@@ -49,7 +49,7 @@ It would become an agent if it chose which rivals to study, applied fixes to the
 | F9 | Report | `report.md`, dashboard and a 4-page PDF | Built |
 | F10 | Skill install | Claude Code plugin | Built |
 | F11 | GitHub Run workflow | Domain and rivals in, PDF out; engine only | Built |
-| F12 | Slack bot | Plain-word requests, website confirmation, refusals, PDF in thread and channel | Built |
+| F12 | Slack bot | Plain-word requests, website confirmation, refusals, resend or rerun a recent report, PDF in thread and channel, local log | Built |
 | F13 | Watch | Rerun every 15 days, or a stated interval | Built, only while the laptop runs |
 | F14 | Hosted bot and scheduler | Works with the laptop off | Not built |
 | F15 | ChatGPT, Claude and Perplexity in the panel | GEO beyond Gemini | Not built |

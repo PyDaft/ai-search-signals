@@ -1,6 +1,6 @@
 # SPEC: ai-search-signals (MVP)
 
-Diagnose, measure and fix a site's visibility in SEO, AEO, GEO and LLMO, read against 2 or 3 rivals. Full brief: `BRIEF.md`. Status: CP4. The four layers, rival comparison, fix kit, report and dashboard are built.
+Diagnose, measure and fix a site's visibility in SEO, AEO, GEO and LLMO, read against 2 or 3 rivals. Full brief: `BRIEF.md`. Status: CP5. The four layers, rival comparison, fix kit, report, dashboard, demo packaging and Slack bot are built.
 
 ## Inputs
 | File | Holds |

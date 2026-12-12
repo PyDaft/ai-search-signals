@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI search signals project map</title>
+<meta name="claude:search" content="Index of documents for ai-search-signals, a skill that checks a website's visibility in search and AI answers: product requirements, architecture, test harness, eval sets and outputs. Each row links to the file on GitHub and shows its status.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1d2430;--mute:#5d6675;--line:#e1e5ec;--link:#2456c9;--ok:#17714a;--warn:#96580a;--no:#a8323a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1c212a;--ink:#e8ebf1;--mute:#9aa3b2;--line:#2c333f;--link:#8fb1ff;--ok:#6fd0a3;--warn:#f0b35c;--no:#f08a90;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1c212a;--ink:#e8ebf1;--mute:#9aa3b2;--line:#2c333f;--link:#8fb1ff;--ok:#6fd0a3;--warn:#f0b35c;--no:#f08a90;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:780px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:15px;margin:28px 0 8px}
+p{margin:0;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:8px}
+li{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li div{min-width:0;overflow-wrap:anywhere}
+a{color:var(--link)}
+small{display:block;color:var(--mute);font-size:13px}
+.s{white-space:nowrap;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:1px 9px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.no{color:var(--no)}
+</style>
+</head>
+<body>
+<main>
+<h1>AI search signals project map</h1>
+<p>A Claude skill that checks SEO, AEO, GEO and LLMO against rivals, with a Slack bot in front of it. Status as of 12 December 2026.</p>
+
+<h2>Product and design</h2>
+<ul>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/docs/PRD.md">PRD</a><small>Problem, users, scope, feature spec, impact, and whether this is a skill or an agent</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/docs/CAPABILITIES.md">What it can and cannot do</a><small>Checklist of both, with known gaps</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/docs/architecture.png">Architecture</a><small>Inputs, engine, agent, outputs, the Slack path and observed impact</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/SPEC.md">One-page spec</a><small>Inputs, scores, outputs, file layout</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/BRIEF.md">Original brief</a><small>The starting requirements; later changes are not in it</small></div><span class="s warn">Historical</span></li>
+</ul>
+
+<h2>How the skill behaves</h2>
+<ul>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/README.md">README</a><small>Start here: what it does, Slack setup, demo walkthrough</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/SKILL.md">SKILL.md</a><small>Instructions Claude follows</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/tree/master/engine">Engine</a><small>Python that computes every number</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/engine/slack.py">Slack bot</a><small>Requests, confirmations, refusals, watch and log</small></div><span class="s ok">Current</span></li>
+</ul>
+
+<h2>Testing</h2>
+<ul>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/tests/scenarios/run.py">Harness</a><small>Runs every scenario and prints the pass rate</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/docs/TEST_SCENARIOS.md">Scenario results</a><small>What people type and kinds of website, case by case</small></div><span class="s ok">70 of 70 pass</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/tree/master/tests">Unit tests</a><small>Parsers, checks, scores and the bot</small></div><span class="s ok">179 pass</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/tests/evals/geo_judging.json">Eval set: GEO answer judging</a><small>12 labelled answers</small></div><span class="s ok">12 of 12</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/tests/evals/llmo_claims.json">Eval set: LLMO claim matching</a><small>12 labelled answers</small></div><span class="s ok">12 of 12</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/tests/evals/aeo_rubric.json">Eval set: AEO rubric</a><small>12 labelled pages; r03 and r05 miss</small></div><span class="s warn">10 of 12</span></li>
+</ul>
+
+<h2>Outputs, logs and demo</h2>
+<ul>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/runs/demo/adaptionlabs.ai/2026-12-10/Adaption_AEO_GEO_SEO_report_2026-12-10.pdf">Adaption report</a><small>Four layers, run of 10 December</small></div><span class="s ok">Current</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/actions/workflows/run-report.yml">Run workflow</a><small>Ask for a check from GitHub; run history</small></div><span class="s ok">Passed 11 Dec</span></li>
+<li><div><a href="https://github.com/PyDaft/ai-search-signals/blob/master/docs/slack-app-manifest.json">Slack app manifest</a><small>Paste into Slack to create the bot</small></div><span class="s ok">Current</span></li>
+<li><div>Bot log<small>runs/bot-log.csv on the machine that runs the bot; not published</small></div><span class="s warn">Local only</span></li>
+<li><div>Hosted bot and schedule<small>Today both need the laptop on</small></div><span class="s no">Not built</span></li>
+<li><div>Measured change after fixes<small>Nothing has been applied to a live site</small></div><span class="s no">Not measured</span></li>
+</ul>
+</main>
+</body>
+</html>
