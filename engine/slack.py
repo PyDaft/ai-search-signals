@@ -111,10 +111,28 @@ class Memory:
         self.checked, self.watches, self.file = {}, {}, file
         if file and Path(file).is_file():
             self.watches = json.loads(Path(file).read_text(encoding="utf-8"))
+        self.jobs_file = Path(file).with_name("jobs.json") if file else None  # checks not yet delivered
+        self.jobs = []
+        if self.jobs_file and self.jobs_file.is_file():
+            self.jobs = json.loads(self.jobs_file.read_text(encoding="utf-8"))
 
     def save(self):
         if self.file:
             Path(self.file).write_text(json.dumps(self.watches, indent=2), encoding="utf-8")
+
+    def queue(self, **job):
+        self.jobs.append(job)
+        self._save_jobs()
+        return job
+
+    def done(self, job):
+        if job in self.jobs:
+            self.jobs.remove(job)
+            self._save_jobs()
+
+    def _save_jobs(self):
+        if self.jobs_file:
+            self.jobs_file.write_text(json.dumps(self.jobs, indent=2), encoding="utf-8")
 
     def learn(self, site, label=None):
         for name in (site, site.split(".")[0], label or ""):
@@ -261,6 +279,27 @@ def deliver(chat, check, site, rivals, memory, thread=None, user=None, fresh=Fal
         return False
 
 
+def _start(chat, check, memory, job, run):
+    """Run a queued check in the background, and cross it off once it has been answered."""
+    def work():
+        ok = deliver(chat, check, job["site"], job["rivals"], memory, job["thread"], job["user"], job["fresh"])
+        memory.done(job)
+        watch = memory.watches.get(job["site"])
+        if not ok and job["fresh"] and watch:  # a scheduled run that failed tries again tomorrow
+            watch["next"] = (datetime.date.fromisoformat(job["on"]) + datetime.timedelta(1)).isoformat()
+            memory.save()
+
+    run(work)
+
+
+def resume(chat, check, memory, run=_later):
+    """Run again whatever was still unfinished when the listener last stopped."""
+    for job in list(memory.jobs):
+        chat.say(f"I was restarted before finishing the {job['site']} check, so I'm running it again. "
+                 "I'll ping you when it's ready.", job["thread"])
+        _start(chat, check, memory, job, run)
+
+
 def _watching(memory):
     if not memory.watches:
         return "I'm not watching any site. Say: watch humantic.ai"
@@ -313,13 +352,10 @@ def run_due(chat, check, memory, today, run=_later):
         watch["next"] = (today + datetime.timedelta(watch["days"])).isoformat()  # booked before it runs
         memory.save()
 
-        def job(site=site, watch=watch):
-            chat.say(f"Scheduled check of {site}, running in the background.")
-            if not deliver(chat, check, site, watch["rivals"], memory, fresh=True):
-                watch["next"] = (today + datetime.timedelta(1)).isoformat()
-                memory.save()
-
-        run(job)
+        chat.say(f"Scheduled check of {site}, running in the background.")
+        job = memory.queue(site=site, rivals=watch["rivals"], thread=None, user=None, fresh=True,
+                           on=today.isoformat())
+        _start(chat, check, memory, job, run)
 
 
 def handle(chat, message, check, demo, memory=None, run=_later, today=None):
@@ -378,7 +414,8 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
     against = f" against {', '.join(rivals)}" if rivals else ""
     chat.say(f"Checking {site}{against}. It's running in the background and may take some time. "
              "I'll ping you when it's ready. You can go grab a coffee \u2615", thread)
-    run(lambda: deliver(chat, check, site, rivals, memory, thread, user))
+    job = memory.queue(site=site, rivals=rivals, thread=thread, user=user, fresh=False, on=today.isoformat())
+    _start(chat, check, memory, job, run)
 
 
 def _summary(data, note):
@@ -405,8 +442,8 @@ def check(site, rivals, fresh=False):
     path = Path("runs/slack-config.json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(config), encoding="utf-8")
-    today = Path("runs") / site / datetime.date.today().isoformat() / "raw"
-    reused = " Pages fetched earlier today were reused." if today.is_dir() else ""
+    finished = Path("runs") / site / datetime.date.today().isoformat() / "aggregates.json"
+    reused = " Pages fetched earlier today were reused." if finished.is_file() else ""
     run_dir = cli.run(str(path))
     data = json.loads((run_dir / "aggregates.json").read_text(encoding="utf-8"))
     pdf = cli.keep_report(run_dir, data)
@@ -439,7 +476,7 @@ def main():
             memory.learn(site, label)
     seen = f"{time.time():.6f}"
     try:
-        chat.say(f"Ready. {HELP}")
+        chat.messages(seen)  # a bad token or channel should stop us here, without posting anything
     except RuntimeError as error:
         sys.exit(str(error))
     print("Listening. Press Ctrl+C to stop.")
@@ -464,6 +501,11 @@ def main():
             handle(chat, message, check, demo, memory, run)
         except (RuntimeError, OSError) as error:
             print(f"Slack: {error}")
+
+    try:
+        resume(chat, check, memory, run)
+    except (RuntimeError, OSError) as error:
+        print(f"Slack: {error}")
 
     while True:
         try:

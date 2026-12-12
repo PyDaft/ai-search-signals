@@ -181,6 +181,24 @@ class BackgroundTest(unittest.TestCase):
         self.assertIn('"watch it"', chat.said[-1][0])
 
 
+class RestartTest(unittest.TestCase):
+    def test_a_check_cut_off_by_a_restart_is_run_again(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            memory = slack.Memory(file=Path(folder) / "watch.json")
+            slack.handle(FakeSlack(), {"ts": "1.0", "user": "U1", "text": "health check nsoffice.ai vs glean.com"},
+                         self.fail, DEMO, memory, lambda job: None)  # the listener stops before it runs
+            chat, ran = FakeSlack(), []
+            again = slack.Memory.from_runs(Path(folder))
+            slack.resume(chat, lambda *a: ran.append(a) or ("report.pdf", "scores"), again)
+            self.assertEqual(ran, [("nsoffice.ai", ["glean.com"])])
+            self.assertIn("restarted", chat.said[0][0])
+            self.assertEqual(chat.uploads[0], ("report.pdf", "scores", "1.0"))
+            self.assertIn("<@U1>", chat.said[-1][0])
+            self.assertEqual(slack.Memory.from_runs(Path(folder)).jobs, [])  # not run a third time
+
+
 class WatchTest(unittest.TestCase):
     def setUp(self):
         import datetime

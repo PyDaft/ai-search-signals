@@ -83,7 +83,7 @@ While a check runs the bot says it is working in the background, and pings you w
 1. At api.slack.com/apps, create an app from [docs/slack-app-manifest.json](docs/slack-app-manifest.json) and install it.
 2. Invite the app to a channel.
 3. Add `SLACK_BOT_TOKEN` and `SLACK_CHANNEL_ID` to `.env`.
-4. Run `python -m engine.slack`.
+4. Run `python -m engine.slack`. It posts nothing when it starts, and a check that a restart cut off is run again.
 
 Asking about `adaptionlabs.ai`, or naming no site, returns the finished four-layer report. Any other site gets the automatic SEO and AEO checks. Every PDF is also copied to `reports/`.
 
