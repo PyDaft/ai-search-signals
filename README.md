@@ -13,6 +13,9 @@ A Claude skill that checks how visible a site is to search engines and AI assist
 
 A Python engine (standard library only) fetches each page once and computes every number. A Claude agent judges content and answers and writes the fix copy. A figure it can't trace to a fact sheet or a fetched page is written as `TO CONFIRM`, and nothing is ever deployed to a live site.
 
+
+**Documents:** [PRD](docs/PRD.md) · [what it can and cannot do](docs/CAPABILITIES.md) · [test scenarios and eval sets](docs/TEST_SCENARIOS.md)
+
 ## Install as a Claude Code skill
 
 Two commands inside Claude Code, then ask for a run ("check the sample site with ai-search-signals"):

@@ -54,10 +54,10 @@ runs/       gitignored, except runs/demo/
 Run: `python -m engine.cli run --config samples/config.json`
 
 ## Tests
-`python -m unittest` on `samples/`, no network. Three evals of 12 cases each: GEO answer judging, LLMO claim matching and the AEO rubric, each printing a pass rate.
+`python -m unittest` on `samples/`, no network. `tests/scenarios/` checks what people type and kinds of website (`docs/TEST_SCENARIOS.md`). Three evals of 12 cases each: GEO answer judging, LLMO claim matching and the AEO rubric, each printing a pass rate.
 
 ## Demo packaging (CP5)
-Claude Code plugin install (`.claude-plugin/`, `run.py`) and a GitHub Actions "Run workflow" that takes a domain and up to 3 competitors and runs the engine only. A Slack command is not built.
+Claude Code plugin install (`.claude-plugin/`, `run.py`) and a GitHub Actions "Run workflow" that takes a domain and up to 3 competitors and runs the engine only. A Slack bot (`engine/slack.py`, listener on the user's machine) takes plain-word requests and reruns watched sites.
 
 ## Out of scope
 AI Overviews automation, Bing Webmaster and GSC APIs, drift history beyond one baseline, Perplexity, ChatGPT and Claude in the panel, a live dashboard, deploying fixes to any site.

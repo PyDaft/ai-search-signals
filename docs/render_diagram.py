@@ -9,7 +9,7 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent
 BUILD = DOCS / ".build"
-WIDTH, HEIGHT = 1400, 820
+WIDTH, HEIGHT = 1400, 1110
 BROWSERS = (
     Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
@@ -50,6 +50,22 @@ COLUMNS = [
         ("ENGINE", "folder_zip", "fixes/", "paste-ready, before and after"),
         ("MANUAL", "publish", "Apply fixes", "nothing is auto-deployed"),
     ]),
+]
+
+
+# how a Slack request travels, then what has been observed
+FLOW = [
+    ("MANUAL", "forum", "Ask in Slack", "plain words"),
+    ("ENGINE", "smart_toy", "Confirm websites", "rules, no model"),
+    ("ENGINE", "play_circle", "Run in background", "SEO, AEO, checklist"),
+    ("ENGINE", "send", "PDF back in Slack", "thread and channel"),
+    ("ENGINE", "event_repeat", "Watch", "every 15 days, laptop on"),
+]
+IMPACT = [
+    ("1 request", "scorecard, fixes and PDF"),
+    ("45 checks", "against up to 3 rivals"),
+    ("1 to 2 min", "for a live Slack check"),
+    ("20 of 45", "passed by Adaption, 10 Dec"),
 ]
 
 
@@ -97,6 +113,12 @@ p{{margin:0 0 28px;font-size:17px;font-weight:300;color:#5F6368}}
 .tag{{font-size:11px;font-weight:600;letter-spacing:.08em;line-height:15px}}
 b{{font-size:17px;font-weight:600;line-height:22px}}
 .note{{font-size:13px;color:#5F6368;line-height:17px}}
+.band{{margin:28px 0 12px}}
+.flow{{display:flex;align-items:center;gap:6px}}
+.flow .card{{width:240px}}
+.flow .card b{{font-size:15px}}
+.hop{{width:20px;text-align:center;color:#6F737A;font-size:20px}}
+.stat{{width:320px;box-sizing:border-box;padding:14px 18px;background:#fff;border:1px solid #E6E7EA;border-radius:12px}}
 .legend{{position:absolute;right:48px;top:48px;display:flex;gap:8px}}
 .chip{{padding:5px 12px;border:1px solid;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em}}
 </style></head><body><div class="wrap">
@@ -105,6 +127,10 @@ b{{font-size:17px;font-weight:600;line-height:22px}}
 <p>Python computes every number from one fetch of the site. The agent judges content and answers, and writes the copy.</p>
 <div class="legend">{chips}</div>
 <div class="row">{"".join(parts)}</div>
+<div class="head band">FROM SLACK</div>
+<div class="flow">{'<span class="msr hop">arrow_forward</span>'.join(card(*c) for c in FLOW)}</div>
+<div class="head band">IMPACT, AS OBSERVED</div>
+<div class="flow">{"".join(f'<div class="stat"><b>{n}</b><div class="note">{t}</div></div>' for n, t in IMPACT)}</div>
 </div></body></html>"""
 
 

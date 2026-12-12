@@ -196,6 +196,7 @@ def run(config_path, date=None):
         "date": date,
         "remeasure": (datetime.date.fromisoformat(date) + datetime.timedelta(REMEASURE_DAYS)).isoformat(),
         "facts": facts,
+        "unreadable": not _readable(manifest, run_dir),
         "names": {domain: facts.get("name") or names[0], **{d: r["name"] for d, r in rivals.items()}},
         "method": {"prompts": len(prompts), "k": config.get("k", 3), "rival_pages": rival_pages,
                    "model": config.get("model", gemini.DEFAULT_MODEL)},
@@ -243,6 +244,8 @@ def main(argv=None):
             print(f"{layer.upper()}: {data[layer]['error']}")
     if not data["benchmark"]:
         print("Rivals not confirmed: see competitors-suggested.csv, then set 'competitors' in the config.")
+    if data["unreadable"]:
+        print("Warning: no page had readable text without JavaScript; read the scores with care.")
     print(run_dir)
     kept = keep_report(run_dir, data)
     if kept:

@@ -32,7 +32,7 @@ HELP = ("I run AI search health checks (SEO, AEO, GEO): how findable a website i
         f"3 others, as a PDF. Try: {EXAMPLE}. Say \"watch humantic.ai\" and I'll rerun it every 15 days.")
 SORRY = f"Sorry, I can't do that. {HELP}"
 
-WANTS = re.compile(r"\b(health[ -]?check|check|re-?run|run|test|audit|report|analy[sz]e|scan)\b")
+WANTS = re.compile(r"\b(health[ -]?check|check|re-?run|run|test|audit|report|analy[sz]e|scan|look at|how visible|how findable|score)\b")
 TOPIC = re.compile(r"\b(health|vitals?|seo|aeo|geo|llmo|visibility|audit|report|test|website|site)\b")
 SEARCH = re.compile(r"\b(health|vitals?|seo|aeo|geo|llmo|visibility)\b")
 OTHER = re.compile(r"\b(competitors?|competitive|market|pricing|sales|financial)\s+(analysis|research|report)\b")
@@ -43,6 +43,7 @@ WATCHLIST = re.compile(r"\bwhat (are|do) you (watching|tracking|monitoring)|\bwa
 EVERY = re.compile(r"\bevery (\d+)? ?(day|week|fortnight|month)")
 PERIODS = {"day": 1, "week": 7, "fortnight": 14, "month": 30}
 DEFAULT_DAYS = 15
+LOCAL = re.compile(r"\blocalhost\b|\b\d{1,3}(?:\.\d{1,3}){3}\b")
 NAMED = re.compile(r"\b(?:for|on|of)\s+([a-z0-9][a-z0-9&-]*(?: (?:corp|inc|ltd|labs|ai|io))?)")
 FRESH = re.compile(r"\b(re-?run|re-?test|re-?check|again|fresh|new|latest)\b")
 LIST = re.compile(r"\b(?:with|vs|versus|against|compared? to)\b\.?\s*(.*)")
@@ -66,7 +67,8 @@ NONE = re.compile(r"\b(none|no|nope|skip|nobody|just (it|them|that))\b")
 def _plain(text):
     text = re.sub(r"<[^>|]*\|([^>]*)>", r"\1", text)        # Slack's <url|label>
     text = re.sub(r"<(https?://[^>]*)>", r"\1", text)
-    return re.sub(r"<[^>]*>", " ", text).lower().strip()      # mentions
+    text = re.sub(r"<[^>]*>", " ", text).lower()              # mentions
+    return re.sub(r"https?://(?:www\.)?([^/\s]+)\S*", r"\1", text).strip()   # a pasted address is its website
 
 
 def _key(name):
@@ -485,6 +487,10 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
         job["seen"] = sent or message["ts"]
         memory.pending[user] = job
 
+    if LOCAL.search(text):
+        chat.say("Sorry, I can't check IP addresses or addresses on a local machine. Send a public website, "
+                 "like humantic.ai.", thread)
+        return
     watching = _watch_command(text, user, demo, memory, today)
     if watching:
         memory.pending.pop(user, None)
@@ -539,6 +545,10 @@ def handle(chat, message, check, demo, memory=None, run=_later, today=None):
         return
     memory.pending.pop(user, None)
     site, rivals, thread = job["site"], job["rivals"], job["thread"]
+    if len(rivals) > actions.MAX_RIVALS:
+        chat.say(f"I can compare up to {actions.MAX_RIVALS} websites, so I'll leave out "
+                 f"{', '.join(rivals[actions.MAX_RIVALS:])}.", thread)
+        rivals = rivals[:actions.MAX_RIVALS]
     memory.checked[user] = site
     against = f" against {', '.join(rivals)}" if rivals else ""
     chat.say(f"Checking {site}{against}. It's running in the background and may take some time. "
@@ -570,6 +580,9 @@ def _caveat(data):
     bench = data.get("benchmark") or {}
     failed = list(bench.get("failed", {}))
     said = f" I couldn't read {', '.join(failed)}, so it is left out." if failed else ""
+    if data.get("unreadable"):
+        said += (" Warning: this site shows no text without JavaScript, or turned the check away, "
+                 "so its scores say little about the content.")
     if bench.get("page_types") == ["home"]:
         said += (" Only home pages could be compared, so read the overall score and rank with care. "
                  f"Across the pages checked: SEO {data['seo']['score']}, AEO {data['aeo']['score']}.")
