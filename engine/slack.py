@@ -1,10 +1,13 @@
-"""Ask for a health check in a Slack channel; the PDF comes back in the same thread.
+"""A Slack bot that does one job: AI search health checks, asked for in everyday words.
 
     python -m engine.slack
 
 Runs on this machine and polls one channel, so it needs no server. Put SLACK_BOT_TOKEN and
-SLACK_CHANNEL_ID in .env. Type: health check humantic.ai vs regie.ai, gong.io
+SLACK_CHANNEL_ID in .env. It asks which sites to compare, and says so when asked for anything else.
+No model reads the messages: plain word matching, so a company it has not checked before is asked
+for its website rather than guessed.
 """
+import datetime
 import json
 import os
 import re
@@ -21,18 +24,101 @@ API = "https://slack.com/api/"
 DOMAIN = re.compile(r"\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b")
 DEMO_RUN = Path("runs/demo/adaptionlabs.ai/2026-12-10")
 POLL_SECONDS = 4
-ASK = "health check humantic.ai vs regie.ai, gong.io"
+EXAMPLE = "health check humantic.ai vs regie.ai, gong.io"
+HELP = ("I run AI search health checks (SEO, AEO, GEO): how findable a website is, compared with up to "
+        f"3 others, as a PDF. Try: {EXAMPLE}")
+SORRY = f"Sorry, I can't do that. {HELP}"
+
+WANTS = re.compile(r"\b(health[ -]?check|check|re-?run|run|test|audit|report|analy[sz]e|scan)\b")
+TOPIC = re.compile(r"\b(health|vitals?|seo|aeo|geo|llmo|visibility|audit|report|test|website|site)\b")
+SEARCH = re.compile(r"\b(health|vitals?|seo|aeo|geo|llmo|visibility)\b")
+OTHER = re.compile(r"\b(competitors?|competitive|market|pricing|sales|financial)\s+(analysis|research|report)\b")
+NAMED = re.compile(r"\b(?:for|on|of)\s+([a-z0-9][a-z0-9&-]*(?: (?:corp|inc|ltd|labs|ai|io))?)")
+NOT_A_NAME = {"a", "an", "the", "my", "our", "your", "their", "this", "that", "it", "me", "us", "seo", "aeo", "geo",
+              "llmo", "ai", "site", "website", "health", "vitals", "visibility", "search", "report", "test"}
+GREETING = re.compile(r"(hi|hello|hey|help|what can you do)\b[^a-z]*(there)?[^a-z]*")
+THANKS = re.compile(r"(thanks|thank you|thankyou|cheers|great|perfect|ok|okay)\b[^a-z]*(so much|a lot)?[^a-z]*")
+CANCEL = re.compile(r"\b(cancel|never ?mind|stop|forget it)\b")
+SAME = re.compile(r"\b(same|yes|yeah|yep|last time|previous)\b")
+NONE = re.compile(r"\b(none|no|nope|skip|nobody|just (it|them|that))\b")
 
 
-def parse(text, demo):
-    """(site, rivals) for a request, or None for other chatter. No domain means the demo site."""
-    text = re.sub(r"<[^>|]*\|([^>]*)>", r"\1", text)       # Slack's <url|label>
+def _plain(text):
+    text = re.sub(r"<[^>|]*\|([^>]*)>", r"\1", text)        # Slack's <url|label>
     text = re.sub(r"<(https?://[^>]*)>", r"\1", text)
-    text = re.sub(r"<[^>]*>", " ", text).lower()             # mentions
-    if not re.search(r"\bhealth[ -]?check\b", text):
+    return re.sub(r"<[^>]*>", " ", text).lower().strip()      # mentions
+
+
+def _key(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def _sites(text, known):
+    """Websites typed in full, plus companies already checked, in the order they appear."""
+    found = [(m.start(), m.group().removeprefix("www.")) for m in DOMAIN.finditer(text)]
+    words = list(re.finditer(r"[a-z0-9]+", DOMAIN.sub(lambda m: " " * len(m.group()), text)))
+    i = 0
+    while i < len(words):
+        for size in (3, 2, 1):
+            site = known.get("".join(w.group() for w in words[i:i + size]))
+            if site and i + size <= len(words):
+                found.append((words[i].start(), site))
+                i += size - 1
+                break
+        i += 1
+    return list(dict.fromkeys(site for _, site in sorted(found)))
+
+
+def parse(text, demo, known=None):
+    """(site, rivals) for a health check request, else None. site is None when we still need to ask."""
+    text = _plain(text)
+    if OTHER.search(text) and not SEARCH.search(text):
         return None
-    found = list(dict.fromkeys(d.removeprefix("www.") for d in DOMAIN.findall(text)))
-    return (found[0], found[1:]) if found else (demo, [])
+    found = _sites(text, known or {})
+    health = re.search(r"\bhealth[ -]?check\b", text)
+    if found:
+        return (found[0], found[1:]) if WANTS.search(text) else None
+    words = {m.group() for m in WANTS.finditer(text)}
+    topics = {m.group() for m in TOPIC.finditer(text)}
+    if not health and not (words and topics and len(words | topics) > 1):
+        return None
+    if re.search(r"\b(my|our)\b", text) or (health and not _name(text) and not re.search(r"\b(their|a)\b", text)):
+        return demo, []
+    return None, []
+
+
+def _name(text):
+    """A company that was named but that we have no website for."""
+    for match in NAMED.finditer(_plain(text)):
+        if match.group(1).split()[0] not in NOT_A_NAME:
+            return match.group(1).title()
+    return None
+
+
+class Memory:
+    """What the bot knows from earlier runs, and the questions it is waiting on."""
+
+    def __init__(self, known=None, last=None):
+        self.known, self.last, self.pending = dict(known or {}), dict(last or {}), {}
+
+    def learn(self, site, label=None):
+        for name in (site, site.split(".")[0], label or ""):
+            if _key(name):
+                self.known[_key(name)] = site
+
+    @classmethod
+    def from_runs(cls, root=Path("runs")):
+        memory = cls()
+        for path in sorted(root.glob("*/*/aggregates.json"), key=lambda p: p.parent.name):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if data["domain"].endswith(".test"):
+                continue
+            for site, label in data.get("names", {}).items():
+                memory.learn(site, label)
+            table = (data.get("benchmark") or {}).get("table")
+            if table:
+                memory.last[data["domain"]] = list(table[0]["rivals"])
+        return memory
 
 
 def _send(url, data, headers):
@@ -73,8 +159,8 @@ class Slack:
         return answer
 
     def say(self, text, thread=None):
-        self.call("chat.postMessage", {"channel": self.channel, "text": text,
-                                       **({"thread_ts": thread} if thread else {})})
+        return self.call("chat.postMessage", {"channel": self.channel, "text": text,
+                                              **({"thread_ts": thread} if thread else {})}).get("ts")
 
     def upload(self, path, comment, thread):
         path = Path(path)
@@ -84,25 +170,98 @@ class Slack:
         self.send(slot["upload_url"], body, {"Content-Type": "application/octet-stream"})
         self.call("files.completeUploadExternal",
                   {"files": [{"id": slot["file_id"], "title": path.name}], "channel_id": self.channel,
-                   "thread_ts": thread, "initial_comment": comment})
+                   "initial_comment": comment, **({"thread_ts": thread} if thread else {})})
 
     def messages(self, after):
         answer = self.call("conversations.history",
                            query={"channel": self.channel, "oldest": after, "limit": 20})
         return sorted(answer.get("messages", []), key=lambda m: float(m["ts"]))
 
+    def replies(self, thread, after):
+        answer = self.call("conversations.replies",
+                           query={"channel": self.channel, "ts": thread, "oldest": after, "limit": 20})
+        return [m for m in answer.get("messages", []) if m["ts"] != thread and float(m["ts"]) > float(after)]
 
-def handle(chat, message, check, demo):
-    """check(site, rivals) returns (pdf path, comment). Bots' and edited messages are ignored."""
+
+def _question(job, memory):
+    if job["site"] is None:
+        if job["name"]:
+            return f"Sure. What is {job['name']}'s website? Reply like acme.com."
+        return "Sure. Which website should I check? Reply like humantic.ai."
+    again = memory.last.get(job["site"])
+    again = f' Last time it was {", ".join(again)}: reply "same" to use those.' if again else ""
+    return (f'Sure. Which sites should I compare {job["site"]} with? Reply with up to 3 websites, '
+            f'or "none".{again}')
+
+
+def _answer(text, job, memory):
+    """Fill in what the open question asked for. False if the reply did not answer it."""
+    found = _sites(text, memory.known)
+    if job["site"] is None:
+        if not found:
+            return False
+        job["site"] = found[0]
+        if found[1:]:
+            job["rivals"] = found[1:]
+        return True
+    rivals = [site for site in found if site != job["site"]]
+    if rivals:
+        job["rivals"] = rivals
+    elif SAME.search(text) and memory.last.get(job["site"]):
+        job["rivals"] = memory.last[job["site"]]
+    elif NONE.search(text):
+        job["rivals"] = []
+    else:
+        return False
+    return True
+
+
+def handle(chat, message, check, demo, memory=None):
+    """One incoming message. check(site, rivals) returns (pdf path, comment)."""
     if message.get("bot_id") or message.get("subtype"):
         return
-    asked = parse(message.get("text", ""), demo)
-    if not asked:
+    memory = memory or Memory()
+    text = _plain(message.get("text", ""))
+    if not text:
         return
-    site, rivals = asked
-    thread = message["ts"]
+    user, thread = message.get("user"), message.get("thread_ts")  # answer where the person is talking
+    job = memory.pending.get(user)
+
+    def ask(words):
+        sent = chat.say(words, thread)
+        job["threads"] = [t for t in (thread or message["ts"], sent) if t]
+        job["seen"] = sent or message["ts"]
+        memory.pending[user] = job
+
+    asked = parse(text, demo, memory.known)
+    if job and CANCEL.search(text):
+        del memory.pending[user]
+        chat.say("Okay, cancelled.", thread)
+        return
+    if job and not (asked and asked[0]):
+        if OTHER.search(text) or not _answer(text, job, memory):
+            trouble = SORRY if OTHER.search(text) or text.endswith("?") else "Sorry, I didn't get that."
+            ask(f'{trouble}\n{_question(job, memory)} Or say "cancel".')
+            return
+    elif asked:
+        site, rivals = asked
+        job = {"site": site, "name": _name(text), "rivals": rivals or ([] if site == demo else None)}
+    elif GREETING.fullmatch(text):
+        chat.say(f"Hello. {HELP}", thread)
+        return
+    elif THANKS.fullmatch(text):
+        chat.say("You're welcome.", thread)
+        return
+    else:
+        chat.say(SORRY, thread)
+        return
+    if job["site"] is None or job["rivals"] is None:
+        ask(_question(job, memory))
+        return
+    memory.pending.pop(user, None)
+    site, rivals = job["site"], job["rivals"]
     against = f" against {', '.join(rivals)}" if rivals else ""
-    chat.say(f"Checking {site}{against}. A new site takes about a minute.", thread)
+    chat.say(f"Checking {site}{against}. This can take a minute.", thread)
     try:
         path, comment = check(site, rivals)
         chat.upload(path, comment, thread)
@@ -110,6 +269,12 @@ def handle(chat, message, check, demo):
         reason = type(error).__name__ if isinstance(error, OSError) else str(error)
         chat.say(f"The check failed: {reason}", thread)
         print(f"{site}: failed ({type(error).__name__})")
+        return
+    memory.learn(site)
+    for rival in rivals:
+        memory.learn(rival)
+    if rivals:
+        memory.last[site] = rivals
 
 
 def _summary(data, note):
@@ -125,12 +290,14 @@ def check(site, rivals):
     path = Path("runs/slack-config.json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(config), encoding="utf-8")
+    today = Path("runs") / site / datetime.date.today().isoformat() / "raw"
+    reused = " Pages fetched earlier today were reused." if today.is_dir() else ""
     run_dir = cli.run(str(path))
     data = json.loads((run_dir / "aggregates.json").read_text(encoding="utf-8"))
     pdf = cli.keep_report(run_dir, data)
     if not pdf:
         raise RuntimeError("the run finished but no PDF was written (is Chrome or Edge installed?)")
-    return pdf, _summary(data, "Automatic checks only: GEO and LLMO need the full run.")
+    return pdf, _summary(data, f"Automatic checks only: GEO and LLMO need the full run.{reused}")
 
 
 def _setting(name):
@@ -148,19 +315,46 @@ def _setting(name):
 def main():
     chat = Slack(_setting("SLACK_BOT_TOKEN"), _setting("SLACK_CHANNEL_ID"))
     demo = json.loads(Path("config.example.json").read_text(encoding="utf-8"))["domain"]
+    memory = Memory.from_runs()
+    memory.learn(demo, "Adaption")
+    published = DEMO_RUN / "aggregates.json"
+    if published.is_file():
+        data = json.loads(published.read_text(encoding="utf-8"))
+        for site, label in data.get("names", {}).items():
+            memory.learn(site, label)
     seen = f"{time.time():.6f}"
     try:
-        chat.say(f"Ready. Ask me for a health check, for example: {ASK}")
+        chat.say(f"Ready. {HELP}")
     except RuntimeError as error:
         sys.exit(str(error))
     print("Listening. Press Ctrl+C to stop.")
+
+    def hear(message):
+        try:
+            handle(chat, message, check, demo, memory)
+        except (RuntimeError, OSError) as error:
+            print(f"Slack: {error}")
+
     while True:
         try:
             for message in chat.messages(seen):
                 seen = message["ts"]
-                handle(chat, message, check, demo)
+                hear(message)
         except (RuntimeError, OSError) as error:
             print(f"Slack: {error}")
+        for user, job in list(memory.pending.items()):  # answers typed as thread replies
+            for thread in job["threads"]:
+                if memory.pending.get(user) is not job:
+                    break
+                try:
+                    replies = chat.replies(thread, job["seen"])
+                except (RuntimeError, OSError) as error:
+                    print(f"Slack: {error}")
+                    continue
+                for message in replies:
+                    if message.get("user") == user and not message.get("bot_id"):
+                        job["seen"] = message["ts"]
+                        hear({**message, "thread_ts": thread})
         time.sleep(POLL_SECONDS)
 
 

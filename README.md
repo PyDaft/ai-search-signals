@@ -66,7 +66,15 @@ Read these numbers with their limits. Only 25 of 66 unbranded answers searched t
 
 ## Ask from Slack
 
-Type `health check humantic.ai vs regie.ai, gong.io` in a channel and the PDF comes back in the thread. A small listener runs on your own machine, so there is no server to host, and the machine must stay on.
+The bot does one job in a channel: health checks, asked for in everyday words.
+
+> **You:** I want to rerun the test for Humantic AI
+>
+> **Bot:** Sure. Which sites should I compare humantic.ai with? Reply with up to 3 websites, or "none". Last time it was regie.ai, crystalknows.com, gong.io: reply "same" to use those.
+>
+> **You:** same
+
+The PDF follows. Ask for anything else, such as a competitor analysis, and it says it can't do that. No model reads the messages, so a company it has not checked before is asked for its website. A small listener runs on your own machine, so there is no server to host, and the machine must stay on.
 
 1. At api.slack.com/apps, create an app from [docs/slack-app-manifest.json](docs/slack-app-manifest.json) and install it.
 2. Invite the app to a channel.
